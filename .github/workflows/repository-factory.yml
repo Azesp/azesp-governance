@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, planning/approved-repositories.json]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, planning/approved-repositories.json]
   workflow_dispatch:
     inputs:
       create:
@@ -24,6 +24,7 @@ jobs:
       - run: bash -n scripts/initialize-repository.sh && bash -n scripts/create-from-foundation.sh
       - run: bash scripts/test-initialization.sh
       - run: bash scripts/test-foundation.sh
+      - run: python3 scripts/validate-catalogue.py --test && python3 scripts/validate-catalogue.py
       - run: |
           jq -e 'type == "array" and length > 0 and all(.[]; type == "object" and (keys == ["description","name"]) and (.name | type == "string" and test("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")) and (.description | type == "string" and length > 0 and length <= 200)) and ([.[].name] | length == (unique | length))' planning/provisioning.json
   provision:
