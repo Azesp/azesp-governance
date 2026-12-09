@@ -14,7 +14,7 @@ case "$*" in
   *POST*orgs/Azesp/repos*) echo create >> "$TRACE"; echo https://example.invalid/repo ;;
   *PATCH*default_branch*) echo main ;;
   *contents/*)
-    path="${3#*/contents/}"
+    path="${4#*/contents/}"
     git --git-dir="$REMOTE" show "main:$path" | base64 -w0 ;;
   *) exit 99 ;;
 esac
