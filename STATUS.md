@@ -1,5 +1,2 @@
 # Status
-- Governance and factory PRs 1–23 merged (PR 4 closed unmerged). DevOps and templates initialized; foundation template PR 2 merged.
-- Template-first factory CI 48358638980 and main run 48358989443 passed; existing repositories verified. Live new-repository path pending sandbox pilot.
-- Owner approved permanent factory-sandbox and parallel read-only legacy audit. Production repository boundaries still pending architecture approval.
-- Catalogue enforcement, recovery tests, language templates, CI/CD and registry validation pending.
+Factory live pilot and idempotency validated; catalogue PR 25 merged. DevOps reusable .NET 10 CI PR 2 merged; sandbox cross-repo tests PR 1 and SQL Server PR 2 merged. Templates library PR 3 merged and main CI passed (48364622407). PostgreSQL sandbox PR 3 pending CI. Initial legacy source discovery recorded in audit/LEGACY-DISCOVERY.md; audit incomplete. Coverage, security, packaging, Docker and recovery pending. No production provisioning before architecture approval.
