@@ -1,6 +1,6 @@
 ---
 name: platform-naming
-description: Apply Azasp naming when designing repositories, packages, namespaces, CLI tools and release artifacts.
+description: Apply Azesp naming when designing repositories, packages, namespaces, CLI tools and release artifacts.
 ---
 # Procedure
 1. Read [naming standard](../../standards/NAMING-CONVENTIONS.md) and [catalogue](../../planning/REPOSITORY-CATALOGUE.md).
