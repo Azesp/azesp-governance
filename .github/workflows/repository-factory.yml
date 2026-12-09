@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh]
   workflow_dispatch:
     inputs:
       create:
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash -n scripts/initialize-repository.sh
+      - run: bash -n scripts/initialize-repository.sh && bash -n scripts/create-from-foundation.sh
       - run: bash scripts/test-initialization.sh
       - run: |
           jq -e 'type == "array" and length > 0 and all(.[]; type == "object" and (keys == ["description","name"]) and (.name | type == "string" and test("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")) and (.description | type == "string" and length > 0 and length <= 200)) and ([.[].name] | length == (unique | length))' planning/provisioning.json
@@ -64,12 +64,16 @@ jobs:
           while IFS= read -r entry; do
             name=$(jq -r .name <<< "$entry")
             description=$(jq -r .description <<< "$entry")
-            if existing=$(gh api "/repos/Azesp/$name" 2>/dev/null); then
+            if existing=$(gh api --include "/repos/Azesp/$name" 2>&1); then
+              existing=$(gh api "/repos/Azesp/$name")
               jq -e --arg name "Azesp/$name" '.private == true and .full_name == $name' <<< "$existing" >/dev/null
               echo "Verified existing private repository: $name"
+              bash scripts/initialize-repository.sh "$name"
+            elif grep -qE 'HTTP/[0-9.]+ 404|HTTP 404' <<< "$existing"; then
+              bash scripts/create-from-foundation.sh "$name" "$description"
             else
-              gh api --method POST /orgs/Azesp/repos -f name="$name" -f description="$description" -F private=true -F auto_init=true --jq .html_url
+              echo "Repository lookup failed: $name" >&2
+              exit 1
             fi
             gh api "/repos/Azesp/$name" --jq .private | grep -qx true
-            bash scripts/initialize-repository.sh "$name"
           done < <(jq -c '.[]' planning/provisioning.json)
