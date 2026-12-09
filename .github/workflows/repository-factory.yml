@@ -1,0 +1,52 @@
+name: Repository factory
+on:
+  workflow_dispatch:
+    inputs:
+      create:
+        description: Create private devops repository (unchecked validates only)
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: repository-factory
+  cancel-in-progress: false
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Authenticate and provision pilot
+        env:
+          APP_ID: ${{ secrets.AZESP_APP_ID }}
+          APP_KEY: ${{ secrets.AZESP_APP_PRIVATE_KEY }}
+          CREATE: ${{ inputs.create }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$APP_ID" && test -n "$APP_KEY"
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now=$(date +%s)
+          header=$(printf '%s' '{"alg":"RS256","typ":"JWT"}' | b64)
+          payload=$(jq -cn --arg iss "$APP_ID" --argjson iat "$((now-60))" --argjson exp "$((now+540))" '{iss:$iss,iat:$iat,exp:$exp}' | b64)
+          signature=$(printf '%s' "$header.$payload" | openssl dgst -sha256 -sign <(printf '%s\n' "$APP_KEY") | b64)
+          jwt="$header.$payload.$signature"
+          echo "::add-mask::$jwt"
+          export GH_TOKEN="$jwt"
+          installation=$(gh api /orgs/Azesp/installation --jq .id)
+          token=$(gh api --method POST "/app/installations/$installation/access_tokens" --jq .token)
+          echo "::add-mask::$token"
+          export GH_TOKEN="$token"
+          trap 'gh api --method DELETE /installation/token >/dev/null 2>&1 || true' EXIT
+          gh api /installation/repositories --jq '.total_count' >/dev/null
+          echo "Installation authentication verified."
+          if [ "$CREATE" != "true" ]; then
+            echo "Validation only; no repository created."
+            exit 0
+          fi
+          if gh api /repos/Azesp/devops --jq .private 2>/dev/null | grep -qx true; then
+            echo "Private pilot repository already exists."
+          else
+            gh api --method POST /orgs/Azesp/repos -f name=devops -f description='Azesp reusable CI/CD' -F private=true -F auto_init=true --jq .html_url
+          fi
+          test "$(gh api /repos/Azesp/devops --jq .private)" = true
+          echo "Private pilot repository verified."
