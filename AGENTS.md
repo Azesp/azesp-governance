@@ -13,3 +13,5 @@ Before any logical engineering change, search for an existing GitHub issue in th
 
 ## Validated agent-managed merge
 Native auto-merge is not required for current private repositories. Agents independently verify applicable CI success, issue linkage, scope and mergeability before squash merging routine approved PRs. Never bypass checks or required reviews. No unapproved high-impact changes.
+
+Read standards/CODING-STANDARDS.md for canonical coding conventions and legacy comparison.
