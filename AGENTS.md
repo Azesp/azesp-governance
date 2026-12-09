@@ -4,3 +4,6 @@ Inspect actual source before making claims. Legacy azasp repositories are read-o
 
 ## Standing merge authorization (2026-12-09)
 Routine greenfield PRs in Azesp may be merged without per-PR approval after applicable checks and review. Respect branch protection; never bypass failed or pending required checks. Report consolidated milestones. Obtain approval for destructive operations, public releases, production deployments, paid infrastructure and major departures from agreed architecture. Legacy repositories remain read-only.
+
+## Branch isolation
+One logical change = one dedicated branch from current main = one focused PR. Independent tasks may run in parallel; dependent tasks merge in order. No direct development commits to main. Use feature/, fix/, docs/, chore/, ci/, refactor/ or test/ prefixes. Review scoped diffs and required checks before merging.
