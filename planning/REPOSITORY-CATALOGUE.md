@@ -28,3 +28,6 @@ Status: naming approved; repository boundaries and creation sequence subject to 
 | goodlooks-database | Schemas and migrations |
 
 24 planned repositories including governance. One repository per cohesive library family; avoid unnecessary fragmentation. Data packages initially proposed: Abstractions, Core, SqlServer, PostgreSql, DependencyInjection under Azesp.Data. Default registry proposed: GitHub Packages and GHCR; no artifacts published yet.
+
+## Approved engineering sandbox
+`factory-sandbox` — permanent private infrastructure validation repository, separate from the 24 production/foundation candidates. Owner approved sandbox pilot and parallel read-only legacy audit. No production dependencies or public publishing.
