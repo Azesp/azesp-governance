@@ -7,7 +7,10 @@ base=$(gh api "/repos/$repo" --jq '.default_branch')
 [[ "$(gh api "/repos/$repo" --jq .private)" == true ]]
 branch=chore/factory-initialization
 # Existing open PRs are left for normal review; never overwrite their branches.
-if [[ "$(gh pr list -R "$repo" --head "$branch" --state open --json number --jq length)" != 0 ]]; then
+prs=$(gh api --method GET "/repos/$repo/pulls" -f state=open -f head="Azesp:$branch" -f base="$base")
+count=$(jq -er 'if type == "array" then length else error("Expected PR array") end' <<< "$prs")
+if (( count > 0 )); then
+  jq -er '.[].html_url' <<< "$prs"
   echo "Initialization PR already open for $repo"
   exit 0
 fi
@@ -42,4 +45,5 @@ for path in "${missing[@]}"; do
   encoded=$(printf '%s\n' "${files[$path]}" | base64 -w0)
   gh api --method PUT "/repos/$repo/contents/$path" -f message="Initialize $path" -f branch="$branch" -f content="$encoded" --jq .content.path
 done
-gh pr create -R "$repo" --head "$branch" --base "$base" --title "Initialize repository governance" --body "Factory-generated missing governance files only. Review and validate before merging."
+created=$(gh api --method POST "/repos/$repo/pulls" -f head="$branch" -f base="$base" -f title="Initialize repository governance" -f body="Factory-generated missing governance files only. Review and validate before merging.")
+jq -er 'select(.state == "open" and (.number | type == "number")) | .html_url' <<< "$created"
