@@ -6,5 +6,9 @@
   {
     "name": "templates",
     "description": "Azesp project templates"
+  },
+  {
+    "name": "factory-sandbox",
+    "description": "Private permanent engineering sandbox for repository factory, templates and CI validation"
   }
 ]
