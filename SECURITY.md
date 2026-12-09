@@ -1,0 +1,2 @@
+# Security
+Private by default; least privilege, short-lived credentials where supported, no secrets in source, artifacts, logs or examples. Use synthetic test data. Separate build and release permissions. Review dependency and container vulnerabilities. Report suspected exposures privately to the owner; rotate/revoke compromised credentials. Legacy credential revocation remains unverified; never use those credentials. No production deployment or public publishing without approval.
