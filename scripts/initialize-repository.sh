@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+name="$1"
+[[ "$name" =~ ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ ]]
+repo="Azesp/$name"
+base=$(gh api "/repos/$repo" --jq '.default_branch')
+[[ "$(gh api "/repos/$repo" --jq .private)" == true ]]
+branch=chore/factory-initialization
+# Existing open PRs are left for normal review; never overwrite their branches.
+if [[ "$(gh pr list -R "$repo" --head "$branch" --state open --json number --jq length)" != 0 ]]; then
+  echo "Initialization PR already open for $repo"
+  exit 0
+fi
+declare -A files
+files[AGENTS.md]='# Agent instructions
+Read and follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and applicable standards. Use focused PRs, validated merges, private artifacts and no secrets. Update STATUS.md and HANDOVER.md.'
+files[SECURITY.md]='# Security
+Follow https://github.com/Azesp/azesp-governance/blob/main/SECURITY.md. Report vulnerabilities privately to maintainers.'
+files[STATUS.md]='# Status
+Repository provisioned. Implementation and runtime validation pending.'
+files[HANDOVER.md]='# Handover
+Read AGENTS.md and canonical governance before implementation. Record actual validation evidence.'
+files[.kiro/steering/governance.md]=$'---\ninclusion: always\n---\nFollow AGENTS.md and canonical Azesp governance. Kiro manages Jira; never invent IDs.'
+missing=()
+for path in "${!files[@]}"; do
+  if result=$(gh api --include "/repos/$repo/contents/$path?ref=$base" 2>&1); then
+    continue
+  elif grep -qE 'HTTP/[0-9.]+ 404|HTTP 404' <<< "$result"; then
+    missing+=("$path")
+  else
+    echo "Cannot inspect $repo/$path" >&2
+    exit 1
+  fi
+done
+if (( ${#missing[@]} == 0 )); then
+  echo "Initialization already complete for $repo"
+  exit 0
+fi
+sha=$(gh api "/repos/$repo/git/ref/heads/$base" --jq .object.sha)
+gh api --method POST "/repos/$repo/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" --jq .ref
+for path in "${missing[@]}"; do
+  encoded=$(printf '%s\n' "${files[$path]}" | base64 -w0)
+  gh api --method PUT "/repos/$repo/contents/$path" -f message="Initialize $path" -f branch="$branch" -f content="$encoded" --jq .content.path
+done
+gh pr create -R "$repo" --head "$branch" --base "$base" --title "Initialize repository governance" --body "Factory-generated missing governance files only. Review and validate before merging."
