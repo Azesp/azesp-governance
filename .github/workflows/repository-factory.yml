@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh]
   workflow_dispatch:
     inputs:
       create:
@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash -n scripts/initialize-repository.sh
+      - run: bash scripts/test-initialization.sh
       - run: |
           jq -e 'type == "array" and length > 0 and all(.[]; type == "object" and (keys == ["description","name"]) and (.name | type == "string" and test("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")) and (.description | type == "string" and length > 0 and length <= 200)) and ([.[].name] | length == (unique | length))' planning/provisioning.json
   provision:
