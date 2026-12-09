@@ -10,4 +10,6 @@ Prefer deterministic schema/OpenAPI/template and Roslyn incremental generation f
 ## Database and API
 Internal numeric PK/FK (BIGINT default, INT for bounded tables), unique UUIDv7 public identifiers; public API DTO Id maps to PublicId, no numeric identifiers exposed. Generate UUIDv7 in application where appropriate; pure internal junctions may omit public ID. Public identifiers do not replace authorization. Immutability policy requires explicit confirmation before enforcement. Validate provider-specific indexing. Prefer RFC 9457 errors and explicit tenant authorization.
 ## Definition of done
-Acceptance criteria, code review, tests and evidence, security checks, documentation, status/handover, dependency and migration impact, Jira traceability where assigned, PR and validated merge under standing authorization.
+Acceptance criteria, code review, tests and evidence, security checks, documentation, status/handover, dependency and migration impact, GitHub issue traceability, PR and validated merge under standing authorization.
+
+Read standards/CODING-STANDARDS.md for canonical coding conventions and legacy comparison.
