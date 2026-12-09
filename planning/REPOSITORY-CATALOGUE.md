@@ -1,8 +1,8 @@
 # Baseline repository catalogue
-Status: naming approved; repository boundaries and creation sequence subject to architecture validation. All new repositories private in AzaspOrg. Do not provision all at once.
+Status: naming approved; repository boundaries and creation sequence subject to architecture validation. All new repositories private in Azesp. Do not provision all at once.
 | Repository | Package family / responsibility |
 |---|---|
-| azasp-governance | Governance (existing) |
+| azesp-governance | Governance (existing) |
 | devops | Reusable CI/CD |
 | templates | Project templates |
 | abstractions | Azesp.Abstractions |
