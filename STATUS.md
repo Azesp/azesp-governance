@@ -1,6 +1,6 @@
 # Status
 - Naming PR #1 merged (0c8a87a).
-- Governance foundation: in review on docs/governance-foundation.
+- Governance foundation: merged in PR #2 (cb7d216).
 - Repository provisioning: not implemented; connector cannot create repositories. Dedicated provisioning authorization required.
 - Legacy discovery: repository metadata inventoried previously, source audit not completed.
 - Architecture and Jira backlog: pending source discovery and approval.
