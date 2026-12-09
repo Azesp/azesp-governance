@@ -7,3 +7,6 @@ Routine greenfield PRs in Azesp may be merged without per-PR approval after appl
 
 ## Branch isolation
 One logical change = one dedicated branch from current main = one focused PR. Independent tasks may run in parallel; dependent tasks merge in order. No direct development commits to main. Use feature/, fix/, docs/, chore/, ci/, refactor/ or test/ prefixes. Review scoped diffs and required checks before merging.
+
+## Issue-first workflow
+Before any logical engineering change, search for an existing GitHub issue in the owning repository; create one if absent, with scope, acceptance criteria, validation and dependencies. Use branches such as feature/123-description and link the issue in the PR using Closes #123 when the PR fully resolves it, or Refs #123 for partial work. Use owner/repo#123 for cross-repository references. Verify closure after validated merge. Existing open PRs may be linked retrospectively. GitHub issues track engineering work; Kiro retains Jira ownership. Never invent Jira IDs. No legacy writes.
