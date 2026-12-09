@@ -1,0 +1,2 @@
+# Handover
+Read AGENTS.md, CONTEXT.md, STATUS.md and standards before proceeding. Review this governance PR, then complete portable skills and repository provisioning design. Inspect legacy source read-only, avoiding credential-bearing files; document actual findings before target architecture. Prepare Jira work for Kiro after architecture approval. No runtime tests have been run; this change is documentation only. Do not assume registry or provisioning permissions exist.
