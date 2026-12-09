@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh]
   workflow_dispatch:
     inputs:
       create:
@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: bash -n scripts/initialize-repository.sh
       - run: |
           jq -e 'type == "array" and length > 0 and all(.[]; type == "object" and (keys == ["description","name"]) and (.name | type == "string" and test("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")) and (.description | type == "string" and length > 0 and length <= 200)) and ([.[].name] | length == (unique | length))' planning/provisioning.json
   provision:
@@ -69,4 +70,5 @@ jobs:
               gh api --method POST /orgs/Azesp/repos -f name="$name" -f description="$description" -F private=true -F auto_init=true --jq .html_url
             fi
             gh api "/repos/Azesp/$name" --jq .private | grep -qx true
+            bash scripts/initialize-repository.sh "$name"
           done < <(jq -c '.[]' planning/provisioning.json)
