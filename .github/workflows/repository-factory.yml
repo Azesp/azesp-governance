@@ -1,25 +1,40 @@
 name: Repository factory
 on:
+  push:
+    branches: [main]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml]
+  pull_request:
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml]
   workflow_dispatch:
     inputs:
       create:
-        description: Create private devops repository (unchecked validates only)
+        description: Apply approved manifest (unchecked validates only)
         type: boolean
         default: false
-permissions: {}
+permissions:
+  contents: read
 concurrency:
   group: repository-factory
   cancel-in-progress: false
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          jq -e 'type == "array" and length > 0 and all(.[]; type == "object" and (keys == ["description","name"]) and (.name | type == "string" and test("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")) and (.description | type == "string" and length > 0 and length <= 200)) and ([.[].name] | length == (unique | length))' planning/provisioning.json
   provision:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Authenticate and provision pilot
+      - uses: actions/checkout@v4
+      - name: Authenticate and provision approved repositories
         env:
           APP_ID: ${{ secrets.AZESP_APP_ID }}
           APP_KEY: ${{ secrets.AZESP_APP_PRIVATE_KEY }}
-          CREATE: ${{ inputs.create }}
+          CREATE: ${{ github.event_name == 'push' || inputs.create }}
         shell: bash
         run: |
           set -euo pipefail
@@ -44,10 +59,14 @@ jobs:
             echo "Validation only; no repository created."
             exit 0
           fi
-          if gh api /repos/Azesp/devops --jq .private 2>/dev/null | grep -qx true; then
-            echo "Private pilot repository already exists."
-          else
-            gh api --method POST /orgs/Azesp/repos -f name=devops -f description='Azesp reusable CI/CD' -F private=true -F auto_init=true --jq .html_url
-          fi
-          test "$(gh api /repos/Azesp/devops --jq .private)" = true
-          echo "Private pilot repository verified."
+          while IFS= read -r entry; do
+            name=$(jq -r .name <<< "$entry")
+            description=$(jq -r .description <<< "$entry")
+            if existing=$(gh api "/repos/Azesp/$name" 2>/dev/null); then
+              jq -e --arg name "Azesp/$name" '.private == true and .full_name == $name' <<< "$existing" >/dev/null
+              echo "Verified existing private repository: $name"
+            else
+              gh api --method POST /orgs/Azesp/repos -f name="$name" -f description="$description" -F private=true -F auto_init=true --jq .html_url
+            fi
+            gh api "/repos/Azesp/$name" --jq .private | grep -qx true
+          done < <(jq -c '.[]' planning/provisioning.json)
