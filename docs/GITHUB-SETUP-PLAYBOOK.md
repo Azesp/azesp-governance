@@ -13,7 +13,7 @@ PR validates manifest and regression tests without app secrets. Merge to main tr
 - HTTP 401 JWT decode: check app ID, RS256 signature, base64url encoding, time claims and explicit Bearer header. Fixed in PR 16.
 - HTTP 404 during installation discovery: confirm app installed on correct organization and endpoint; historical exact failing endpoint not established. Manual pilot succeeded after installation.
 - Workflow green but no initialization: independently inspect repository contents and PRs. PR 19 incorrectly treated failed/empty CLI lookup as existing PR; PR 20 uses explicit REST JSON and fail-closed checks with mock regression tests.
-- HTTP 403 Resource not accessible by integration: inspect failing API operation and app installation permissions. Pull requests read/write is the likely missing permission for PR lookup/creation. Approve updated installation permissions separately from saving app settings. Retry failed jobs; no key rotation needed for a permission change. Attempts 1 and 2 failed; attempt 3 requested after owner reported approval, outcome pending.
+- HTTP 403 Resource not accessible by integration: inspect failing API operation and app installation permissions. Pull requests read/write is the likely missing permission for PR lookup/creation. Approve updated installation permissions separately from saving app settings. Retry failed jobs; no key rotation needed for a permission change. Attempts 1 and 2 failed; attempt 3 succeeded after owner approved installation permissions.
 - Never treat workflow success alone as proof: verify repo private/default branch, actual files, PR URLs and job logs. Never bypass failed checks. Incomplete initialization branches require inspection before retry.
 ## 5. Verified milestones and evidence
 - PRs 1–3: naming, governance, standing merge authorization; PR 4 closed unmerged; PR 5 branch isolation.
@@ -31,3 +31,18 @@ PR validates manifest and regression tests without app secrets. Merge to main tr
 - [ ] Establish template variants, CI, branch protections where supported, private package access.
 - [ ] Record evidence, update status/handover, document outstanding issues.
 Keep this playbook current when setup, permissions, workflow behavior or troubleshooting changes. Kiro owns Jira; do not invent ticket IDs.
+
+## 7. Owner actions versus automated actions
+### Owner / user: initial setup (manual)
+- Create or approve the organization and governance repository; authorize the connector for the correct organization.
+- Create the dedicated private GitHub App in organization developer settings; disable unused webhooks.
+- Set Administration and Contents read/write, Metadata read-only, Pull requests read/write.
+- Install the app with the approved repository scope; generate its private key and securely configure Actions secrets AZESP_APP_ID and AZESP_APP_PRIVATE_KEY. Never paste keys into chat or commit them.
+- When app permissions change, save settings AND approve the installation's pending permission request. Verify the installation scope.
+- Approve major architecture, paid resources, public releases, destructive changes and production deployments; revoke exposed legacy credentials.
+### Agent / automation
+- Maintain manifests, templates, workflows, tests, documentation and focused PRs; merge routine changes after applicable validation.
+- Mint and revoke short-lived installation tokens, create approved private repositories, verify actual results, retry failed jobs when safe, report blockers with evidence.
+- Do not ask the owner to merge routine PRs, manually create approved repositories or trigger routine workflows when connector capabilities permit.
+### Current project evidence
+Attempt 3 of run 48354980411 succeeded after the owner approved updated installation permissions. Initialization PRs were independently verified at https://github.com/Azesp/devops/pull/1 and https://github.com/Azesp/templates/pull/1. No further owner action is required for these routine PRs. Their merge and final file verification are separate checks.
