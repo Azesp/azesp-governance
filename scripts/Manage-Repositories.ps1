@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidateSet('List','Plan','Apply')][string]$Action = 'Plan',
+    [string]$Confirmation,
     [string]$PolicyPath = (Join-Path $PSScriptRoot '../config/repository-policy.json')
 )
 $ErrorActionPreference = 'Stop'
@@ -32,7 +33,8 @@ $changes = @($plan | Where-Object { -not $_.Excluded -and $_.Current -ne $_.Targ
 if ($changes.Count -eq 0) { return }
 if (@($changes | Where-Object { -not $_.Admin -or $_.Fork -or $_.Archived }).Count) { throw 'Plan contains repositories requiring manual administrative review.' }
 Write-Warning 'Public release is irreversible for existing copies. Private conversion can affect Actions, forks and branch protection. Review all repositories before proceeding.'
-if ((Read-Host "Type APPLY $org to approve the displayed plan") -cne "APPLY $org") { throw 'Cancelled.' }
+if (-not $Confirmation) { $Confirmation = Read-Host "Type APPLY $org to approve the displayed plan" }
+if ($Confirmation -cne "APPLY $org") { throw 'Cancelled.' }
 $log = Join-Path (Get-Location) ("visibility-audit-" + (Get-Date -Format 'yyyyMMdd-HHmmss') + ".jsonl")
 foreach ($item in $changes) {
     $path = "repos/$org/$($item.Name)"
