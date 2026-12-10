@@ -7,6 +7,11 @@ on:
         type: choice
         options: [Plan, Apply]
         default: Plan
+      visibility:
+        description: Target visibility (overrides default, preserves repository overrides)
+        type: choice
+        options: [Configured, public, private]
+        default: Configured
       confirmation:
         description: For Apply type APPLY Azesp after reviewing the plan and publication risks
         type: string
@@ -31,14 +36,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.AZESP_REPOSITORY_ADMIN_TOKEN }}
           REQUESTED_ACTION: ${{ inputs.action }}
+          TARGET_VISIBILITY: ${{ inputs.visibility }}
           CONFIRMATION: ${{ inputs.confirmation }}
         run: |
           if (-not $env:GH_TOKEN) { throw 'Configure AZESP_REPOSITORY_ADMIN_TOKEN in the repository-administration environment.' }
           if ($env:REQUESTED_ACTION -eq 'Apply') {
               if ($env:CONFIRMATION -cne 'APPLY Azesp') { throw 'Explicit confirmation required.' }
-              ./scripts/Manage-Repositories.ps1 -Action Apply -Confirmation $env:CONFIRMATION
+              ./scripts/Manage-Repositories.ps1 -Action Apply -TargetVisibility $env:TARGET_VISIBILITY -Confirmation $env:CONFIRMATION
           } else {
-              ./scripts/Manage-Repositories.ps1 -Action Plan
+              ./scripts/Manage-Repositories.ps1 -Action Plan -TargetVisibility $env:TARGET_VISIBILITY
           }
       - name: Retain audit records
         if: always()
