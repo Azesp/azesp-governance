@@ -1,0 +1,12 @@
+{
+  "organization": "Azesp",
+  "repository": {
+    "visibility": {
+      "default": "public",
+      "apply_to_existing": true,
+      "require_approval": true,
+      "exclusions": [],
+      "overrides": {}
+    }
+  }
+}
