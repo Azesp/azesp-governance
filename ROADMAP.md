@@ -1,11 +1,8 @@
 # Roadmap
-0. Governance and portable skills.
-1. Read-only legacy discovery.
-2. Target architecture and ADRs.
-3. User approval and dependency boundaries.
-4. Epics, stories and acceptance criteria; Kiro creates Jira work.
-5. Provision approved repositories with private defaults.
-6. Engineering foundation: CI, packages, templates and test infrastructure.
-7. Libraries and developer tools.
-8. Business applications, migration and deployment validation.
-Repository provisioning design may proceed during governance; do not create all candidate repos before architecture validation.
+1. Governance, portable skills and engineering standards.
+2. Engineering foundation implementation and end-to-end Factory Sandbox acceptance, including CI, packages, templates, reporting, security and applicable provisioning recovery.
+3. Read-only legacy discovery and target architecture/ADRs; discovery may run independently during foundation work. Obtain approval for major architecture decisions and dependency boundaries before product implementation.
+4. After foundation acceptance and applicable architecture approval, provision and develop new Azesp/dbdeploy (not legacy AZ.DbDeploy).
+5. API Tester using the accepted foundation.
+6. Further libraries and business applications, migration and deployment validation according to approved scope.
+Use GitHub Issues for epics, stories and acceptance criteria. Apply the current repository visibility policy. Do not provision unapproved candidate repositories or deploy production without approval.
