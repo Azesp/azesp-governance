@@ -2,6 +2,7 @@
 param(
     [ValidateSet('List','Plan','Apply')][string]$Action = 'Plan',
     [string]$Confirmation,
+    [ValidateSet('Configured','public','private')][string]$TargetVisibility = 'Configured',
     [string]$PolicyPath = (Join-Path $PSScriptRoot '../config/repository-policy.json')
 )
 $ErrorActionPreference = 'Stop'
@@ -18,7 +19,7 @@ if ($org -ne 'Azesp' -or $v.default -notin @('public','private') -or $v.require_
 $pages = Invoke-Gh -Arguments @('api','--paginate','--slurp',"orgs/$org/repos?type=all&per_page=100") | ConvertFrom-Json -NoEnumerate
 $plan = @(foreach ($page in $pages) {
     foreach ($repo in $page) {
-        $target = $v.default
+        $target = if ($TargetVisibility -eq 'Configured') { $v.default } else { $TargetVisibility }
         $override = $v.overrides.PSObject.Properties[$repo.name]
         if ($override) { $target = $override.Value }
         if ($target -notin @('public','private')) { throw "Invalid target for $($repo.name)" }
