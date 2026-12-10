@@ -2,4 +2,4 @@
 inclusion: always
 ---
 
-Follow `standards/repository-visibility.md`. Default new repositories to public, honor explicit private overrides and confidentiality restrictions, never change existing visibility automatically, and retain all foundation acceptance gates.
+Read config/repository-policy.json and standards/repository-visibility.md before provisioning. Do not hardcode visibility. Existing repository changes require explicit approval through the administration tool; never execute automatically. Preserve all foundation acceptance gates.
