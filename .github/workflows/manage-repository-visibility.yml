@@ -1,0 +1,50 @@
+name: Manage organization repository visibility
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Preview or apply configured visibility
+        type: choice
+        options: [Plan, Apply]
+        default: Plan
+      confirmation:
+        description: For Apply type APPLY Azesp after reviewing the plan and publication risks
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: organization-visibility
+  cancel-in-progress: false
+jobs:
+  manage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: repository-administration
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reconcile visibility
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.AZESP_REPOSITORY_ADMIN_TOKEN }}
+          REQUESTED_ACTION: ${{ inputs.action }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          if (-not $env:GH_TOKEN) { throw 'Configure AZESP_REPOSITORY_ADMIN_TOKEN in the repository-administration environment.' }
+          if ($env:REQUESTED_ACTION -eq 'Apply') {
+              if ($env:CONFIRMATION -cne 'APPLY Azesp') { throw 'Explicit confirmation required.' }
+              ./scripts/Manage-Repositories.ps1 -Action Apply -Confirmation $env:CONFIRMATION
+          } else {
+              ./scripts/Manage-Repositories.ps1 -Action Plan
+          }
+      - name: Retain audit records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visibility-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: visibility-audit-*.jsonl
+          if-no-files-found: ignore
+          retention-days: 14
