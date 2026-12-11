@@ -1,0 +1,8 @@
+# Design artifact index
+All entries proposed until approved; read AGENTS and system design first.
+- System baseline: GOODLOOKS-SYSTEM-DESIGN.md
+- Foundation: GOODLOOKS-FOUNDATION-DESIGN.md (R03)
+- UI component design: GOODLOOKS-UI-COMPONENT-DESIGN.md (R13/R18/R19/R20)
+- Commerce: GOODLOOKS-COMMERCE-DESIGN.md
+- Roadmap/cards/DAG: existing planning files
+Pending: historical reconciliation, approved package graph/ADRs, screen/routes, ERD and ownership, API schemas, role matrix, localization persistence, events, deployment, threat model, SLOs, test catalogue. Each requires explicit acceptance and traceability. No implementation authorization from this index.
