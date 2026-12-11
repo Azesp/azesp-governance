@@ -1,7 +1,16 @@
 [
-  "devops",
-  "templates",
-  "factory-sandbox",
+  {
+    "name": "devops",
+    "visibility": "public"
+  },
+  {
+    "name": "templates",
+    "visibility": "public"
+  },
+  {
+    "name": "factory-sandbox",
+    "visibility": "public"
+  },
   {
     "name": "dbops",
     "visibility": "public"
