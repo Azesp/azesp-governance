@@ -38,5 +38,10 @@
     "name": "data-access",
     "description": "Azesp shared SQL Server and PostgreSQL data access foundation",
     "visibility": "public"
+  },
+  {
+    "name": "factory-acceptance-test",
+    "description": "Disposable public factory acceptance repository for automated provisioning and PR validation",
+    "visibility": "public"
   }
 ]
