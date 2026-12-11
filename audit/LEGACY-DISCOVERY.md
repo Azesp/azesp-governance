@@ -23,3 +23,5 @@ No separate PostgreSQL project in inspected tree. No runtime behavior or securit
 ## DbDeploy and API Tester follow-up
 - DbDeploy source project located inside `azasp/az-data-access`, not a standalone repository. Verified commit `8babe9a5b1df2926fe217e56e098b10d59412765`, path `source/AZ.DbDeploy/AZ.DbDeploy.csproj`, blob `f45b211a723d83e2aa05e464cd0f704ad498db54`. .NET 8 executable, .NET tool package AZDbDeploy, command azdbdeploy, SQL Server and core project references. Legacy dependency pins are evidence only, not approved for reuse. Runtime semantics remain unverified.
 - API Tester: `azasp/AZ.ApiTester` initial commit `fddc9139680a064ddf0550cc15504ddf350ca02b` contains README, LICENSE and .gitignore only. Search other legacy projects for actual implementation. Track #60 and #61. No legacy writes.
+
+Approved greenfield names: Azesp DbOps and Azesp TestOps. Legacy project names and source references remain unchanged. TestOps discovery is tracked by #60.
