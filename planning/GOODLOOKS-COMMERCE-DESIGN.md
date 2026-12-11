@@ -1,0 +1,180 @@
+# Good Look by Joey — detailed commerce design baseline
+
+PROPOSED, not implementation authorization. Map to R00/R12 and original epic portfolio before approval. All policies (tax, returns, payment, COD, guest checkout, providers, hosting) require owner decisions; do not invent commercial or legal rules. PostgreSQL first; native SQL/stored procedures, no EF; modular monolith; tenant boundary CustomerAccount. Use synthetic data only.
+
+## Universal feature contract
+Every child issue must specify persona, permission, tenant scope, route, component reuse, request/response schema, validation, database migration/procedure, transaction/concurrency, idempotency where relevant, audit/telemetry, loading/empty/error/offline states, responsive/accessibility, positive/negative tests and exact acceptance evidence. If not applicable explain why. API is authoritative; never trust client totals or role checks. No implementation until approved issue, architecture and dependency gates. Each domain below is a discovery checklist, not a claim of approved behavior.
+
+## C01 — Storefront shell
+Milestones: R13,R22.
+
+Functional design: Responsive header, announcement bar, logo, search autocomplete, category navigation, account, wishlist, cart badge, mobile drawer, breadcrumbs, footer, legal links, cookie preferences; home hero, curated collections, new arrivals, best sellers, recently viewed.
+
+Required negative and acceptance scenarios: Keyboard navigation, empty search, slow network, image fallback, mobile touch targets.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C02 — Catalogue
+Milestones: R21,R22.
+
+Functional design: Category hierarchy, collections, tags, SKU, variants, metal finish, plating, stone, dimensions, weight, care, material disclosures, images/video, alt text, price/MRP, tax class, stock, publication schedule, SEO slug, related products; filter/sort/paging and shareable URLs.
+
+Required negative and acceptance scenarios: Unique SKU/slug, unpublished inaccessible, variant-specific stock and price, invalid filters, image failures.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C03 — Search and discovery
+Milestones: R22.
+
+Functional design: Keyword normalization, synonyms, suggestions, facets, relevance, typo handling, no-result suggestions, recently viewed, merchandising rules.
+
+Required negative and acceptance scenarios: Tenant-safe results, unpublished exclusion, bounded queries, accessible suggestions.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C04 — Identity and profile
+Milestones: R17,R18.
+
+Functional design: Guest browsing, registration, password/OTP, verification, reset, session revocation, account profile, address book, consent, account deletion request, role/tenant selection.
+
+Required negative and acceptance scenarios: OTP expiry/replay/rate limits, enumeration resistance, cross-tenant denial, secure cookies, no ROPC.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C05 — Cart and wishlist
+Milestones: R23,R24.
+
+Functional design: Guest cart, login merge, variant selection, quantity limits, remove/save for later, wishlist, totals, shipping estimate, coupon entry, stock and price revalidation.
+
+Required negative and acceptance scenarios: Concurrent updates, stale prices, out-of-stock, duplicate merge, invalid coupon, server authoritative totals.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C06 — Pricing and promotions
+Milestones: R21,R23,R25.
+
+Functional design: Currency INR initially, decimal money, MRP/sale price, tax-inclusive display policy, coupon validity, minimum spend, usage limits, stacking rules, rounding, promotion audit.
+
+Required negative and acceptance scenarios: Boundary dates/time zones, concurrent coupon redemption, refund allocation, no negative totals.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C07 — Checkout
+Milestones: R25,R26.
+
+Functional design: Guest checkout policy, contact, address, PIN code serviceability, shipping method, order summary, consent, payment selection, review, confirmation, retry/resume.
+
+Required negative and acceptance scenarios: Double submit, stale stock, invalid address, payment timeout, back navigation, accessible errors.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C08 — Payments
+Milestones: R25.
+
+Functional design: Provider adapter, sandbox first, hosted checkout, signed webhook, idempotency, reconciliation, payment pending/success/failure, refunds, partial refunds, COD only if approved.
+
+Required negative and acceptance scenarios: Replay/out-of-order events, signature failure, duplicate charge prevention, no card storage, no live charges.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C09 — Orders
+Milestones: R25,R26,R27.
+
+Functional design: Order number, immutable purchase snapshot, state machine, history, invoice, cancellation, split fulfilment policy, status tracking, customer/admin views.
+
+Required negative and acceptance scenarios: Unauthorized order access, invalid transition, duplicate events, payment/order reconciliation.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C10 — Inventory
+Milestones: R21,R25,R27.
+
+Functional design: SKU stock ledger, available/reserved/on-hand, reservation expiry, adjustments, low stock, stock movements, store allocation, return inspection.
+
+Required negative and acceptance scenarios: Concurrent last-item purchase, release on failed payment, no negative stock, audit.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C11 — Shipping and returns
+Milestones: R27.
+
+Functional design: Serviceability, shipping quotes, tracking, carrier adapter, dispatch, delivery, failed delivery, return request, eligibility window, reason, inspection, refund/exchange policy.
+
+Required negative and acceptance scenarios: Duplicate tracking events, partial return, lost parcel, provider outage, policy boundaries.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C12 — Customer support
+Milestones: R27.
+
+Functional design: Contact form, FAQ, support tickets, order-linked conversation, notification preferences, optional SignalR chat, escalation and moderation.
+
+Required negative and acceptance scenarios: Access control, spam limits, redaction, delivery retries.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C13 — Admin and desktop
+Milestones: R18,R20,R29.
+
+Functional design: Role dashboard, catalogue editor, bulk import/export preview, inventory adjustments, order queues, returns, promotion management, users/roles, store/brand settings, audit log, configurable navigation, tabs, unsaved changes.
+
+Required negative and acceptance scenarios: Server permission checks, CSV injection protection, invalid import rows, audit, destructive confirmation.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C14 — Content and marketing
+Milestones: R22,R29.
+
+Functional design: CMS banners, collections, landing pages, SEO metadata, sitemap, robots, canonical URLs, structured product data, social sharing, consent-aware analytics, newsletter opt-in.
+
+Required negative and acceptance scenarios: Draft preview authorization, sanitized content, broken links, no tracking before required consent.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C15 — Notifications
+Milestones: R17,R27.
+
+Functional design: Email/SMS templates, OTP, order/payment/shipping/return events, locale, outbox, retry, dead-letter, opt-out for marketing.
+
+Required negative and acceptance scenarios: Duplicate event, provider outage, no secrets/OTP in logs, transactional vs marketing distinction.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C16 — Design system
+Milestones: R13,R18,R19,R20.
+
+Functional design: Semantic tokens, brand/light/dark/system themes, typography, spacing, responsive grids, primitives, composed controls, form schema, data grids, dialogs, loading/empty/error/offline states, accessibility, component examples.
+
+Required negative and acceptance scenarios: Theme contrast, keyboard/focus, screen reader, reduced motion, mobile widths, reuse and no hardcoded feature styling.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C17 — Platform security
+Milestones: R14,R15,R17,R30.
+
+Functional design: Tenant isolation, RBAC/entitlements, secrets, CSRF/XSS/SQL injection defenses, CSP, upload validation, audit, privacy retention, backups, rate limits, dependency scanning.
+
+Required negative and acceptance scenarios: Cross-tenant tests, malicious uploads, injection, token revocation, restore drill, no real PII in public repos.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C18 — Operations and reliability
+Milestones: R16,R30,R31.
+
+Functional design: WSL disposable environment, migrations, CI gates, OpenTelemetry, correlation IDs, health/readiness, alerts, queues, retry/backoff, backup/restore, rollback, performance budgets, cost review.
+
+Required negative and acceptance scenarios: Cold start, failed migration, provider outage, load tests, restore and rollback, no paid resources without approval.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## C19 — Mobile experience
+Milestones: R19,R28.
+
+Functional design: MAUI navigation, secure storage, deep links, product browse, cart, checkout, orders, push permission, offline read cache policy, platform-specific accessibility.
+
+Required negative and acceptance scenarios: Expired token, offline/online transition, duplicate submit, device builds and explicit unsupported targets.
+
+Before implementation: enumerate child issues, exact routes, contracts, storage, permissions, policy decisions and test fixtures; obtain owner approval.
+
+## Release journey
+Guest browse → variant → cart → sign-in/guest policy → serviceable address → server-priced checkout → sandbox payment → order confirmation → admin fulfilment → tracking → return/refund → reconciliation. Test failure/recovery at each boundary, across tenant and role. No live payment or production release without explicit approval.
