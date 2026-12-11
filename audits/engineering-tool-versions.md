@@ -16,3 +16,14 @@ Source: [Factory Sandbox revision 95eac724](https://github.com/Azesp/factory-san
 Observed source paths: global.json, generated-library/global.json, generated-library/Directory.Packages.props, .github/workflows/security-acceptance.yml. Candidate evidence: [DevOps PR 57](https://github.com/Azesp/devops/pull/57).
 
 Outstanding: inventory Templates and DevOps, resolved dependency graph, GitHub Actions, CycloneDX, Trivy, official upstream evidence and alternatives. Record exact source references and review dates before approval. Existing successful CI is functional evidence only.
+
+## Additional observed pins
+
+Templates dotnet/library/Directory.Packages.props matches sandbox xUnit, TRX and Coverlet versions. DevOps .github/workflows/dotnet-sbom.yml installs CycloneDX 5.2.0 ([package](https://www.nuget.org/packages/CycloneDX/5.2.0)); lifecycle, runtime and license review pending.
+
+Observed action pins in SBOM workflow (not a complete action inventory):
+- [checkout](https://github.com/actions/checkout/commit/11d5960a326750d5838078e36cf38b85af677262): 11d5960a326750d5838078e36cf38b85af677262
+- [setup-dotnet](https://github.com/actions/setup-dotnet/commit/67a3573c9a986a3f9c594539f4ab511d57bb3ce9): 67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+- [upload-artifact](https://github.com/actions/upload-artifact/commit/ea165f8d65b6e75b540449e92b4886f43607fa02): ea165f8d65b6e75b540449e92b4886f43607fa02
+
+Action release mapping, runner support and advisories pending. Container-security workflow accepts caller-provided Trivy digest; enumerate callers before declaring a version. SDK 10.0.x setup and latestFeature roll-forward are not exact servicing pins; capture resolved SDK in evidence. No adoption approvals.
