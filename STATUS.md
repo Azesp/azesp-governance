@@ -1,6 +1,10 @@
 # Current status
 Engineering foundation acceptance remains open. See MILESTONES.md for execution order and HANDOVER.md for next actions. Historical evidence below is chronological, not an active backlog; later verified decisions supersede earlier entries.
 
+## R01 exact-bundle remediation checkpoint
+
+The [suitability disposition](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md) now maps the critical advisory matches to exact candidate and adopted bundle manifests and their first fixed dependency versions. These are remediation targets for package versions; candidate pin selection, applicability review and R01 acceptance remain open. Sandbox #36 runs separately under its local tracker.
+
 ## R01 action suitability and reporting fixture
 
 [DevOps PR #70](https://github.com/Azesp/devops/pull/70) passed the candidate multi-artifact fixture with both downloaders. The GitHub publisher API was simulated. The [action bundle disposition](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md) records the advisory and license evidence and the remaining live publisher requirement. Tool adoption and R01 acceptance remain open.
