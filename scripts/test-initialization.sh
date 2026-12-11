@@ -9,14 +9,15 @@ case "$*" in
   *default_branch*) echo main ;;
   *.private*) echo true ;;
   */pulls*) case "$MODE" in empty) echo '[]';; existing) echo '[{"html_url":"https://example.invalid/pr/1"}]';; error) exit 1;; malformed) echo '{}';; esac ;;
-  */contents/*) echo inspected >> "$TRACE"; echo '{}' ;;
+  */contents/*) echo "$*" >> "$TRACE"; echo '{}' ;;
   *) exit 99 ;;
 esac
 MOCK
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH" TRACE="$tmp/trace"
 MODE=empty bash scripts/initialize-repository.sh templates
-test "$(wc -l < "$TRACE")" -eq 5
+test "$(wc -l < "$TRACE")" -eq 6
+ grep -q "/contents/SKILL.md?ref=main" "$TRACE"
 rm "$TRACE"
 MODE=existing bash scripts/initialize-repository.sh templates
 test ! -e "$TRACE"
