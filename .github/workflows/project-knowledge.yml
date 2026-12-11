@@ -1,0 +1,22 @@
+name: Project knowledge
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  knowledge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Azesp/azesp-governance
+          ref: main
+          path: .knowledge-validator
+          persist-credentials: false
+      - name: Verify validator fixtures
+        run: python3 .knowledge-validator/scripts/validate-project-knowledge.py --test
+      - name: Validate repository knowledge
+        run: python3 .knowledge-validator/scripts/validate-project-knowledge.py .
