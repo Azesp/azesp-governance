@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "mode": "candidate dispatch only; live authorization and ownership required",
+  "tasks": [
+    {
+      "id": "R01-fixture",
+      "priority": 1,
+      "repository": "Azesp/devops",
+      "issue": "Azesp/azesp-governance#52",
+      "dependsOn": [],
+      "state": "pending",
+      "scope": "Synthetic multi-artifact publisher/consolidator positive, negative and recovery fixture; no adopted pin changes"
+    },
+    {
+      "id": "R01-suitability",
+      "priority": 2,
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#42",
+      "dependsOn": [],
+      "state": "pending",
+      "scope": "Resolve candidate bundled license and advisory applicability with exact evidence; no pin adoption"
+    },
+    {
+      "id": "R01-integration",
+      "priority": 3,
+      "repository": "Azesp/factory-sandbox",
+      "issue": "Azesp/factory-sandbox#6",
+      "dependsOn": [
+        "R01-fixture"
+      ],
+      "state": "pending",
+      "scope": "Integrate validated synthetic fixture and verify exact-head reporting"
+    },
+    {
+      "id": "R01-adoption",
+      "priority": 4,
+      "repository": "Azesp/templates",
+      "issue": "Azesp/azesp-governance#52",
+      "dependsOn": [
+        "R01-fixture",
+        "R01-suitability",
+        "R01-integration"
+      ],
+      "state": "pending",
+      "scope": "Adopt only explicitly accepted suitable workflow pins"
+    }
+  ]
+}
