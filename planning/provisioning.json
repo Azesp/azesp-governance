@@ -10,5 +10,15 @@
   {
     "name": "factory-sandbox",
     "description": "Private permanent engineering sandbox for repository factory, templates and CI validation"
+  },
+  {
+    "name": "dbops",
+    "description": "Azesp database lifecycle automation",
+    "visibility": "public"
+  },
+  {
+    "name": "testops",
+    "description": "Azesp testing lifecycle automation",
+    "visibility": "public"
   }
 ]
