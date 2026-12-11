@@ -19,3 +19,7 @@ Inspected azasp/az-data-access master source files (blob SHA):
 - source/AZ.DataAccess.Oracle/AZ.DataAccess.Oracle.csproj: 000d9818eb17e30240269f455cd4c6a4948f0572 — netstandard2.1, Oracle.ManagedDataAccess 23.8.0.
 - source/AZ.DbDeploy/AZ.DbDeploy.csproj: f45b211a723d83e2aa05e464cd0f704ad498db54 — net8.0 CLI azdbdeploy, Serilog, references core and SQL Server projects.
 No separate PostgreSQL project in inspected tree. No runtime behavior or security conclusion from contracts alone. Next inspect implementations, deployment semantics, callers, tests and other repositories. Avoid credential-bearing files. Resolve actual commit refs in subsequent audit. Architecture recommendations provisional; no production provisioning authorized.
+
+## DbDeploy and API Tester follow-up
+- DbDeploy source project located inside `azasp/az-data-access`, not a standalone repository. Verified commit `8babe9a5b1df2926fe217e56e098b10d59412765`, path `source/AZ.DbDeploy/AZ.DbDeploy.csproj`, blob `f45b211a723d83e2aa05e464cd0f704ad498db54`. .NET 8 executable, .NET tool package AZDbDeploy, command azdbdeploy, SQL Server and core project references. Legacy dependency pins are evidence only, not approved for reuse. Runtime semantics remain unverified.
+- API Tester: `azasp/AZ.ApiTester` initial commit `fddc9139680a064ddf0550cc15504ddf350ca02b` contains README, LICENSE and .gitignore only. Search other legacy projects for actual implementation. Track #60 and #61. No legacy writes.
