@@ -2,7 +2,7 @@
 Status: proposed; owner architecture approval and mandatory foundation acceptance pending. Refs #61, Azesp/devops#20. No product implementation authorized by this document.
 
 ## Scope
-.NET 10 CLI and reusable libraries; SQL Server and PostgreSQL in the first MVP, with shared provider contracts and real integration tests for both. ADO.NET/Dapper, no EF. Driver, container and tool versions not selected until mandatory suitability preflight. No release authorization.
+.NET 10 CLI and reusable libraries; SQL Server and PostgreSQL in the first MVP, with shared provider contracts and real integration tests for both. Native ADO.NET through shared Data Access; no mandatory Dapper or EF. Driver, container and tool versions not selected until mandatory suitability preflight. No release authorization.
 
 ## Legacy evidence
 Read-only source azasp/az-data-access commit 8babe9a5b1df2926fe217e56e098b10d59412765, source/AZ.DbDeploy/DeploymentProcessor.cs and Program.cs. Existing group/folder ordering, file hashes, history, validation and SQL Server execution. Observed unordered file enumeration, initialization before test-run check, empty adhoc folder, apparently inverted object-hash mismatch and swallowed initialization errors. Source observations only; full legacy inventory and runtime reproduction outstanding.
