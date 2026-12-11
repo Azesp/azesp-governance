@@ -24,8 +24,8 @@ if PRIVATE=true bash scripts/initialize-public-knowledge.sh data-access; then ex
 if bash scripts/initialize-public-knowledge.sh unapproved; then exit 1; fi
 test -z "$(git --git-dir="$REMOTE" for-each-ref)"
 bash scripts/initialize-public-knowledge.sh data-access
-test "$(git --git-dir="$REMOTE" ls-tree -r --name-only main | wc -l)" -eq 10
-for path in skills/README.md docs/README.md; do
+test "$(git --git-dir="$REMOTE" ls-tree -r --name-only main | wc -l)" -eq 12
+for path in skills/README.md docs/README.md .github/workflows/project-knowledge.yml .github/workflows/publish-quality.yml; do
   git --git-dir="$REMOTE" show "main:$path" >/dev/null
 done
 before=$(git --git-dir="$REMOTE" rev-parse main)
