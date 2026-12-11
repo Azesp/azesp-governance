@@ -6,3 +6,5 @@
 5. Continue optional foundation improvements in parallel without blocking either product; preserve mandatory acceptance, security, licensing and version suitability gates.
 6. Further libraries and business applications, migration and deployment validation according to approved scope.
 Use GitHub Issues for epics, stories and acceptance criteria. Apply the current repository visibility policy. Do not provision unapproved candidate repositories or deploy production without approval.
+
+Exception: user approved empty public `Azesp/dbdeploy` repository provisioning before foundation acceptance; implementation remains gated. See repository catalogue. No other repository visibility changes.
