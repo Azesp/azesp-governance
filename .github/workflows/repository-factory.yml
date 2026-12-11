@@ -89,7 +89,9 @@ jobs:
           echo "Installation authentication verified."
           reconcile_inventory() {
             gh api --paginate --slurp /installation/repositories | jq '[.[].repositories[]]' > /tmp/factory-visible.json
-            python3 scripts/reconcile-repositories.py planning/approved-repositories.json /tmp/factory-visible.json
+            gh api --method GET /repos/Azesp/azesp-governance/contents/planning/approved-repositories.json -f ref=main --jq .content | base64 -d > /tmp/factory-inventory-approved.json
+            python3 scripts/reconcile-repositories.py --public-summary /tmp/factory-inventory-approved.json /tmp/factory-visible.json
+            rm -f /tmp/factory-visible.json /tmp/factory-inventory-approved.json
           }
           if [ "$CREATE" != "true" ]; then
             reconcile_inventory
