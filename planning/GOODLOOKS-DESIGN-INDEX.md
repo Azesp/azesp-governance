@@ -25,3 +25,5 @@ Exact contracts and approvals remain pending; earlier pending list refers to imp
 - [GOODLOOKS-DATABASE-CONTRACTS.md](GOODLOOKS-DATABASE-CONTRACTS.md)
 - [GOODLOOKS-COMPONENT-CONTRACTS.md](GOODLOOKS-COMPONENT-CONTRACTS.md)
 - [GOODLOOKS-PACKAGE-CONTRACTS.md](GOODLOOKS-PACKAGE-CONTRACTS.md)
+
+- [Initial architecture closure register](GOODLOOKS-INITIAL-CLOSURE.md)
