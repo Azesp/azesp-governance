@@ -1,5 +1,5 @@
 # Baseline repository catalogue
-Status: naming approved; repository boundaries and creation sequence subject to architecture validation. All new repositories private in Azesp. Do not provision all at once.
+Status: naming approved; repository boundaries and creation sequence subject to architecture validation. New repositories public by default; later private transition requires owner approval and access validation. Do not provision all at once.
 | Repository | Package family / responsibility |
 |---|---|
 | azesp-governance | Governance (existing) |
@@ -43,4 +43,7 @@ Azesp TestOps (`Azesp/testops`, root namespace `Azesp.TestOps`, proposed CLI `az
 Owner explicitly approved public `Azesp/dbops` and `Azesp/testops` provisioning through the governance repository factory, in parallel with foundation acceptance. No further confirmation is required for routine factory changes, validated PR merges or creation of these two repositories. Track #63; extend manifest with explicit visibility, preserve existing private repositories, fail closed on visibility mismatch, and review public-safe initial content. Use factory rather than asking owner to create repositories manually. Verify actual creation, visibility and initial content. Product implementation remains gated by mandatory foundation and applicable architecture acceptance. No legacy writes, secrets or unapproved releases.
 
 ## Approved CodeGen and Forge provisioning
-Owner approved separate private codegen and forge repositories (#78). CodeGen owns reusable compile-time infrastructure; Forge consumes it as needed. Product-specific contracts remain with products; no reverse dependencies. Provision through factory, verify metadata after merge. No implementation or release approval implied.
+Owner approved separate public codegen and forge repositories (#78). CodeGen owns reusable compile-time infrastructure; Forge consumes it as needed. Product-specific contracts remain with products; no reverse dependencies. Provision through factory, verify metadata after merge. No implementation or release approval implied.
+
+## Owner visibility policy (2026-12-11)
+New Azesp repositories are public by default, including CodeGen and Forge. Convert to private later only on explicit owner approval after validating cross-repository access and CI. This supersedes earlier private-default wording. Preserve existing visibility; never publish secrets or internal-only material. Explicit public visibility in factory manifests is mandatory for new repositories.
