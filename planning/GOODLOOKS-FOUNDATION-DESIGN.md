@@ -25,3 +25,6 @@ Approve package graph, primitive API, target frameworks, dependency/license suit
 - [DECORATOR-STANDARD.md](architecture/DECORATOR-STANDARD.md)
 - [ARCHITECTURE-ENFORCEMENT.md](architecture/ARCHITECTURE-ENFORCEMENT.md)
 R03 approval and pilot evidence required before these become mandatory implementation standards.
+
+## Owner decision checkpoint
+Separate Abstractions and Attributes approved; local identifier pilot before standalone Primitives. IDataSource contract review mandatory.
