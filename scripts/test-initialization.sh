@@ -16,7 +16,7 @@ MOCK
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH" TRACE="$tmp/trace"
 MODE=empty bash scripts/initialize-repository.sh templates
-test "$(wc -l < "$TRACE")" -eq 14
+test "$(wc -l < "$TRACE")" -eq 15
 grep -q "/contents/SKILL.md?ref=main" "$TRACE"
 grep -q "/contents/.github/workflows/project-knowledge.yml?ref=main" "$TRACE"
 grep -q "/contents/.github/workflows/publish-quality.yml?ref=main" "$TRACE"
