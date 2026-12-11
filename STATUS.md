@@ -1,4 +1,15 @@
-# Status
+# Current status
+Engineering foundation acceptance remains open. See MILESTONES.md for execution order and HANDOVER.md for next actions. Historical evidence below is chronological, not an active backlog; later verified decisions supersede earlier entries.
+
+- Manual sandbox execution passed: run 48759945132.
+- Template editorconfig parity and negative reporting verified; reconcile remaining mandatory criteria in Azesp/factory-sandbox#6.
+- Private cross-repository access deferred for public products; optional scanner adoption, coverage threshold enhancements and CycloneDX upgrades nonblocking.
+- Active tool suitability and licensing remain open (#42/#52); verify actual artifacts and official evidence before acceptance.
+- Public Data Access, CodeGen, Forge, DbOps and TestOps provisioned; no product implementation completion claimed.
+- Native Data Access and CodeGen first slices prioritized after applicable gates (#88/#87); PR #89 pending architecture reconciliation.
+- Project skill rollout #90 incomplete; this change establishes central instructions, not cross-repository enforcement or cold-start acceptance.
+
+## Historical evidence (superseded where conflicting)
 Engineering foundation is not yet accepted.
 
 ## Verified milestones
