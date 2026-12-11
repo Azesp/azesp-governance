@@ -3,6 +3,7 @@ import argparse
 import pathlib
 import re
 import tempfile
+from urllib.parse import unquote, urlsplit
 
 REQUIRED = ("SKILL.md", "AGENTS.md", "README.md", "ARCHITECTURE.md",
             "DECISIONS.md", "STATUS.md", "HANDOVER.md", "ROADMAP.md")
@@ -17,6 +18,31 @@ def validate(root):
     agents = root / "AGENTS.md"
     if agents.is_file() and not re.search(r"\]\((?:\./)?SKILL\.md\)", agents.read_text(encoding="utf-8")):
         errors.append("AGENTS.md must link local SKILL.md")
+    # Inline relative links in required root documents; external URLs and
+    # fragment-only references are deliberately outside this offline check.
+    for name in REQUIRED:
+        path = root / name
+        if not path.is_file():
+            continue
+        fenced = False
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if re.match(r"^\s*(?:\x60{3,}|~{3,})", line):
+                fenced = not fenced
+                continue
+            if fenced:
+                continue
+            for match in re.finditer(r"\]\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)", line):
+                target = match.group(1).strip("<>")
+                try:
+                    url = urlsplit(target)
+                except ValueError:
+                    errors.append(f"Invalid link in {name}: {target}")
+                    continue
+                if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
+                    continue
+                destination = (path.parent / unquote(url.path)).resolve()
+                if root.resolve() not in (destination, *destination.parents) or not destination.exists():
+                    errors.append(f"Broken local link in {name}: {target}")
     return errors
 
 
@@ -41,6 +67,15 @@ def self_test():
         (root / "AGENTS.md").write_text("# No discovery\n", encoding="utf-8")
         if not validate(root):
             raise SystemExit("Missing discovery fixture failed")
+        (root / "AGENTS.md").write_text("[Skill](SKILL.md)" + "\n", encoding="utf-8")
+        skill = root / "SKILL.md"
+        skill.write_text("[Status](STATUS.md#status) [External](https://example.invalid/missing) [Anchor](#purpose)\n", encoding="utf-8")
+        if validate(root):
+            raise SystemExit("Valid local link fixture failed")
+        for target in ("missing.md", "../outside.md"):
+            skill.write_text(f"[Broken]({target})\n", encoding="utf-8")
+            if not any("Broken local link" in error for error in validate(root)):
+                raise SystemExit(f"Broken link fixture failed: {target}")
     print("Knowledge validation fixtures passed")
 
 
