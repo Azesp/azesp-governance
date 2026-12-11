@@ -21,3 +21,6 @@ Both providers: fresh/incremental/idempotent deployment, mixed migration, checks
 
 ## Open decisions
 Exact schema, migration identity and journal model, provider capabilities, CLI/package naming clearance, legacy inventory completion and mandatory foundation evidence. Architecture approval required before implementation. Owner discussions recorded in #61 comments 7613849429, 7613913563, 7613935776.
+
+## Owner requirement alignment (#61, #82)
+The shared Data Access library owns native connection builders, profiles, parameter resolution and connection/transaction primitives; DbOps owns migration orchestration and journal semantics. See [Data Access architecture](DATA-ACCESS-ARCHITECTURE.md) for mandatory incremental deployment, live object fingerprint checks even on unchanged scripts, independent scoped version/hash overrides, explicit audited baseline refresh without script execution, and dual-provider acceptance. This supersedes earlier ownership wording. Source checksum and live canonical fingerprint are distinct. Unknown metadata must not silently pass. DbOps validates shared routine contracts and deploys isolated test databases for TestOps. Exact CLI and journal schema remain proposals.
