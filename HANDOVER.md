@@ -18,3 +18,6 @@ Public generic provisioning and positive/negative/recovery publisher acceptance 
 
 ## Proposed Good Look architecture assessment handover (PR #127)
 Read AGENTS.md assessment and handover persistence rules and planning/GOODLOOKS-INITIAL-CLOSURE.md. Review exact PR #127 revision, record evidence and findings against #126, propose corrections and identify eligible milestones. Assessment is not implementation approval. Persist findings via authorized separate assessment PR, update STATUS/HANDOVER, link evidence and stop for review. If read-only, return structured report and write blocker. No squash merges. Latest architecture CI and independent assessment remain unverified.
+
+## Consolidated finding disposition checkpoint
+See [all eleven proposed dispositions](planning/assessments/GOODLOOKS-FINDINGS-DISPOSITION.md). GL01 parity verified; GL02 fixture scope proposed and workflow success at ebdb1eac. Remaining owner decisions and live foundation issues are listed there. No implementation authorization. Review combined exact-head CI and owner decision packet before accepting gates.
