@@ -26,7 +26,7 @@ jobs:
       - run: bash scripts/test-foundation.sh
       - run: python3 scripts/validate-catalogue.py --test && python3 scripts/validate-catalogue.py
       - run: |
-          jq -e 'type == "array" and length > 0 and all(.[]; type == "object" and (keys == ["description","name"]) and (.name | type == "string" and test("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")) and (.description | type == "string" and length > 0 and length <= 200)) and ([.[].name] | length == (unique | length))' planning/provisioning.json
+          jq -e 'type == "array" and length > 0 and all(.[]; type == "object" and ((keys == ["description","name"]) or (keys == ["description","name","visibility"] and (.visibility == "public" or .visibility == "private"))) and (.name | type == "string" and test("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")) and (.description | type == "string" and length > 0 and length <= 200)) and ([.[].name] | length == (unique | length))' planning/provisioning.json
   provision:
     needs: validate
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -66,16 +66,19 @@ jobs:
           while IFS= read -r entry; do
             name=$(jq -r .name <<< "$entry")
             description=$(jq -r .description <<< "$entry")
+            visibility=$(jq -r '.visibility // "private"' <<< "$entry")
+            private=true
+            if [ "$visibility" = public ]; then private=false; fi
             if existing=$(gh api --include "/repos/Azesp/$name" 2>&1); then
               existing=$(gh api "/repos/Azesp/$name")
-              jq -e --arg name "Azesp/$name" '.private == true and .full_name == $name' <<< "$existing" >/dev/null
-              echo "Verified existing private repository: $name"
-              bash scripts/initialize-repository.sh "$name"
+              jq -e --arg name "Azesp/$name" --argjson private "$private" '.private == $private and .full_name == $name' <<< "$existing" >/dev/null
+              echo "Verified existing $visibility repository: $name"
+              if [ "$private" = true ]; then bash scripts/initialize-repository.sh "$name"; fi
             elif grep -qE 'HTTP/[0-9.]+ 404|HTTP 404' <<< "$existing"; then
-              bash scripts/create-from-foundation.sh "$name" "$description"
+              bash scripts/create-from-foundation.sh "$name" "$description" "$visibility"
             else
               echo "Repository lookup failed: $name" >&2
               exit 1
             fi
-            gh api "/repos/Azesp/$name" --jq .private | grep -qx true
+            gh api "/repos/Azesp/$name" --jq .private | grep -qx "$private"
           done < <(jq -c '.[]' planning/provisioning.json)
