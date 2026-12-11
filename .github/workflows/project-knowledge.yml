@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Azesp/azesp-governance
-          ref: b5773e10ad1f3aac3c70911de6176ac10e01ffa6
+          ref: fec8303fa77b1083440b300e3a828627bc8f77b2
           path: .knowledge-validator
           persist-credentials: false
       - name: Verify validator fixtures
