@@ -11,3 +11,12 @@ Draft logical designs (physical schemas, OpenAPI and exact permissions still pen
 - [Data](GOODLOOKS-DATA-DESIGN.md)
 - [API](GOODLOOKS-API-DESIGN.md)
 - [Security](GOODLOOKS-SECURITY-DESIGN.md)
+
+Additional proposed designs:
+- [GOODLOOKS-SCREEN-DESIGN.md](GOODLOOKS-SCREEN-DESIGN.md)
+- [GOODLOOKS-LOCALIZATION-DESIGN.md](GOODLOOKS-LOCALIZATION-DESIGN.md)
+- [GOODLOOKS-PERMISSION-MATRIX.md](GOODLOOKS-PERMISSION-MATRIX.md)
+- [GOODLOOKS-EVENT-DESIGN.md](GOODLOOKS-EVENT-DESIGN.md)
+- [GOODLOOKS-DEPLOYMENT-DESIGN.md](GOODLOOKS-DEPLOYMENT-DESIGN.md)
+- [GOODLOOKS-TEST-DESIGN.md](GOODLOOKS-TEST-DESIGN.md)
+Exact contracts and approvals remain pending; earlier pending list refers to implementation-ready artifacts.
