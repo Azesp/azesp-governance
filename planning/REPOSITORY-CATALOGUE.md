@@ -20,14 +20,15 @@ Status: naming approved; repository boundaries and creation sequence subject to 
 | desktop | Azesp.Desktop.* |
 | schema | Azesp.Schema.Core / Azesp.Schema.Tool |
 | probe | Azesp.Probe.Core / Azesp.Probe.Tool |
-| forge | Azesp.Forge.Core / Azesp.Forge.Generators / Azesp.Forge.Tool |
+| codegen | Azesp.CodeGen reusable attributes, generators and analyzers |
+| forge | Azesp.Forge.Core / Azesp.Forge.Tool; scaffolding and external orchestration |
 | query | Azesp.Query.Core / Azesp.Query.Tool |
 | goodlooks-api | Backend |
 | goodlooks-web | React frontend |
 | goodlooks-desktop | WPF application |
 | goodlooks-database | Schemas and migrations |
 
-24 planned repositories including governance. One repository per cohesive library family; avoid unnecessary fragmentation. Data packages initially proposed: Abstractions, Core, SqlServer, PostgreSql, DependencyInjection under Azesp.Data. Default registry proposed: GitHub Packages and GHCR; no artifacts published yet.
+25 planned baseline repositories including governance. One repository per cohesive library family; avoid unnecessary fragmentation. Data packages initially proposed: Abstractions, Core, SqlServer, PostgreSql, DependencyInjection under Azesp.Data. Default registry proposed: GitHub Packages and GHCR; no artifacts published yet.
 
 ## Approved engineering sandbox
 `factory-sandbox` — permanent private infrastructure validation repository, separate from the 24 production/foundation candidates. Owner approved sandbox pilot and parallel read-only legacy audit. No production dependencies or public publishing.
@@ -40,3 +41,6 @@ Azesp TestOps (`Azesp/testops`, root namespace `Azesp.TestOps`, proposed CLI `az
 
 ## Standing owner authorization — DbOps and TestOps
 Owner explicitly approved public `Azesp/dbops` and `Azesp/testops` provisioning through the governance repository factory, in parallel with foundation acceptance. No further confirmation is required for routine factory changes, validated PR merges or creation of these two repositories. Track #63; extend manifest with explicit visibility, preserve existing private repositories, fail closed on visibility mismatch, and review public-safe initial content. Use factory rather than asking owner to create repositories manually. Verify actual creation, visibility and initial content. Product implementation remains gated by mandatory foundation and applicable architecture acceptance. No legacy writes, secrets or unapproved releases.
+
+## Approved CodeGen and Forge provisioning
+Owner approved separate private codegen and forge repositories (#78). CodeGen owns reusable compile-time infrastructure; Forge consumes it as needed. Product-specific contracts remain with products; no reverse dependencies. Provision through factory, verify metadata after merge. No implementation or release approval implied.
