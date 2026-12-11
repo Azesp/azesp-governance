@@ -21,3 +21,6 @@ Read AGENTS.md assessment and handover persistence rules and planning/GOODLOOKS-
 
 ## Consolidated finding disposition checkpoint
 See [all eleven proposed dispositions](planning/assessments/GOODLOOKS-FINDINGS-DISPOSITION.md). GL01 parity verified; GL02 fixture scope proposed and workflow success at ebdb1eac. Remaining owner decisions and live foundation issues are listed there. No implementation authorization. Review combined exact-head CI and owner decision packet before accepting gates.
+
+## Owner decision checkpoint
+Read planning/GOODLOOKS-OWNER-DECISIONS.md before continuing. Next: reconcile #6/#42/#52/#90 and exact IDataSource contract; no provisioning or product implementation yet.
