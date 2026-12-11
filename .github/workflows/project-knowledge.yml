@@ -17,6 +17,33 @@ jobs:
           path: .knowledge-validator
           persist-credentials: false
       - name: Verify validator fixtures
+        id: fixtures
         run: python3 .knowledge-validator/scripts/validate-project-knowledge.py --test
       - name: Validate repository knowledge
+        id: repository
+        if: always()
         run: python3 .knowledge-validator/scripts/validate-project-knowledge.py .
+      - name: Produce knowledge report
+        if: always()
+        env:
+          FIXTURES: ${{ steps.fixtures.outcome }}
+          REPOSITORY: ${{ steps.repository.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          checks = {"fixtures": os.environ["FIXTURES"], "repository": os.environ["REPOSITORY"]}
+          passed = sum(v == "success" for v in checks.values())
+          skipped = sum(v == "skipped" for v in checks.values())
+          failed = len(checks) - passed - skipped
+          ok = passed == len(checks)
+          report = {"schemaVersion":"1.0","tool":{"name":"project-knowledge","version":"1"},"runId":os.environ["GITHUB_RUN_ID"],"category":"knowledge","status":"passed" if ok else "failed","durationMs":0,"summary":{"total":len(checks),"passed":passed,"failed":failed,"skipped":skipped,"warnings":0},"findings":[{"code":k,"severity":"high","message":"Knowledge check did not pass"} for k,v in checks.items() if v != "success"],"artifacts":[],"qualityGate":{"passed":ok}}
+          out = pathlib.Path("knowledge-report")
+          out.mkdir(exist_ok=True)
+          (out / "report.json").write_text(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: quality-report-knowledge-${{ github.run_attempt }}
+          path: knowledge-report/
+          if-no-files-found: error
