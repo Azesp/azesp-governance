@@ -1,6 +1,12 @@
 # Current handover
 Read AGENTS.md, SKILL.md, MILESTONES.md, STATUS.md and applicable standards. Inspect live issues, open PRs and exact-head CI before acting. Current priorities: #90 project knowledge rollout and cold-start validation; mandatory foundation Azesp/factory-sandbox#6 and active tool suitability #42/#52; reconcile native Data Access proposal #89 and first-slice issues #88/#87. Do not duplicate active PRs. Manual sandbox execution passed (run 48759945132); private access deferred, optional scanner upgrades nonblocking. Product implementation remains gated by applicable mandatory acceptance and architecture approval. Legacy azasp read-only. Record ownership, exact evidence and next action; continue through eligible merges until milestone acceptance. Codex cross-repository writes and CI monitoring remain to be demonstrated. Historical details are in git history and linked issues.
 
+## Good Look architecture review checkpoint
+
+Start with the [Codex assessment](planning/assessments/CODEX-ARCHITECTURE-ASSESSMENT.md) and [readiness decisions](planning/assessments/CODEX-IMPLEMENTATION-READINESS.md). The assessment applies to PR #127 at `6a219f0cbb49e7d9710755e02bca791eee1320e7`. #126 tracks disposition. Compare later architecture revisions before carrying any finding forward.
+
+Owner review sequence: reconcile the recorded R10/R31 prerequisite discrepancies and acceptance targets, record outstanding foundation and writer evidence, then decide R03 provider/package/licensing scope and R12 release and contract scope. Record each disposition with its finding ID and preserve prior decision history. The identifier pilot remains proposed. At the reviewed revision the resolver selected zero implementation tasks.
+
 ## M01 bootstrap checkpoint
 Templates #25 and governance #94–#97 merged. Structural validator and public renderer fixtures passed; isolated Git bootstrap passed in run 48781752501. Owner manually dispatched factory; subsequent direct main-branch readback verified all eight nonempty knowledge documents in each of data-access, codegen, forge, dbops and testops (40/40), including all five AGENTS-to-SKILL links. Individual workflow logs and exact initial commit IDs remain unverified. Initial document bootstrap is complete. Complete project-specific knowledge, target enforcement and cold-start checks. Codex transfer requires verified single-writer coordination. Data Access proposal #89 is merged; applicable architecture acceptance remains outstanding.
 
