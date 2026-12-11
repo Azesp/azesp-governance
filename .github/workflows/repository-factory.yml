@@ -108,6 +108,7 @@ jobs:
           fi
           if jq -e 'length > 0' /tmp/factory-targets.json >/dev/null; then
             jq -e '.permissions.workflows == "write" and .permissions.contents == "write" and .permissions.administration == "write"' <<< "$token_response" >/dev/null || { echo "::error::Factory requires workflows, contents and administration write permissions"; exit 1; }
+            jq -e '.permissions.issues == "write" or .permissions.pull_requests == "write"' <<< "$token_response" >/dev/null || { echo "::error::Factory requires issues or pull requests write permission for delivery labels"; exit 1; }
           fi
           while IFS= read -r entry; do
             name=$(jq -r .name <<< "$entry")
