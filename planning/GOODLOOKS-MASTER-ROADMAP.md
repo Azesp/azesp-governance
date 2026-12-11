@@ -134,7 +134,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 - Repository: `goodlooks-infrastructure` (candidate until inventory/approval)
 - Prerequisites: R12, R09, R10
 - Execution: Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates
-- Acceptance: Reproducible local/CI environment and negative gates
+- Acceptance: Reproducible local/CI environment and negative gates Proposed GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ### R17 — Identity and tenant entitlements
@@ -232,14 +232,14 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 - Repository: `goodlooks-infrastructure` (candidate until inventory/approval)
 - Prerequisites: R16, R26, R27, R28, R29, R31
 - Execution: Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs
-- Acceptance: Staging E2E, recovery evidence and explicit production authorization
+- Acceptance: Staging E2E, recovery evidence and explicit production authorization Proposed GL-02 target: actual staging product journeys; fixtures insufficient. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ### R31 — Reusable product CI integration
 - Repository: `devops` (candidate until inventory/approval)
 - Prerequisites: R09, R10
 - Execution: Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency
-- Acceptance: Disposable DB/API CI positive/negative/recovery
+- Acceptance: Disposable DB/API CI positive/negative/recovery Proposed GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ## Completion
