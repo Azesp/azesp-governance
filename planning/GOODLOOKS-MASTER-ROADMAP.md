@@ -250,3 +250,6 @@ Run `python3 scripts/resolve-goodlooks-tasks.py --test --agents 1` or `--agents 
 
 ## Mandatory reusable theme-driven UI
 R13/R18/R19/R20 establish shared semantic design tokens and client-native reusable component libraries (React, MAUI, WPF). Support light/dark/system and validated brand overrides, persisted preference and fallback. Tokens cover colors, typography, spacing, radius, focus, breakpoints and motion. Use primitives, composed forms/tables/dialogs/notifications, responsive shells and governed entity list/form/detail templates. No duplicated controls or hardcoded feature styling. Feature milestones R22/R24/R26/R28/R29 must consume shared components; missing controls require reviewed library extension. R21 requires E.5 acceptance. Test theme switching, contrast, keyboard/focus, responsive sizes, loading/error states and reuse. Server-side authorization remains mandatory. Exact package boundaries and theme persistence require approved ADR; no new repo implied.
+
+## Detailed commerce design
+R00/R12 must reconcile [commerce design baseline](GOODLOOKS-COMMERCE-DESIGN.md) with original epic portfolio. Each domain must become approved child issues with universal feature contract and negative scenarios before implementation. This catalogue does not override owner-approved policies.
