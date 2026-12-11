@@ -353,3 +353,6 @@ Repository: devops. Prerequisites: R09, R10.
 4. Use isolated branch named feature/r31-<approved-scope> (docs/ for planning). For .NET projects discover actual solution/project and global.json; run dotnet --info, then approved restore/build/test commands against discovered paths. For React discover package.json and lockfile; use matching locked package manager and declared scripts. For SQL use disposable provider instances and approved DbOps commands. Do not run irrelevant commands or install unverified versions.
 5. Acceptance: Disposable DB/API CI positive/negative/recovery. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests.
 6. Update target STATUS/HANDOVER and linked issue. Open one cohesive PR, stop for joint review; no auto merge. After owner-authorized merge verify main and record acceptance. If blocked record reason, missing input, owner and next action.
+
+## Mandatory UI overlay
+For R13/R18/R19/R20/R22/R24/R26/R28/R29 apply the theme-driven UI section in GOODLOOKS-MASTER-ROADMAP.md and DAG. Record component imports, semantic tokens, theme provider, responsive and accessibility test evidence. Reject duplicated controls and hardcoded feature styling.
