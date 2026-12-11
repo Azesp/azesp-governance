@@ -31,3 +31,6 @@ Status: naming approved; repository boundaries and creation sequence subject to 
 
 ## Approved engineering sandbox
 `factory-sandbox` — permanent private infrastructure validation repository, separate from the 24 production/foundation candidates. Owner approved sandbox pilot and parallel read-only legacy audit. No production dependencies or public publishing.
+
+## Approved public repository exception
+`Azesp/dbdeploy` may be provisioned as an empty public repository in parallel with foundation acceptance, per user approval. No legacy source, internal configuration, credentials or unapproved license/release may be published. Product implementation remains gated by foundation and architecture acceptance. All other visibility defaults remain unchanged. Repository creation is pending: current connector exposes no create-repository action.
