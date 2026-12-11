@@ -16,7 +16,7 @@ if (( count > 0 )); then
 fi
 declare -A files
 files[AGENTS.md]='# Agent instructions
-Read and follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and applicable standards. Use focused PRs, validated merges, private artifacts and no secrets. Update STATUS.md and HANDOVER.md.'
+Read [SKILL.md](SKILL.md) and follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and applicable standards. Use focused PRs, validated merges, private artifacts and no secrets. Update STATUS.md and HANDOVER.md.'
 files[SKILL.md]="# Project skill
 Repository: $repo
 Read AGENTS.md, STATUS.md, HANDOVER.md and central governance at https://github.com/Azesp/azesp-governance/blob/main/SKILL.md. Establish approved project purpose, architecture, end goal and acceptance criteria before implementation. Inspect current issues, source and exact-head CI; record verified achievements, blockers and next actions. Missing knowledge documents remain initialization gaps under governance #90."
@@ -27,6 +27,18 @@ Repository provisioned. Implementation and runtime validation pending.'
 files[HANDOVER.md]='# Handover
 Read AGENTS.md and canonical governance before implementation. Record actual validation evidence.'
 files[.kiro/steering/governance.md]=$'---\ninclusion: always\n---\nFollow AGENTS.md and canonical Azesp governance. GitHub Issues are the engineering tracker; never invent IDs.'
+files[README.md]='# Project
+Purpose and scope require approval.'
+files[ARCHITECTURE.md]='# Architecture
+Pending approved architecture.'
+files[DECISIONS.md]='# Decisions
+No new decisions implied by initialization.'
+files[ROADMAP.md]='# Roadmap
+Follow approved governance milestones.'
+files[skills/README.md]='# Skills
+Read [root skill](../SKILL.md).'
+files[docs/README.md]='# Documentation
+Read [architecture](../ARCHITECTURE.md).'
 missing=()
 for path in "${!files[@]}"; do
   if result=$(gh api --include "/repos/$repo/contents/$path?ref=$base" 2>&1); then

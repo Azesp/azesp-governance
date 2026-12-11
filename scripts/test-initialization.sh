@@ -16,7 +16,7 @@ MOCK
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH" TRACE="$tmp/trace"
 MODE=empty bash scripts/initialize-repository.sh templates
-test "$(wc -l < "$TRACE")" -eq 6
+test "$(wc -l < "$TRACE")" -eq 12
  grep -q "/contents/SKILL.md?ref=main" "$TRACE"
 rm "$TRACE"
 MODE=existing bash scripts/initialize-repository.sh templates
