@@ -15,3 +15,6 @@ Before any logical engineering change, search for an existing GitHub issue in th
 Native auto-merge is not required for current private repositories. Agents independently verify applicable CI success, issue linkage, scope and mergeability before squash merging routine approved PRs. Never bypass checks or required reviews. No unapproved high-impact changes.
 
 Read standards/CODING-STANDARDS.md for canonical coding conventions and legacy comparison.
+
+## Mandatory version preflight
+Before selecting or changing any tool or dependency version, read and apply [version suitability](standards/version-suitability.md). Record official evidence before implementation; block adoption when suitability is unknown. Applies to all agents and automation.
