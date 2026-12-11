@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "generic": {
+      "version": 1,
+      "visibility": [
+        "public",
+        "private"
+      ],
+      "baseline": "knowledge"
+    },
+    "dotnet-library": {
+      "version": 1,
+      "visibility": [
+        "public"
+      ],
+      "templateRepository": "Azesp/templates",
+      "templateRef": "30841f330e1e61c5f47d6b8c4798266ca42d0b37",
+      "templatePath": "dotnet/library",
+      "categories": [
+        "build",
+        "test",
+        "code-quality",
+        "coverage",
+        "dependency-security",
+        "sbom",
+        "knowledge"
+      ],
+      "requiredCheck": "consolidate / consolidate"
+    }
+  }
+}

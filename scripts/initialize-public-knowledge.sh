@@ -15,13 +15,17 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 python3 scripts/render-public-knowledge.py "$name" "$tmp"
 python3 scripts/validate-project-knowledge.py "$tmp"
-python3 scripts/validate-capability-drift.py "$tmp" --manifest planning/public-product-capabilities.json
+manifest=$(mktemp)
+trap 'rm -rf "$tmp"; rm -f "$manifest"' EXIT
+python3 scripts/profile-manifest.py "$name" > "$manifest"
+python3 scripts/validate-capability-drift.py "$tmp" --manifest "$manifest"
 git -C "$tmp" init -b main
 git -C "$tmp" add -- .
 git -C "$tmp" -c user.name="Azesp Repository Factory" -c user.email="factory@users.noreply.github.com" commit -m "Initialize public project knowledge (governance #90)"
 # Explicit empty expected ref prevents overwriting a concurrently initialized main.
 git -C "$tmp" -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --force-with-lease=refs/heads/main: "https://github.com/$repo.git" HEAD:refs/heads/main
-for path in "$tmp"/*.md "$tmp"/skills/README.md "$tmp"/docs/README.md "$tmp"/.github/workflows/*.yml; do
+while IFS= read -r relative; do
+  path="$tmp/$relative"
   gh api --method GET "/repos/$repo/contents/${path#"$tmp"/}" -f ref=main --jq .content | base64 -d | cmp - "$path"
-done
+done < <(jq -r '.requiredFiles[]' "$manifest")
 echo "Verified public knowledge: $repo"

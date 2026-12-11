@@ -11,7 +11,7 @@ prs=$(gh api --method GET "/repos/$repo/pulls" -f state=open -f head="Azesp:$bra
 count=$(jq -er 'if type == "array" then length else error("Expected PR array") end' <<< "$prs")
 if (( count > 0 )); then
   jq -er '.[].html_url' <<< "$prs"
-  echo "Initialization PR already open for $repo"
+  echo "Initialization PR already open for $repo; readiness pending owner review; branch protection not applicable on Free tier"
   exit 0
 fi
 declare -A files
@@ -29,6 +29,7 @@ No secrets or unapproved changes. Codex must not approve or merge PRs.
 Read [AGENTS.md](AGENTS.md), [STATUS.md](STATUS.md), [HANDOVER.md](HANDOVER.md) and central governance at https://github.com/Azesp/azesp-governance/blob/main/SKILL.md.
 # Continuation
 Inspect live issues, source and exact-head CI; record verified achievements, blockers and next actions. Stop for owner review."
+files[.azesp-profile.json]='{"profile": "generic", "version": 1}'
 files[SECURITY.md]='# Security
 Follow https://github.com/Azesp/azesp-governance/blob/main/SECURITY.md. Report vulnerabilities privately to maintainers.'
 files[STATUS.md]='# Status
@@ -64,7 +65,7 @@ for path in "${!files[@]}"; do
   fi
 done
 if (( ${#missing[@]} == 0 )); then
-  echo "Initialization already complete for $repo"
+  echo "Initialization files present for $repo; CI acceptance still required; branch protection not applicable on Free tier"
   exit 0
 fi
 sha=$(gh api "/repos/$repo/git/ref/heads/$base" --jq .object.sha)

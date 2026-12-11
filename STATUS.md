@@ -55,3 +55,6 @@ Templates #25 and governance #94–#97 merged. Structural validator and public r
 
 ## Knowledge enforcement checkpoint
 Governance #99 and #100 merged. Data Access, CodeGen, Forge, DbOps and TestOps #4 merged after exact-head shared workflow fixtures and repository validation passed. See #90 for run IDs and merge evidence. Post-merge CI, required sections and directories, freshness, template alignment and remaining repository coverage are outstanding. No product implementation or Codex transfer acceptance claimed.
+
+## Factory profile checkpoint
+Public generic baseline and protected merge gate verified; see governance #90. Versioned generic and public library profiles implemented in #124 pending exact-head CI and live acceptance. Private generic initialization requires owner review and live CI; no paid branch protection. API and private library profiles are not yet supported. No Codex transfer claimed.

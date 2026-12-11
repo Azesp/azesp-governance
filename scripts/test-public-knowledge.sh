@@ -24,7 +24,7 @@ if PRIVATE=true bash scripts/initialize-public-knowledge.sh data-access; then ex
 if bash scripts/initialize-public-knowledge.sh unapproved; then exit 1; fi
 test -z "$(git --git-dir="$REMOTE" for-each-ref)"
 bash scripts/initialize-public-knowledge.sh data-access
-test "$(git --git-dir="$REMOTE" ls-tree -r --name-only main | wc -l)" -eq 12
+test "$(git --git-dir="$REMOTE" ls-tree -r --name-only main | wc -l)" -eq 13
 for path in skills/README.md docs/README.md .github/workflows/project-knowledge.yml .github/workflows/publish-quality.yml; do
   git --git-dir="$REMOTE" show "main:$path" >/dev/null
 done
@@ -35,7 +35,7 @@ test "$before" = "$(git --git-dir="$REMOTE" rev-parse main)"
 # Exercise a future approved name without changing the real catalogue.
 mkdir -p "$tmp/fixture/scripts" "$tmp/fixture/planning" "$tmp/generated"
 cp scripts/render-public-knowledge.py "$tmp/fixture/scripts/"
-cp planning/public-product-capabilities.json "$tmp/fixture/planning/"
+cp planning/public-product-capabilities.json planning/factory-profiles.json "$tmp/fixture/planning/"
 printf '%s\n' '[{"name":"future-product","visibility":"public","description":"Approved future product"}]' > "$tmp/fixture/planning/provisioning.json"
 printf '%s\n' '[{"name":"future-product","visibility":"public"}]' > "$tmp/fixture/planning/approved-repositories.json"
 python3 "$tmp/fixture/scripts/render-public-knowledge.py" future-product "$tmp/generated"

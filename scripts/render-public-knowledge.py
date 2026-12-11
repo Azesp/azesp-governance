@@ -1,6 +1,8 @@
 """Render public-safe knowledge in an empty local directory; never push."""
 import argparse
 import json
+import subprocess
+import shutil
 from pathlib import Path
 
 PURPOSES = {
@@ -40,7 +42,29 @@ def render(root, name):
     manifest = json.loads((Path(__file__).resolve().parents[1] / "planning/public-product-capabilities.json").read_text())
     if set(docs) != set(manifest["requiredFiles"]):
         raise SystemExit("Knowledge seed differs from capability manifest")
-    docs.update(manifest["workflows"])
+    entry = next(e for e in catalogue if e["name"] == name)
+    profile = entry.get("profile", "generic")
+    profiles = json.loads((Path(__file__).resolve().parents[1] / "planning/factory-profiles.json").read_text())["profiles"]
+    if profile not in profiles or "public" not in profiles[profile]["visibility"]:
+        raise SystemExit("Unsupported public profile")
+    if profile == "dotnet-library":
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            p = profiles[profile]
+            subprocess.run(["git", "init", tmp], check=True, stdout=subprocess.DEVNULL)
+            subprocess.run(["git", "-C", tmp, "fetch", "--depth=1", "https://github.com/" + p["templateRepository"] + ".git", p["templateRef"]], check=True)
+            subprocess.run(["git", "-C", tmp, "checkout", "--detach", "FETCH_HEAD"], check=True)
+            source = Path(tmp) / p["templatePath"]
+            for item in source.iterdir():
+                if item.name in {".template.config", "AGENTS.md", "SKILL.md", "README.md", "ARCHITECTURE.md", "DECISIONS.md", "STATUS.md", "HANDOVER.md", "ROADMAP.md", "docs", "skills"}:
+                    continue
+                if item.is_dir():
+                    shutil.copytree(item, root / item.name)
+                else:
+                    shutil.copy2(item, root / item.name)
+    else:
+        docs.update(manifest["workflows"])
+    docs[".azesp-profile.json"] = json.dumps({"profile": profile, "version": profiles[profile]["version"]}, sort_keys=True) + "\n"
     for name, content in docs.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         with (root / name).open("x", encoding="utf-8") as stream:

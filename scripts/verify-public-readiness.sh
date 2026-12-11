@@ -5,11 +5,13 @@ name="$1"
 repo="Azesp/$name"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-manifest=planning/public-product-capabilities.json
+manifest=$(mktemp)
+trap 'rm -rf "$tmp"; rm -f "$manifest"' EXIT
+python3 scripts/profile-manifest.py "$name" > "$manifest"
 while IFS= read -r path; do
   mkdir -p "$tmp/$(dirname "$path")"
   gh api --method GET "/repos/$repo/contents/$path" -f ref=main --jq .content | base64 -d > "$tmp/$path"
-done < <(jq -r '.requiredFiles[], (.workflows | keys[])' "$manifest")
+done < <(jq -r '.requiredFiles[]' "$manifest")
 python3 scripts/validate-project-knowledge.py "$tmp"
 python3 scripts/validate-capability-drift.py "$tmp" --manifest "$manifest"
 # Do not replace existing protection or silently weaken it.
