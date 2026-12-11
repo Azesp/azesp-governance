@@ -6,3 +6,6 @@ Owner Vikas explicitly approved dependency/testing, package structure, Elegant O
 - D04 identifier pilot: native baseline, immutable value, Composite; expand text, number and decorators only with proven consumers.
 - D05 React storefront/admin first. R21 requires governed web forms, not native foundations. R30 web release excludes R28/R29; native journeys retain own gates and require separate release authorization. Historical E.5 cross-client gate superseded for first web release; native reusable UI gates still apply before respective journeys.
 - GL07/08/09/11 staged adoption gates remain. Foundation evidence and exact pins still open. No production authorization.
+
+## Existing Data Access baseline reconciliation
+Read [DATA-ACCESS-ARCHITECTURE.md](DATA-ACCESS-ARCHITECTURE.md) and #82/#88 before proposing any new interface. Existing approved legacy-first direction already identifies IDataSourceFactory, IQuery, Parameter/ParameterCollection, reader ownership, callbacks, raw SQL, DataTable/DataSet, named/default/keyed DI and provider isolation. It places provider-neutral contracts in Abstractions; retain this baseline subject to exact signature and package contract review. Legacy azasp/az-data-access audit is recorded there; do not duplicate or discard that work. No binary compatibility or code reuse rights assumed.
