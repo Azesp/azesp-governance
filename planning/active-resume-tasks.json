@@ -6,10 +6,11 @@
       "id": "R01-fixture",
       "priority": 1,
       "repository": "Azesp/devops",
-      "issue": "Azesp/azesp-governance#52",
+      "issue": "Azesp/devops#69",
       "dependsOn": [],
       "state": "pending",
-      "scope": "Synthetic multi-artifact publisher/consolidator positive, negative and recovery fixture; no adopted pin changes"
+      "scope": "Synthetic multi-artifact publisher/consolidator positive, negative and recovery fixture; no adopted pin changes",
+      "priorityLabel": "priority:p0"
     },
     {
       "id": "R01-suitability",
@@ -18,31 +19,34 @@
       "issue": "Azesp/azesp-governance#42",
       "dependsOn": [],
       "state": "pending",
-      "scope": "Resolve candidate bundled license and advisory applicability with exact evidence; no pin adoption"
+      "scope": "Resolve candidate bundled license and advisory applicability with exact evidence; no pin adoption",
+      "priorityLabel": "priority:p0"
     },
     {
       "id": "R01-integration",
       "priority": 3,
       "repository": "Azesp/factory-sandbox",
-      "issue": "Azesp/factory-sandbox#6",
+      "issue": "Azesp/factory-sandbox#36",
       "dependsOn": [
         "R01-fixture"
       ],
       "state": "pending",
-      "scope": "Integrate validated synthetic fixture and verify exact-head reporting"
+      "scope": "Integrate validated synthetic fixture and verify exact-head reporting",
+      "priorityLabel": "priority:p1"
     },
     {
       "id": "R01-adoption",
       "priority": 4,
       "repository": "Azesp/templates",
-      "issue": "Azesp/azesp-governance#52",
+      "issue": "Azesp/templates#33",
       "dependsOn": [
         "R01-fixture",
         "R01-suitability",
         "R01-integration"
       ],
       "state": "pending",
-      "scope": "Adopt only explicitly accepted suitable workflow pins"
+      "scope": "Adopt only explicitly accepted suitable workflow pins",
+      "priorityLabel": "priority:p1"
     }
   ]
 }
