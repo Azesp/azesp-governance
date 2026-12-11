@@ -9,6 +9,8 @@ REQUIRED = ("SKILL.md", "AGENTS.md", "README.md", "ARCHITECTURE.md",
             "DECISIONS.md", "STATUS.md", "HANDOVER.md", "ROADMAP.md")
 
 
+SECTIONS = ("Purpose", "End goal", "Capabilities", "Boundaries", "Discovery", "Continuation")
+
 DIRECTORY_INDEXES = ("skills/README.md", "docs/README.md")
 
 
@@ -21,9 +23,29 @@ def validate(root):
     agents = root / "AGENTS.md"
     if agents.is_file() and not re.search(r"\]\((?:\./)?SKILL\.md\)", agents.read_text(encoding="utf-8")):
         errors.append("AGENTS.md must link local SKILL.md")
-    # Inline relative links in required root documents; external URLs and
+    skill = root / "SKILL.md"
+    if skill.is_file():
+        headings = set()
+        fence = None
+        for line in skill.read_text(encoding="utf-8").splitlines():
+            marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+            if marker:
+                token = marker.group(1)
+                if fence is None:
+                    fence = token
+                elif token[0] == fence[0] and len(token) >= len(fence):
+                    fence = None
+                continue
+            if fence is None:
+                match = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", line)
+                if match:
+                    headings.add(match.group(1).casefold())
+        for section in SECTIONS:
+            if section.casefold() not in headings:
+                errors.append("Missing SKILL section: " + section)
+    # Inline relative links in required documents; external URLs and
     # fragment-only references are deliberately outside this offline check.
-    for name in REQUIRED:
+    for name in REQUIRED + DIRECTORY_INDEXES:
         path = root / name
         if not path.is_file():
             continue
@@ -56,8 +78,19 @@ def self_test():
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             (root / name).write_text("# Fixture\n", encoding="utf-8")
         (root / "AGENTS.md").write_text("[Skill](SKILL.md)\n", encoding="utf-8")
+        skill = root / "SKILL.md"
+        good = "\n".join("# " + section + "\nFixture content" for section in SECTIONS) + "\n"
+        skill.write_text(good)
         if validate(root):
             raise SystemExit("Positive fixture failed")
+        for section in SECTIONS:
+            skill.write_text(good.replace("# " + section, "```\n# " + section + "\n```"))
+            assert "Missing SKILL section: " + section in validate(root)
+        skill.write_text(good)
+        index = root / "docs/README.md"
+        index.write_text("[Broken](missing.md)")
+        assert any("Broken local link" in e for e in validate(root))
+        index.write_text("[Skill](../SKILL.md)")
         for name in REQUIRED + DIRECTORY_INDEXES:
             path = root / name
             original = path.read_text()
@@ -73,7 +106,7 @@ def self_test():
             raise SystemExit("Missing discovery fixture failed")
         (root / "AGENTS.md").write_text("[Skill](SKILL.md)" + "\n", encoding="utf-8")
         skill = root / "SKILL.md"
-        skill.write_text("[Status](STATUS.md#status) [External](https://example.invalid/missing) [Anchor](#purpose)\n", encoding="utf-8")
+        skill.write_text(good + "[Status](STATUS.md#status) [External](https://example.invalid/missing) [Anchor](#purpose)\n", encoding="utf-8")
         if validate(root):
             raise SystemExit("Valid local link fixture failed")
         for target in ("missing.md", "../outside.md"):
