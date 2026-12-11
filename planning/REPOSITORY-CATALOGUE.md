@@ -23,7 +23,7 @@ Status: naming approved; repository boundaries and creation sequence subject to 
 | codegen | Azesp.CodeGen reusable attributes, generators and analyzers |
 | forge | Azesp.Forge.Core / Azesp.Forge.Tool; scaffolding and external orchestration |
 | query | Azesp.Query.Core / Azesp.Query.Tool |
-| goodlooks-api | Backend |
+| goodlooks-platform-api | Backend |
 | goodlooks-web | React frontend |
 | goodlooks-desktop | WPF application |
 | goodlooks-database | Schemas and migrations |
@@ -49,3 +49,6 @@ Owner approved separate public codegen and forge repositories (#78). CodeGen own
 New Azesp repositories are public by default, including CodeGen and Forge. Convert to private later only on explicit owner approval after validating cross-repository access and CI. This supersedes earlier private-default wording. Preserve existing visibility; never publish secrets or internal-only material. Explicit public visibility in factory manifests is mandatory for new repositories.
 
 Owner-approved #82: provision public Azesp/data-access through factory. Prioritize first shared connectivity and transaction slice for SQL Server and PostgreSQL alongside CodeGen; DbOps and TestOps design may proceed concurrently. Detailed architecture and dependency suitability gates remain. CodeGen and Forge provisioning verified public in #78.
+
+## Owner decision checkpoint
+Canonical candidate API repository goodlooks-platform-api; provisioning still gated.
