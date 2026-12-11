@@ -12,7 +12,7 @@ if [[ "$visibility" == public ]]; then
 fi
 [[ "$name" =~ ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ ]]
 repo="Azesp/$name"
-pin=8c00dd438fb116dabb2c221b024d3ba2282eb980
+pin=b78780d1c6b14c50cff6a6370c769ae609b533a4
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 paths=(README.md AGENTS.md SECURITY.md STATUS.md HANDOVER.md .gitignore .editorconfig .kiro/steering/governance.md)
