@@ -23,7 +23,11 @@ jobs:
       - name: Generate synthetic report and checksum
         working-directory: ${{ runner.temp }}
         run: |
-          test "$(dotnet --version)" = "10.0.405"
+          dotnet --list-sdks
+          printf '%s\n' '{"sdk":{"version":"10.0.405","rollForward":"disable"}}' > global.json
+          sdk_version=$(dotnet --version)
+          printf 'Resolved fixture SDK: %s\n' "$sdk_version"
+          test "$sdk_version" = "10.0.405"
           mkdir -p candidate-report
           cd candidate-report
           printf '%s\n' '{"category":"synthetic","passed":1,"failed":0}' > report.json
