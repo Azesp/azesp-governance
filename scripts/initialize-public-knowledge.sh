@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 name="$1"
-case "$name" in data-access|codegen|forge|dbops|testops) ;; *) exit 1;; esac
+[[ "$name" =~ ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ ]]
 repo="Azesp/$name"
 jq -e --arg name "$name" 'any(.[]; .name == $name and .visibility == "public")' planning/approved-repositories.json >/dev/null
 metadata=$(gh api "/repos/$repo")
@@ -15,6 +15,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 python3 scripts/render-public-knowledge.py "$name" "$tmp"
 python3 scripts/validate-project-knowledge.py "$tmp"
+python3 scripts/validate-capability-drift.py "$tmp" --manifest planning/public-product-capabilities.json
 git -C "$tmp" init -b main
 git -C "$tmp" add -- .
 git -C "$tmp" -c user.name="Azesp Repository Factory" -c user.email="factory@users.noreply.github.com" commit -m "Initialize public project knowledge (governance #90)"

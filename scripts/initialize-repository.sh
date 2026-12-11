@@ -48,6 +48,10 @@ files[skills/README.md]='# Skills
 Read [root skill](../SKILL.md).'
 files[docs/README.md]='# Documentation
 Read [architecture](../ARCHITECTURE.md).'
+# Reuse the public-safe reporting contract for private repositories as well.
+while IFS= read -r path; do
+  files[$path]=$(jq -er --arg path "$path" '.workflows[$path]' planning/public-product-capabilities.json)
+done < <(jq -er '.workflows | keys[]' planning/public-product-capabilities.json)
 missing=()
 for path in "${!files[@]}"; do
   if result=$(gh api --include "/repos/$repo/contents/$path?ref=$base" 2>&1); then
