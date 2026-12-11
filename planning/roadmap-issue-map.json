@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "source": "planning/goodlooks-execution-dag.json",
+  "authorization": "planning only",
+  "tasks": [
+    {
+      "id": "R00",
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#126",
+      "priority": "p0",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R01",
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#52",
+      "priority": "p0",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R02",
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#90",
+      "priority": "p0",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R03",
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#141",
+      "priority": "p1",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R04",
+      "repository": "Azesp/abstractions",
+      "issue": null,
+      "priority": "p1",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R05",
+      "repository": "Azesp/attributes",
+      "issue": null,
+      "priority": "p1",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R06",
+      "repository": "Azesp/data-access",
+      "issue": "Azesp/data-access#11",
+      "priority": "p1",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R07",
+      "repository": "Azesp/codegen",
+      "issue": "Azesp/codegen#11",
+      "priority": "p1",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R08",
+      "repository": "Azesp/data-access",
+      "issue": "Azesp/data-access#12",
+      "priority": "p2",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R09",
+      "repository": "Azesp/dbops",
+      "issue": "Azesp/dbops#11",
+      "priority": "p2",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R10",
+      "repository": "Azesp/testops",
+      "issue": "Azesp/testops#11",
+      "priority": "p2",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R11",
+      "repository": "Azesp/forge",
+      "issue": "Azesp/forge#11",
+      "priority": "p2",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R12",
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#126",
+      "priority": "p1",
+      "mappingState": "mapped"
+    },
+    {
+      "id": "R13",
+      "repository": "Azesp/goodlooks-web",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R14",
+      "repository": "Azesp/goodlooks-database",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R15",
+      "repository": "Azesp/goodlooks-platform-api",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R16",
+      "repository": "Azesp/goodlooks-infrastructure",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R17",
+      "repository": "Azesp/goodlooks-platform-api",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R18",
+      "repository": "Azesp/goodlooks-web",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R19",
+      "repository": "Azesp/goodlooks-mobile",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R20",
+      "repository": "Azesp/goodlooks-desktop",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R21",
+      "repository": "Azesp/goodlooks-platform-api",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R22",
+      "repository": "Azesp/goodlooks-web",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R23",
+      "repository": "Azesp/goodlooks-platform-api",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R24",
+      "repository": "Azesp/goodlooks-web",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R25",
+      "repository": "Azesp/goodlooks-platform-api",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R26",
+      "repository": "Azesp/goodlooks-web",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R27",
+      "repository": "Azesp/goodlooks-platform-api",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R28",
+      "repository": "Azesp/goodlooks-mobile",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R29",
+      "repository": "Azesp/goodlooks-desktop",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R30",
+      "repository": "Azesp/goodlooks-infrastructure",
+      "issue": null,
+      "priority": "p3",
+      "mappingState": "deferred-until-provisioning-verified"
+    },
+    {
+      "id": "R31",
+      "repository": "Azesp/devops",
+      "issue": "Azesp/devops#71",
+      "priority": "p2",
+      "mappingState": "mapped"
+    }
+  ]
+}
