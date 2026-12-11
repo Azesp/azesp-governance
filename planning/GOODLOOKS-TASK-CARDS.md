@@ -186,7 +186,7 @@ Repository: goodlooks-infrastructure. Prerequisites: R12, R09, R10.
 2. Scope: Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates.
 3. Before editing, record exact source paths and approved API/architecture references in the issue. If absent, stop for architecture approval; do not invent file paths or contracts.
 4. Use isolated branch named feature/r16-<approved-scope> (docs/ for planning). For .NET projects discover actual solution/project and global.json; run dotnet --info, then approved restore/build/test commands against discovered paths. For React discover package.json and lockfile; use matching locked package manager and declared scripts. For SQL use disposable provider instances and approved DbOps commands. Do not run irrelevant commands or install unverified versions.
-5. Acceptance: Reproducible local/CI environment and negative gates. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests. Proposed GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
+5. Acceptance: Reproducible local/CI environment and negative gates. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests. Owner-approved GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; see owner decisions.
 6. Update target STATUS/HANDOVER and linked issue. Open one cohesive PR, stop for joint review; no auto merge. After owner-authorized merge verify main and record acceptance. If blocked record reason, missing input, owner and next action.
 
 ## R17: Identity and tenant entitlements
@@ -235,10 +235,10 @@ Repository: goodlooks-desktop. Prerequisites: R12, R17.
 
 ## R21: Catalogue and inventory vertical slice
 
-Repository: goodlooks-platform-api. Prerequisites: R17, R18, R19, R20, R10.
+Repository: goodlooks-platform-api. Prerequisites: R17, R18, R10.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
-2. Scope: Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner.
+2. Scope: Apply approved E.5 web governed forms gate; native foundations gated separately; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner.
 3. Before editing, record exact source paths and approved API/architecture references in the issue. If absent, stop for architecture approval; do not invent file paths or contracts.
 4. Use isolated branch named feature/r21-<approved-scope> (docs/ for planning). For .NET projects discover actual solution/project and global.json; run dotnet --info, then approved restore/build/test commands against discovered paths. For React discover package.json and lockfile; use matching locked package manager and declared scripts. For SQL use disposable provider instances and approved DbOps commands. Do not run irrelevant commands or install unverified versions.
 5. Acceptance: Tenant-safe CRUD, inventory concurrency and catalogue consumer tests. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests.
@@ -332,15 +332,15 @@ Repository: goodlooks-desktop. Prerequisites: R20, R21, R25, R27.
 5. Acceptance: Role-based operational acceptance. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests.
 6. Update target STATUS/HANDOVER and linked issue. Open one cohesive PR, stop for joint review; no auto merge. After owner-authorized merge verify main and record acceptance. If blocked record reason, missing input, owner and next action.
 
-## R30: Release acceptance
+## R30: Web release acceptance
 
-Repository: goodlooks-infrastructure. Prerequisites: R16, R26, R27, R28, R29, R31.
+Repository: goodlooks-infrastructure. Prerequisites: R16, R26, R27, R31.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs.
 3. Before editing, record exact source paths and approved API/architecture references in the issue. If absent, stop for architecture approval; do not invent file paths or contracts.
 4. Use isolated branch named feature/r30-<approved-scope> (docs/ for planning). For .NET projects discover actual solution/project and global.json; run dotnet --info, then approved restore/build/test commands against discovered paths. For React discover package.json and lockfile; use matching locked package manager and declared scripts. For SQL use disposable provider instances and approved DbOps commands. Do not run irrelevant commands or install unverified versions.
-5. Acceptance: Staging E2E, recovery evidence and explicit production authorization. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests. Proposed GL-02 target: actual staging product journeys; fixtures insufficient. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
+5. Acceptance: Staging E2E, recovery evidence and explicit production authorization. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests. Owner-approved GL-02 target: actual staging product journeys; fixtures insufficient. See GOODLOOKS-DEPLOYMENT-DESIGN.md; see owner decisions.
 6. Update target STATUS/HANDOVER and linked issue. Open one cohesive PR, stop for joint review; no auto merge. After owner-authorized merge verify main and record acceptance. If blocked record reason, missing input, owner and next action.
 
 ## R31: Reusable product CI integration
@@ -351,7 +351,7 @@ Repository: devops. Prerequisites: R09, R10.
 2. Scope: Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency.
 3. Before editing, record exact source paths and approved API/architecture references in the issue. If absent, stop for architecture approval; do not invent file paths or contracts.
 4. Use isolated branch named feature/r31-<approved-scope> (docs/ for planning). For .NET projects discover actual solution/project and global.json; run dotnet --info, then approved restore/build/test commands against discovered paths. For React discover package.json and lockfile; use matching locked package manager and declared scripts. For SQL use disposable provider instances and approved DbOps commands. Do not run irrelevant commands or install unverified versions.
-5. Acceptance: Disposable DB/API CI positive/negative/recovery. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests. Proposed GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
+5. Acceptance: Disposable DB/API CI positive/negative/recovery. Record positive and negative cases, expected vs actual, exact commit, CI run and artifacts; planning tasks require owner-approved document evidence instead of invented runtime tests. Owner-approved GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; see owner decisions.
 6. Update target STATUS/HANDOVER and linked issue. Open one cohesive PR, stop for joint review; no auto merge. After owner-authorized merge verify main and record acceptance. If blocked record reason, missing input, owner and next action.
 
 ## Mandatory UI overlay
@@ -365,3 +365,5 @@ Web UI: Playwright is mandatory for React storefront/admin browser end-to-end te
 
 ## Mandatory responsive and localized component contracts
 Every reusable primitive, composite control and page template must inherit locale, text direction, theme and responsive layout context; feature callers supply resource keys or explicitly localized content, not hardcoded strings. Localize placeholders, labels, tooltips, accessible names, validation, dialog actions, empty/loading/error states, table headers, pagination, sorting, search, date-picker calendar labels, number/currency formatting and notifications. Preserve user-entered data; use invariant API/storage contracts and locale-aware parsing with explicit validation. Locale changes update mounted controls without losing unsaved input, focus or selection; support fallback, pluralization, long translations, RTL logical layout and bidirectional mixed content. Responsive controls adapt to container/viewport using shared breakpoint tokens, flexible sizing and appropriate touch targets; no fixed desktop-only widths, clipped text or unintended horizontal page scrolling. Tables may use accessible bounded scrolling or card/priority-column layout; dialogs adapt to small screens; navigation collapses; forms reflow without changing logical tab order. WPF/MAUI use native adaptive layouts, not browser CSS. Proposed web test widths 320/375/768/1024/1440 CSS px plus zoom/reflow and orientation; approve exact matrix. Playwright tests component consumers across locale, direction, theme, viewport, keyboard and long text, including runtime language switch and unsaved input preservation. Native clients use approved native test equivalents. Component acceptance precedes feature adoption; missing capabilities require shared library extension, not page-level duplication.
+
+Owner decisions: [GOODLOOKS-OWNER-DECISIONS.md](GOODLOOKS-OWNER-DECISIONS.md) supersedes conflicting proposed release and provider scope. Native release gates remain separate.
