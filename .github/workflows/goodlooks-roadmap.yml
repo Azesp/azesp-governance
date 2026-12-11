@@ -1,10 +1,10 @@
 name: Good Look roadmap validation
 on:
   pull_request:
-    paths: ['planning/goodlooks-execution-dag.json', 'scripts/resolve-goodlooks-tasks.py', '.github/workflows/goodlooks-roadmap.yml', 'planning/GOODLOOKS-MASTER-ROADMAP.md']
+    paths: ['planning/goodlooks-execution-dag.json', 'scripts/resolve-goodlooks-tasks.py', '.github/workflows/goodlooks-roadmap.yml', 'planning/GOODLOOKS-*.md', 'planning/architecture/**', 'planning/assessments/**']
   push:
     branches: [main]
-    paths: ['planning/goodlooks-execution-dag.json', 'scripts/resolve-goodlooks-tasks.py', '.github/workflows/goodlooks-roadmap.yml']
+    paths: ['planning/goodlooks-execution-dag.json', 'scripts/resolve-goodlooks-tasks.py', '.github/workflows/goodlooks-roadmap.yml', 'planning/GOODLOOKS-*.md', 'planning/architecture/**', 'planning/assessments/**']
 permissions:
   contents: read
 jobs:
@@ -12,4 +12,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/resolve-goodlooks-tasks.py --test --agents 3
+      - run: python3 scripts/resolve-goodlooks-tasks.py --test --check-prose --agents 3
