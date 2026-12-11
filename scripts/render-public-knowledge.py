@@ -1,5 +1,6 @@
 """Render public-safe knowledge in an empty local directory; never push."""
 import argparse
+import json
 from pathlib import Path
 
 PURPOSES = {
@@ -30,7 +31,10 @@ def render(root, name):
         "skills/README.md": "# Project skills\nAdd approved project-specific procedures here; start with [root skill](../SKILL.md).\n",
         "docs/README.md": "# Project documentation\nStart with [architecture](../ARCHITECTURE.md) and [decisions](../DECISIONS.md).\n",
     })
-    docs.update({".github/workflows/project-knowledge.yml":"name: Project knowledge\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  validate:\n    uses: Azesp/azesp-governance/.github/workflows/project-knowledge.yml@34d3ce625e744d21c5b2891728e1aa80dac1768b\n  consolidate:\n    if: always()\n    needs: validate\n    uses: Azesp/devops/.github/workflows/consolidated-report.yml@9985a028e175469cb470a7a9d2e557fefdd6c28c\n    with:\n      expected-categories: knowledge\n      artifact-pattern: quality-report-*-${{ github.run_attempt }}\n",".github/workflows/publish-quality.yml":"name: Publish engineering quality\non:\n  workflow_run:\n    workflows: [Project knowledge]\n    types: [completed]\npermissions:\n  contents: read\n  actions: read\n  pull-requests: write\njobs:\n  publish:\n    uses: Azesp/devops/.github/workflows/publish-quality-comment.yml@9985a028e175469cb470a7a9d2e557fefdd6c28c\n    with:\n      source-workflow: Project knowledge\n      source-workflow-path: .github/workflows/project-knowledge.yml\n      expected-categories: knowledge\n"})
+    manifest = json.loads((Path(__file__).resolve().parents[1] / "planning/public-product-capabilities.json").read_text())
+    if set(docs) != set(manifest["requiredFiles"]):
+        raise SystemExit("Knowledge seed differs from capability manifest")
+    docs.update(manifest["workflows"])
     for name, content in docs.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         with (root / name).open("x", encoding="utf-8") as stream:
