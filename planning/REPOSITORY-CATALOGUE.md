@@ -34,3 +34,6 @@ Status: naming approved; repository boundaries and creation sequence subject to 
 
 ## Approved public repository exception
 `Azesp/dbops` (product Azesp DbOps, root namespace Azesp.DbOps, proposed CLI azdbops) may be provisioned as an empty public repository in parallel with foundation acceptance, per user approval. No legacy source, internal configuration, credentials or unapproved license/release may be published. Product implementation remains gated by foundation and architecture acceptance. All other visibility defaults remain unchanged. Repository creation is pending: current connector exposes no create-repository action.
+
+## Approved testing product name
+Azesp TestOps (`Azesp/testops`, root namespace `Azesp.TestOps`, proposed CLI `aztestops`) replaces the working product name API Tester. API testing is a capability of TestOps. Existing `probe` and `testing` catalogue entries require architecture reconciliation; do not provision duplicate products. Default private visibility remains applicable unless separately approved. Implementation remains gated.
