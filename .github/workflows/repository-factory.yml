@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/select-provisioning.py, scripts/verify-public-readiness.sh, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/test-factory-profile.py]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/select-provisioning.py, scripts/verify-public-readiness.sh, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/test-factory-profile.py, scripts/reconcile-repositories.py]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/verify-public-readiness.sh, scripts/select-provisioning.py, scripts/test-factory-profile.py]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/verify-public-readiness.sh, scripts/select-provisioning.py, scripts/test-factory-profile.py, scripts/reconcile-repositories.py]
   workflow_dispatch:
     inputs:
       create:
@@ -46,6 +46,7 @@ jobs:
             if python3 scripts/render-public-knowledge.py "$name" "$dir"; then exit 1; fi
             rm -r "$dir"
           done
+      - run: python3 scripts/reconcile-repositories.py --test
       - run: python3 scripts/validate-catalogue.py --test && python3 scripts/validate-catalogue.py
       - run: |
           jq -e 'type == "array" and length > 0 and all(.[]; type == "object" and ((keys - ["description","name","visibility","profile"]) == []) and ((.visibility // "private") == "public" or (.visibility // "private") == "private") and (.name | type == "string" and test("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")) and (.description | type == "string" and length > 0 and length <= 200)) and ([.[].name] | length == (unique | length))' planning/provisioning.json
@@ -86,7 +87,12 @@ jobs:
           trap 'gh api --method DELETE /installation/token >/dev/null 2>&1 || true' EXIT
           gh api /installation/repositories --jq '.total_count' >/dev/null
           echo "Installation authentication verified."
+          reconcile_inventory() {
+            gh api --paginate --slurp /installation/repositories | jq '[.[].repositories[]]' > /tmp/factory-visible.json
+            python3 scripts/reconcile-repositories.py planning/approved-repositories.json /tmp/factory-visible.json
+          }
           if [ "$CREATE" != "true" ]; then
+            reconcile_inventory
             echo "Validation only; no repository created."
             exit 0
           fi
@@ -133,3 +139,4 @@ jobs:
               bash scripts/verify-public-readiness.sh "$name"
             fi
           done < <(jq -c '.[]' /tmp/factory-targets.json)
+          reconcile_inventory
