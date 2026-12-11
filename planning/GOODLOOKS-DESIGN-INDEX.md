@@ -20,3 +20,8 @@ Additional proposed designs:
 - [GOODLOOKS-DEPLOYMENT-DESIGN.md](GOODLOOKS-DEPLOYMENT-DESIGN.md)
 - [GOODLOOKS-TEST-DESIGN.md](GOODLOOKS-TEST-DESIGN.md)
 Exact contracts and approvals remain pending; earlier pending list refers to implementation-ready artifacts.
+
+## Candidate implementation contracts
+- [GOODLOOKS-DATABASE-CONTRACTS.md](GOODLOOKS-DATABASE-CONTRACTS.md)
+- [GOODLOOKS-COMPONENT-CONTRACTS.md](GOODLOOKS-COMPONENT-CONTRACTS.md)
+- [GOODLOOKS-PACKAGE-CONTRACTS.md](GOODLOOKS-PACKAGE-CONTRACTS.md)
