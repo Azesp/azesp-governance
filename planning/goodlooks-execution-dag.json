@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "goal": "Deployable Good Look by Joey e-commerce platform",
+  "status": "proposal; no implementation authorization",
+  "tasks": [
+    {
+      "id": "R00",
+      "repository": "governance",
+      "dependsOn": [],
+      "title": "Reconcile original steering and live repository inventory",
+      "steps": "Read historical portfolio, decisions, source and current issues; map old names to current names; obtain owner approval for unresolved decisions",
+      "acceptance": "Approved source map and conflict register; no duplicate repos",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R01",
+      "repository": "governance",
+      "dependsOn": [],
+      "title": "Mandatory foundation acceptance",
+      "steps": "Reconcile sandbox #6 and #42/#52; verify active tool versions/licenses and actual CI; defer private #125",
+      "acceptance": "Mandatory criteria accepted with exact evidence",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R02",
+      "repository": "governance",
+      "dependsOn": [],
+      "title": "Agent cold start and partition",
+      "steps": "Read AGENTS/SKILL/STATUS/HANDOVER/MILESTONES; verify access, pause competing writer, record scopes in #90",
+      "acceptance": "Read-only report and owner-authorized assignment",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R03",
+      "repository": "governance",
+      "dependsOn": [
+        "R00"
+      ],
+      "title": "Shared contract design",
+      "steps": "Inventory real consumers; separate domain contracts from common contracts; decide whether separate attributes package justified; specify versioning and compatibility",
+      "acceptance": "Approved API ADR and public-safe repo provisioning authorization",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R04",
+      "repository": "abstractions",
+      "dependsOn": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "title": "Shared contracts MVP",
+      "steps": "Provision approved public repo through factory; implement only approved interfaces; unit and packed consumer tests",
+      "acceptance": "Versioned package, API baseline, CI and consumer evidence",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R05",
+      "repository": "attributes",
+      "dependsOn": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "title": "Declarative metadata MVP",
+      "steps": "Provision if approved; implement approved attribute targets and validation semantics; no runtime dependencies unless justified",
+      "acceptance": "Versioned package, reflection/compiler tests and consumer evidence",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R06",
+      "repository": "data-access",
+      "dependsOn": [
+        "R04"
+      ],
+      "title": "Native relational connectivity",
+      "steps": "Approve #82/#88 architecture; implement provider connection, parameters, transactions, cancellation, disposal and redaction",
+      "acceptance": "Real PostgreSQL and SQL Server positive/negative tests; packed consumer",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R07",
+      "repository": "codegen",
+      "dependsOn": [
+        "R04",
+        "R05"
+      ],
+      "title": "Compile-time binding and validation",
+      "steps": "Approve #80/#87; incremental generator, diagnostics, deterministic output and packed consumer",
+      "acceptance": "Compiler fixtures and invalid-input diagnostics",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R08",
+      "repository": "data-access",
+      "dependsOn": [
+        "R06",
+        "R07"
+      ],
+      "title": "Generated stored-procedure repositories",
+      "steps": "Typed mapping, CRUD, alternate keys and partial updates; provider-specific procedure semantics",
+      "acceptance": "Real dual-provider tests and generated consumer",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R09",
+      "repository": "dbops",
+      "dependsOn": [
+        "R06"
+      ],
+      "title": "Database deployment MVP",
+      "steps": "Approve #61; deterministic migrations, history/checksums, drift, dry run, audited overrides and recovery",
+      "acceptance": "Disposable dual-provider deployment, failure and recovery evidence",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R10",
+      "repository": "testops",
+      "dependsOn": [
+        "R04",
+        "R05",
+        "R07"
+      ],
+      "title": "API testing MVP",
+      "steps": "Approve #60; HTTP actions, typed binding, assertions, cancellation, plugin boundary and redacted reports",
+      "acceptance": "Positive/negative HTTP fixtures, CLI exit codes, report schema",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R11",
+      "repository": "forge",
+      "dependsOn": [
+        "R04",
+        "R05",
+        "R07"
+      ],
+      "title": "Scaffolding MVP",
+      "steps": "Approve scope; deterministic templates, safe output paths, no overwrite by default",
+      "acceptance": "Generated consumer builds and negative overwrite tests",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R12",
+      "repository": "governance",
+      "dependsOn": [
+        "R00"
+      ],
+      "title": "Good Look product portfolio and architecture",
+      "steps": "Reconcile six historical repos, epics, tenant model, identity, secrets, geo data, PostgreSQL, client contracts and release gates; owner approve portfolio before issue expansion",
+      "acceptance": "Approved epics, repository mapping, ADRs, MVP scope",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R13",
+      "repository": "goodlooks-web",
+      "dependsOn": [
+        "R12",
+        "R01",
+        "R02"
+      ],
+      "title": "React design system and shell",
+      "steps": "Approve/provision repo; TypeScript/Vite, responsive navigation, accessible components, mocked API, storefront/admin boundaries",
+      "acceptance": "Component tests, responsive/accessibility evidence",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R14",
+      "repository": "goodlooks-database",
+      "dependsOn": [
+        "R12",
+        "R09"
+      ],
+      "title": "Database baseline",
+      "steps": "Approve/provision; PostgreSQL schemas, tenant keys, migrations, reference geography and synthetic seed; preserve SQL Server compatibility plan",
+      "acceptance": "Clean install, upgrade, tenant isolation and rollback/recovery",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R15",
+      "repository": "goodlooks-platform-api",
+      "dependsOn": [
+        "R12",
+        "R08",
+        "R14"
+      ],
+      "title": "API modular monolith foundation",
+      "steps": "Approve/provision; Clean Architecture/CQRS, /api/v1, DI, health, OpenTelemetry, error contract, RabbitMQ only where approved",
+      "acceptance": "API build, integration tests, OpenAPI and no direct client DB",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R16",
+      "repository": "goodlooks-infrastructure",
+      "dependsOn": [
+        "R12",
+        "R09",
+        "R10"
+      ],
+      "title": "Disposable environment and CI",
+      "steps": "Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates",
+      "acceptance": "Reproducible local/CI environment and negative gates",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R17",
+      "repository": "goodlooks-platform-api",
+      "dependsOn": [
+        "R15"
+      ],
+      "title": "Identity and tenant entitlements",
+      "steps": "Password/OTP and approved identity provider; CustomerAccount hierarchy, RBAC, tenant isolation, audit and rate limits",
+      "acceptance": "Cross-tenant denial, token expiry, OTP abuse and authorization tests",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R18",
+      "repository": "goodlooks-web",
+      "dependsOn": [
+        "R13",
+        "R17"
+      ],
+      "title": "Authenticated storefront/admin and governed forms",
+      "steps": "Session handling, role navigation, reusable list/form/detail, CRUD actions and error states",
+      "acceptance": "E.5 web acceptance, accessibility and authorization tests",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R19",
+      "repository": "goodlooks-mobile",
+      "dependsOn": [
+        "R12",
+        "R17"
+      ],
+      "title": "MAUI client foundation",
+      "steps": "Approve/provision; Android/iOS/Windows as applicable; secure token storage, shared API, native forms and navigation",
+      "acceptance": "Platform build evidence and auth tests; unavailable platforms explicit",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R20",
+      "repository": "goodlooks-desktop",
+      "dependsOn": [
+        "R12",
+        "R17"
+      ],
+      "title": "WPF desktop foundation",
+      "steps": "Approve/provision; system-browser PKCE, collapsible DB-driven menu, tabs, unsaved changes, reusable governed forms",
+      "acceptance": "E.5 desktop acceptance; duplicate tabs and unauthorized actions denied",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R21",
+      "repository": "goodlooks-platform-api",
+      "dependsOn": [
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "title": "Catalogue and inventory vertical slice",
+      "steps": "Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner",
+      "acceptance": "Tenant-safe CRUD, inventory concurrency and catalogue consumer tests",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R22",
+      "repository": "goodlooks-web",
+      "dependsOn": [
+        "R21"
+      ],
+      "title": "Catalogue storefront and admin",
+      "steps": "Browse/search/filter, product detail, stock display, catalogue management",
+      "acceptance": "Responsive end-to-end browse and authorized admin CRUD",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R23",
+      "repository": "goodlooks-platform-api",
+      "dependsOn": [
+        "R21"
+      ],
+      "title": "Cart and wishlist",
+      "steps": "Persist customer cart, quantities, pricing recalculation, wishlist and stock validation",
+      "acceptance": "Concurrent updates, invalid quantity and tenant isolation tests",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R24",
+      "repository": "goodlooks-web",
+      "dependsOn": [
+        "R22",
+        "R23"
+      ],
+      "title": "Shopping journey",
+      "steps": "Cart, wishlist, search and checkout preparation",
+      "acceptance": "End-to-end browse-to-cart tests",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R25",
+      "repository": "goodlooks-platform-api",
+      "dependsOn": [
+        "R23"
+      ],
+      "title": "Checkout payments and orders",
+      "steps": "Owner approve payment provider; server-side totals, idempotency, signed webhooks, order state and stock reservation",
+      "acceptance": "Sandbox payment success/failure/replay, no live charges",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R26",
+      "repository": "goodlooks-web",
+      "dependsOn": [
+        "R24",
+        "R25"
+      ],
+      "title": "Checkout and order history",
+      "steps": "Address, delivery options, payment redirect, order confirmation and history",
+      "acceptance": "Sandbox purchase and failure recovery E2E",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R27",
+      "repository": "goodlooks-platform-api",
+      "dependsOn": [
+        "R25"
+      ],
+      "title": "Fulfilment and support",
+      "steps": "Shipping, notifications, returns/refunds, SignalR support chat; approve external providers",
+      "acceptance": "State transitions, redaction, authorization and retry tests",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R28",
+      "repository": "goodlooks-mobile",
+      "dependsOn": [
+        "R19",
+        "R21",
+        "R23",
+        "R25",
+        "R27"
+      ],
+      "title": "Mobile shopping journey",
+      "steps": "Catalogue, cart, checkout, order history and support",
+      "acceptance": "Device/platform E2E and secure storage evidence",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R29",
+      "repository": "goodlooks-desktop",
+      "dependsOn": [
+        "R20",
+        "R21",
+        "R25",
+        "R27"
+      ],
+      "title": "Desktop operational workflows",
+      "steps": "Catalogue, stock, orders, fulfilment and governed actions",
+      "acceptance": "Role-based operational acceptance",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R30",
+      "repository": "goodlooks-infrastructure",
+      "dependsOn": [
+        "R16",
+        "R26",
+        "R27",
+        "R28",
+        "R29"
+      ],
+      "title": "Release acceptance",
+      "steps": "Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs",
+      "acceptance": "Staging E2E, recovery evidence and explicit production authorization",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R31",
+      "repository": "devops",
+      "dependsOn": [
+        "R09",
+        "R10"
+      ],
+      "title": "Reusable product CI integration",
+      "steps": "Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency",
+      "acceptance": "Disposable DB/API CI positive/negative/recovery",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    }
+  ]
+}
