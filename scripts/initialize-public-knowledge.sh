@@ -16,7 +16,7 @@ trap 'rm -rf "$tmp"' EXIT
 python3 scripts/render-public-knowledge.py "$name" "$tmp"
 python3 scripts/validate-project-knowledge.py "$tmp"
 git -C "$tmp" init -b main
-git -C "$tmp" add -- *.md
+git -C "$tmp" add -- .
 git -C "$tmp" -c user.name="Azesp Repository Factory" -c user.email="factory@users.noreply.github.com" commit -m "Initialize public project knowledge (governance #90)"
 # Explicit empty expected ref prevents overwriting a concurrently initialized main.
 git -C "$tmp" -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --force-with-lease=refs/heads/main: "https://github.com/$repo.git" HEAD:refs/heads/main
