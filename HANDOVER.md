@@ -1,6 +1,10 @@
 # Current handover
 Read AGENTS.md, SKILL.md, MILESTONES.md, STATUS.md and applicable standards. Inspect live issues, open PRs and exact-head CI before acting. Current priorities: #90 project knowledge rollout and cold-start validation; mandatory foundation Azesp/factory-sandbox#6 and active tool suitability #42/#52; reconcile native Data Access proposal #89 and first-slice issues #88/#87. Do not duplicate active PRs. Manual sandbox execution passed (run 48759945132); private access deferred, optional scanner upgrades nonblocking. Product implementation remains gated by applicable mandatory acceptance and architecture approval. Legacy azasp read-only. Record ownership, exact evidence and next action; continue through eligible merges until milestone acceptance. Codex cross-repository writes and CI monitoring remain to be demonstrated. Historical details are in git history and linked issues.
 
+## Next Good Look foundation actions
+
+Read the [foundation closure evidence](planning/assessments/GOODLOOKS-FOUNDATION-CLOSURE-EVIDENCE.md). Reuse merged Sandbox #35 for consolidated publication, and resolve remaining active-tool and foundation acceptance in Sandbox #6 and #42/#52. R00 needs authoritative historical source locations and owner acceptance of the completed conflict map. R02 needs the owner or authorized orchestrator to record the writer partition and verify no conflicting active run in #90. The Good Look owner decisions govern native ADO.NET behind IDataSource and React-first release scope.
+
 ## Good Look architecture review checkpoint
 
 Start with the [Codex assessment](planning/assessments/CODEX-ARCHITECTURE-ASSESSMENT.md) and [readiness decisions](planning/assessments/CODEX-IMPLEMENTATION-READINESS.md). The assessment applies to PR #127 at `6a219f0cbb49e7d9710755e02bca791eee1320e7`. #126 tracks disposition. Compare later architecture revisions before carrying any finding forward.
