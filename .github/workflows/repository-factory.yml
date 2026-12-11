@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, planning/approved-repositories.json]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, planning/approved-repositories.json]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json]
   workflow_dispatch:
     inputs:
       create:
@@ -24,6 +24,7 @@ jobs:
       - run: bash -n scripts/initialize-repository.sh && bash -n scripts/create-from-foundation.sh && bash -n scripts/initialize-public-knowledge.sh
       - run: bash scripts/test-initialization.sh
       - run: bash scripts/test-foundation.sh
+      - run: bash scripts/test-public-knowledge.sh
       - run: python3 scripts/validate-project-knowledge.py --test
       - name: Validate public knowledge seeds
         run: |
