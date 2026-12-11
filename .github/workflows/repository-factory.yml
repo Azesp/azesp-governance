@@ -71,7 +71,11 @@ jobs:
             if [ "$visibility" = public ]; then private=false; fi
             if existing=$(gh api --include "/repos/Azesp/$name" 2>&1); then
               existing=$(gh api "/repos/Azesp/$name")
-              jq -e --arg name "Azesp/$name" --argjson private "$private" '.private == $private and .full_name == $name' <<< "$existing" >/dev/null
+              if ! jq -e --arg name "Azesp/$name" --argjson private "$private" '.private == $private and .full_name == $name' <<< "$existing" >/dev/null; then
+                actual=$(jq -r '.visibility // "unknown"' <<< "$existing")
+                echo "::error::Repository identity or visibility mismatch for Azesp/$name: expected $visibility, actual $actual; no visibility changed."
+                exit 1
+              fi
               echo "Verified existing $visibility repository: $name"
               if [ "$private" = true ]; then bash scripts/initialize-repository.sh "$name"; fi
             elif grep -qE 'HTTP/[0-9.]+ 404|HTTP 404' <<< "$existing"; then
