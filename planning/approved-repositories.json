@@ -30,9 +30,5 @@
   {
     "name": "data-access",
     "visibility": "public"
-  },
-  {
-    "name": "factory-dummy",
-    "visibility": "public"
   }
 ]
