@@ -19,3 +19,6 @@ Approve or amend: (1) existing graph and fixture boundaries GL01/02; (2) package
 #6 open: SHA pins, positive/negative, artifacts, custom contract, private access, manual and consolidated reporting. Existing public evidence and private deferral require explicit acceptance reconciliation. #42 open: exact development tool license approvals separate from product dependencies. #52 open: active exact pins lifecycle/security/license/compatibility; optional tools nonblocking only per existing decisions. #90 open: repository knowledge and cold-start, ownership. #126 open: roadmap approval. No issue closed.
 ## Execution after approval
 One governance coordinator reconciles evidence and decisions. Independent read-only checks may parallelize. Only approved tasks with accepted prerequisites, live issue, owner and evidence may be assigned. Preserve individual commits; regular merge only. No product code or repository provisioning authorized.
+
+## Owner decision checkpoint
+Owner approved GL01/02/04/05/10 direction and revised GL06 to require IDataSource. See ../GOODLOOKS-OWNER-DECISIONS.md. Technical acceptance remains gated.
