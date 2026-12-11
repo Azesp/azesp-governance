@@ -1,0 +1,16 @@
+name: Resume registry
+on:
+  pull_request:
+    paths: [planning/active-resume-tasks.json, scripts/select-resume-tasks.py, .github/workflows/resume-registry.yml]
+  push:
+    branches: [main]
+    paths: [planning/active-resume-tasks.json, scripts/select-resume-tasks.py, .github/workflows/resume-registry.yml]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 scripts/select-resume-tasks.py --test
+      - run: python3 scripts/select-resume-tasks.py
