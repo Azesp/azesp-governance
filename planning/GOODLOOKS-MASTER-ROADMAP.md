@@ -134,7 +134,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 - Repository: `goodlooks-infrastructure` (candidate until inventory/approval)
 - Prerequisites: R12, R09, R10
 - Execution: Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates
-- Acceptance: Reproducible local/CI environment and negative gates Proposed GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
+- Acceptance: Reproducible local/CI environment and negative gates Owner-approved GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; see owner decisions.
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ### R17 — Identity and tenant entitlements
@@ -167,8 +167,8 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R21 — Catalogue and inventory vertical slice
 - Repository: `goodlooks-platform-api` (candidate until inventory/approval)
-- Prerequisites: R17, R18, R19, R20, R10
-- Execution: Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner
+- Prerequisites: R17, R18, R10
+- Execution: Apply approved E.5 web governed forms gate; native foundations gated separately; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner
 - Acceptance: Tenant-safe CRUD, inventory concurrency and catalogue consumer tests
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
@@ -228,18 +228,18 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 - Acceptance: Role-based operational acceptance
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
-### R30 — Release acceptance
+### R30 — Web release acceptance
 - Repository: `goodlooks-infrastructure` (candidate until inventory/approval)
-- Prerequisites: R16, R26, R27, R28, R29, R31
+- Prerequisites: R16, R26, R27, R31
 - Execution: Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs
-- Acceptance: Staging E2E, recovery evidence and explicit production authorization Proposed GL-02 target: actual staging product journeys; fixtures insufficient. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
+- Acceptance: Staging E2E, recovery evidence and explicit production authorization Owner-approved GL-02 target: actual staging product journeys; fixtures insufficient. See GOODLOOKS-DEPLOYMENT-DESIGN.md; see owner decisions.
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ### R31 — Reusable product CI integration
 - Repository: `devops` (candidate until inventory/approval)
 - Prerequisites: R09, R10
 - Execution: Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency
-- Acceptance: Disposable DB/API CI positive/negative/recovery Proposed GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; owner disposition pending.
+- Acceptance: Disposable DB/API CI positive/negative/recovery Owner-approved GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; see owner decisions.
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ## Completion
@@ -268,3 +268,5 @@ R03/R12/R13: define deterministic hierarchical semantic control IDs from stable 
 
 ## Canonical proposed system design entry point
 Read [GOODLOOKS-SYSTEM-DESIGN.md](GOODLOOKS-SYSTEM-DESIGN.md) before task selection. R03 evaluates pragmatic Elegant Objects and decorator composition; R12 reconciles and approves product design. Existing governance and owner-approved ADRs take precedence. Missing detailed artifacts remain blockers for affected implementation.
+
+Owner decisions: [GOODLOOKS-OWNER-DECISIONS.md](GOODLOOKS-OWNER-DECISIONS.md) supersedes conflicting proposed release and provider scope. Native release gates remain separate.
