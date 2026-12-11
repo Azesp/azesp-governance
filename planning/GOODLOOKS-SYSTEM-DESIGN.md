@@ -42,3 +42,8 @@ R00 historical reconciliation; R03 shared contracts and object design ADRs; R12 
 - [Execution graph](goodlooks-execution-dag.json)
 
 Change control: update this baseline and affected ADRs/cards/DAG together; owner approval for material architectural or business changes. Record exceptions and evidence.
+
+## Detailed design entry points
+- [Design index](GOODLOOKS-DESIGN-INDEX.md)
+- [Foundation design](GOODLOOKS-FOUNDATION-DESIGN.md)
+- [UI component and identity design](GOODLOOKS-UI-COMPONENT-DESIGN.md)
