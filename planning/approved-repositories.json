@@ -30,5 +30,9 @@
   {
     "name": "data-access",
     "visibility": "public"
+  },
+  {
+    "name": "factory-acceptance-test",
+    "visibility": "public"
   }
 ]
