@@ -18,5 +18,13 @@
   {
     "name": "testops",
     "visibility": "public"
+  },
+  {
+    "name": "codegen",
+    "visibility": "private"
+  },
+  {
+    "name": "forge",
+    "visibility": "private"
   }
 ]
