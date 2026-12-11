@@ -3,3 +3,6 @@ Read AGENTS.md, SKILL.md, MILESTONES.md, STATUS.md and applicable standards. Ins
 
 ## M01 bootstrap checkpoint
 Templates #25 and governance #94–#97 merged. Structural validator and public renderer fixtures passed; isolated Git bootstrap passed in run 48781752501. Owner manually dispatched factory; subsequent direct main-branch readback verified all eight nonempty knowledge documents in each of data-access, codegen, forge, dbops and testops (40/40), including all five AGENTS-to-SKILL links. Individual workflow logs and exact initial commit IDs remain unverified. Initial document bootstrap is complete. Complete project-specific knowledge, target enforcement and cold-start checks. Codex transfer requires verified single-writer coordination. Data Access proposal #89 is merged; applicable architecture acceptance remains outstanding.
+
+## Knowledge enforcement checkpoint
+Governance #99 and #100 merged. Data Access, CodeGen, Forge, DbOps and TestOps #4 merged after exact-head shared workflow fixtures and repository validation passed. See #90 for run IDs and merge evidence. Post-merge CI, required sections and directories, freshness, template alignment and remaining repository coverage are outstanding. No product implementation or Codex transfer acceptance claimed.

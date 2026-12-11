@@ -6,8 +6,8 @@ Engineering foundation acceptance remains open. See MILESTONES.md for execution 
 - Private cross-repository access deferred for public products; optional scanner adoption, coverage threshold enhancements and CycloneDX upgrades nonblocking.
 - Active tool suitability and licensing remain open (#42/#52); verify actual artifacts and official evidence before acceptance.
 - Public Data Access, CodeGen, Forge, DbOps and TestOps provisioned; no product implementation completion claimed.
-- Native Data Access and CodeGen first slices prioritized after applicable gates (#88/#87); PR #89 pending architecture reconciliation.
-- Project skill rollout #90 incomplete; this change establishes central instructions, not cross-repository enforcement or cold-start acceptance.
+- Native Data Access and CodeGen first slices prioritized after applicable gates (#88/#87); PR #89 merged; architecture acceptance remains outstanding.
+- Project skill rollout #90 incomplete; shared CI adopted by five product repositories, cold-start acceptance pending.
 
 ## Historical evidence (superseded where conflicting)
 Engineering foundation is not yet accepted.
@@ -52,3 +52,6 @@ Manual workflow_dispatch on sandbox main 01e64db0ba334e7102a6d89c6d39fb6a4ef6b8d
 
 ## M01 bootstrap checkpoint
 Templates #25 and governance #94–#97 merged. Structural validator and public renderer fixtures passed; isolated Git bootstrap passed in run 48781752501. Owner manually dispatched factory; subsequent direct main-branch readback verified all eight nonempty knowledge documents in each of data-access, codegen, forge, dbops and testops (40/40), including all five AGENTS-to-SKILL links. Individual workflow logs and exact initial commit IDs remain unverified. Initial document bootstrap is complete. Complete project-specific knowledge, target enforcement and cold-start checks. Codex transfer requires verified single-writer coordination. Data Access proposal #89 is merged; applicable architecture acceptance remains outstanding.
+
+## Knowledge enforcement checkpoint
+Governance #99 and #100 merged. Data Access, CodeGen, Forge, DbOps and TestOps #4 merged after exact-head shared workflow fixtures and repository validation passed. See #90 for run IDs and merge evidence. Post-merge CI, required sections and directories, freshness, template alignment and remaining repository coverage are outstanding. No product implementation or Codex transfer acceptance claimed.
