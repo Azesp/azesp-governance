@@ -26,5 +26,9 @@
   {
     "name": "forge",
     "visibility": "public"
+  },
+  {
+    "name": "data-access",
+    "visibility": "public"
   }
 ]
