@@ -262,8 +262,8 @@
         "R10"
       ],
       "title": "Disposable environment and CI",
-      "steps": "Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
-      "acceptance": "Reproducible local/CI environment and negative gates; both runners' applicable evidence and failing-test gate verification.",
+      "steps": "Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.; Apply proposed GL-02 acceptance target separation in GOODLOOKS-DEPLOYMENT-DESIGN.md after owner approval.",
+      "acceptance": "Reproducible local/CI environment and negative gates; both runners' applicable evidence and failing-test gate verification.; Owned disposable synthetic fixtures, positive/negative/recovery evidence; no dependency on unbuilt product clients.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -497,8 +497,8 @@
         "R31"
       ],
       "title": "Release acceptance",
-      "steps": "Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
-      "acceptance": "Staging E2E, recovery evidence and explicit production authorization; both runners' applicable evidence and failing-test gate verification.",
+      "steps": "Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.; Apply proposed GL-02 acceptance target separation in GOODLOOKS-DEPLOYMENT-DESIGN.md after owner approval.",
+      "acceptance": "Staging E2E, recovery evidence and explicit production authorization; both runners' applicable evidence and failing-test gate verification.; Actual approved staging product journeys; fixture evidence is insufficient.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -513,8 +513,8 @@
         "R10"
       ],
       "title": "Reusable product CI integration",
-      "steps": "Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
-      "acceptance": "Disposable DB/API CI positive/negative/recovery; both runners' applicable evidence and failing-test gate verification.",
+      "steps": "Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.; Apply proposed GL-02 acceptance target separation in GOODLOOKS-DEPLOYMENT-DESIGN.md after owner approval.",
+      "acceptance": "Disposable DB/API CI positive/negative/recovery; both runners' applicable evidence and failing-test gate verification.; Owned disposable synthetic fixtures, positive/negative/recovery evidence; no dependency on unbuilt product clients.",
       "state": "unverified",
       "owner": null,
       "issue": null,
