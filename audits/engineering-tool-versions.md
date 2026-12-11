@@ -36,3 +36,15 @@ Recent releases indicate activity, not a formal support guarantee. Existing sand
 
 ## CycloneDX preliminary review (2026-12-11)
 [5.2.0 registry metadata](https://www.nuget.org/packages/CycloneDX/5.2.0) lists Apache-2.0, release 2025-04-27, net8/net9 assets and newer stable 6.3.2 (2026-11-20). [Upstream release notes](https://github.com/CycloneDX/cyclonedx-dotnet/releases) document 6.0 breaking CLI and runtime changes. [Current upstream README](https://github.com/CycloneDX/cyclonedx-dotnet/blob/master/README.md) describes development/test dependency scope classification and .NET 10 support; verify these at exact candidate tag, not master alone. Candidate 6.3.2 is not approved: exact license, lifecycle, advisories, runtime assets, alternatives and CLI compatibility pending. Compare output with existing SPDX export, license enforcement and transitive inventory fixtures before changing any pin. Existing 5.2.0 is older, not proven unsupported. No version change.
+
+## Active GitHub Actions exact-revision license evidence (2026-12-11)
+Retrieved official upstream LICENSE files at the exact adopted commits; each identifies MIT, GitHub Inc. and contributors. Standalone CI use is within the upstream MIT grant; retain notices if redistributing. No proprietary exception needed for these upstream licenses.
+
+| Action | Exact upstream license |
+|---|---|
+| checkout | [MIT](https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/LICENSE) |
+| setup-dotnet | [MIT](https://github.com/actions/setup-dotnet/blob/67a3573c9a986a3f9c594539f4ab511d57bb3ce9/LICENSE) |
+| upload-artifact | [MIT](https://github.com/actions/upload-artifact/blob/ea165f8d65b6e75b540449e92b4886f43607fa02/LICENSE) |
+| download-artifact | [MIT](https://github.com/actions/download-artifact/blob/d3f86a106a0bac45b974a628896c90dbdf5c8093/LICENSE) |
+
+This verifies upstream license terms only, not bundled dependency notices, complete action inventory, lifecycle, security or formal approval. Existing package metadata evidence covers xUnit, TRX, Coverlet and CycloneDX; remaining active-tool review must reconcile SDK and resolved dependency evidence. Candidate scanner adoption is nonblocking under PR #69; no exceptions authorized.
