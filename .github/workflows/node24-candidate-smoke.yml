@@ -1,0 +1,55 @@
+name: Node 24 candidate smoke
+on:
+  pull_request:
+    paths: ['.github/workflows/node24-candidate-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  producer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify checked out revision and credential configuration
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if git config --local --get-regexp '^http\..*\.extraheader$'; then
+            exit 1
+          fi
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.405'
+      - name: Generate synthetic report and checksum
+        working-directory: ${{ runner.temp }}
+        run: |
+          test "$(dotnet --version)" = "10.0.405"
+          mkdir -p candidate-report
+          cd candidate-report
+          printf '%s\n' '{"category":"synthetic","passed":1,"failed":0}' > report.json
+          sha256sum report.json > report.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: candidate-report
+          path: ${{ runner.temp }}/candidate-report/
+          if-no-files-found: error
+          retention-days: 1
+  consumer:
+    runs-on: ubuntu-latest
+    needs: producer
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: candidate-report
+          path: incoming
+          merge-multiple: false
+      - name: Verify artifact integrity and negative case
+        working-directory: incoming/candidate-report
+        run: |
+          sha256sum --check report.sha256
+          python3 -c 'import json; assert json.load(open("report.json")) == {"category":"synthetic","passed":1,"failed":0}'
+          printf '%s\n' '{"category":"synthetic","passed":0,"failed":1}' > report.json
+          if sha256sum --check report.sha256; then
+            echo "Expected modified artifact rejection"
+            exit 1
+          fi
