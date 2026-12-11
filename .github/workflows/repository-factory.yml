@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, planning/approved-repositories.json]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, planning/approved-repositories.json]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json]
   workflow_dispatch:
     inputs:
       create:
@@ -21,9 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash -n scripts/initialize-repository.sh && bash -n scripts/create-from-foundation.sh
+      - run: bash -n scripts/initialize-repository.sh && bash -n scripts/create-from-foundation.sh && bash -n scripts/initialize-public-knowledge.sh
       - run: bash scripts/test-initialization.sh
       - run: bash scripts/test-foundation.sh
+      - run: bash scripts/test-public-knowledge.sh
       - run: python3 scripts/validate-project-knowledge.py --test
       - name: Validate public knowledge seeds
         run: |
@@ -96,4 +97,7 @@ jobs:
               exit 1
             fi
             gh api "/repos/Azesp/$name" --jq .private | grep -qx "$private"
+            if [ "$visibility" = public ]; then
+              case "$name" in data-access|codegen|forge|dbops|testops) bash scripts/initialize-public-knowledge.sh "$name";; esac
+            fi
           done < <(jq -c '.[]' planning/provisioning.json)
