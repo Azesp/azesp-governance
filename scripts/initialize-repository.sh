@@ -16,7 +16,7 @@ if (( count > 0 )); then
 fi
 declare -A files
 files[AGENTS.md]='# Agent instructions
-Read [SKILL.md](SKILL.md) and follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and applicable standards. Use cohesive delivery PRs, private artifacts and no secrets. Codex stops at owner review; no auto-approval or merge. Update STATUS.md and HANDOVER.md.'
+Read [SKILL.md](SKILL.md) and follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and applicable standards. Use cohesive delivery PRs, private artifacts and no secrets. Codex delivers cohesive review-ready PRs. On Resume discover approved repositories dynamically via central governance; verify local knowledge, CI, protection, ownership and actual access. Batch independent eligible work across owning repositories, one active implementation PR per repository. Preserve commits; regular merge only, no squash, rebase merge or force-push. Codex stops at review-ready PR and never merges; independent ChatGPT review and routine eligible merge follow central governance. Record blockers and next action in HANDOVER.md. Discovery grants no permissions or implementation authorization. Update STATUS.md and HANDOVER.md.'
 files[SKILL.md]="# Purpose
 Repository: $repo; approved scope pending.
 # End goal
@@ -28,7 +28,7 @@ No secrets or unapproved changes. Codex must not approve or merge PRs.
 # Discovery
 Read [AGENTS.md](AGENTS.md), [STATUS.md](STATUS.md), [HANDOVER.md](HANDOVER.md) and central governance at https://github.com/Azesp/azesp-governance/blob/main/SKILL.md.
 # Continuation
-Inspect live issues, source and exact-head CI; record verified achievements, blockers and next actions. Stop for owner review."
+Inspect live issues, source and exact-head CI; record verified achievements, blockers and next actions. Stop at review-ready PR; central governance governs independent review."
 files[.azesp-profile.json]='{"profile": "generic", "version": 1}'
 files[SECURITY.md]='# Security
 Follow https://github.com/Azesp/azesp-governance/blob/main/SECURITY.md. Report vulnerabilities privately to maintainers.'
