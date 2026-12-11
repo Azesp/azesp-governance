@@ -64,6 +64,7 @@ def render(root, name):
                     shutil.copy2(item, root / item.name)
     else:
         docs.update(manifest["workflows"])
+    docs[".azesp-profile.json"] = json.dumps({"profile": profile, "version": profiles[profile]["version"]}, sort_keys=True) + "\n"
     for name, content in docs.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         with (root / name).open("x", encoding="utf-8") as stream:
