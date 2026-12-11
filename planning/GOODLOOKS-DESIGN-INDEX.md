@@ -27,3 +27,6 @@ Exact contracts and approvals remain pending; earlier pending list refers to imp
 - [GOODLOOKS-PACKAGE-CONTRACTS.md](GOODLOOKS-PACKAGE-CONTRACTS.md)
 
 - [Initial architecture closure register](GOODLOOKS-INITIAL-CLOSURE.md)
+
+## Owner decision checkpoint
+[Owner-approved architecture decisions](GOODLOOKS-OWNER-DECISIONS.md) take precedence over conflicting proposals.
