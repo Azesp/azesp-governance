@@ -14,7 +14,13 @@ GOV = "https://github.com/Azesp/azesp-governance/blob/main/"
 
 
 def render(root, name):
-    purpose = PURPOSES[name]
+    catalogue = json.loads((Path(__file__).resolve().parents[1] / "planning/provisioning.json").read_text())
+    approved = json.loads((Path(__file__).resolve().parents[1] / "planning/approved-repositories.json").read_text())
+    if not any(e.get("name") == name and e.get("visibility") == "public" for e in approved):
+        raise SystemExit("Public repository not approved")
+    purpose = PURPOSES.get(name) or next((e["description"] for e in catalogue if e["name"] == name and e.get("visibility") == "public"), None)
+    if not purpose:
+        raise SystemExit("Missing approved public project purpose")
     if not root.is_dir() or any(root.iterdir()):
         raise SystemExit("Destination must be an existing empty directory")
     docs = {
@@ -43,7 +49,7 @@ def render(root, name):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("name", choices=sorted(PURPOSES))
+    parser.add_argument("name", type=str)
     parser.add_argument("root", type=Path)
     args = parser.parse_args()
     render(args.root, args.name)
