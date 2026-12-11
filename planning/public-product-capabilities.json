@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "profile": "public-product-bootstrap",
+  "requiredFiles": [
+    "README.md",
+    "AGENTS.md",
+    "SKILL.md",
+    "ARCHITECTURE.md",
+    "DECISIONS.md",
+    "STATUS.md",
+    "HANDOVER.md",
+    "ROADMAP.md",
+    "skills/README.md",
+    "docs/README.md"
+  ],
+  "workflows": {
+    ".github/workflows/project-knowledge.yml": "name: Project knowledge\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  validate:\n    uses: Azesp/azesp-governance/.github/workflows/project-knowledge.yml@34d3ce625e744d21c5b2891728e1aa80dac1768b\n  consolidate:\n    if: always()\n    needs: validate\n    uses: Azesp/devops/.github/workflows/consolidated-report.yml@9985a028e175469cb470a7a9d2e557fefdd6c28c\n    with:\n      expected-categories: knowledge\n      artifact-pattern: quality-report-*-${{ github.run_attempt }}\n",
+    ".github/workflows/publish-quality.yml": "name: Publish engineering quality\non:\n  workflow_run:\n    workflows: [Project knowledge]\n    types: [completed]\npermissions:\n  contents: read\n  actions: read\n  pull-requests: write\njobs:\n  publish:\n    uses: Azesp/devops/.github/workflows/publish-quality-comment.yml@9985a028e175469cb470a7a9d2e557fefdd6c28c\n    with:\n      source-workflow: Project knowledge\n      source-workflow-path: .github/workflows/project-knowledge.yml\n      expected-categories: knowledge\n"
+  }
+}
