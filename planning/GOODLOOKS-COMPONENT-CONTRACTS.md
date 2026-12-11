@@ -1,0 +1,10 @@
+# Reusable component contracts (proposal)
+Semantic key and instance scope separate from translation keys and entity IDs. Every control consumes theme, locale, direction and layout context. Native implementations share behavior, not binary contracts.
+## Common contract
+key, labelKey, helpKey, errorKeys, disabled, readOnly, required, busy, accessibleNameKey, value, onChange, onBlur. Controlled React inputs preserve intermediate invalid text; WPF/MAUI binding equivalents. Validation result has code, resourceKey, arguments, fieldKey; server errors mapped by stable field key. Never use translated text as identity.
+## Component catalogue
+TextInput: value, maxLength, autocomplete, multiline; NumberInput: decimal value, raw text, min/max/step, locale parsing; MoneyInput: amount/currency, rounding policy; DateInput: date-only vs instant explicit; Select: stable option key, label, search, paging, loading, error; GeoSelector: country/state/city dependencies and stale-request cancellation; DataGrid: stable row key, column definitions, sort/filter/page, selection, responsive strategy; Form: dirty state, submit/cancel, field errors, concurrency token, duplicate submit guard; Dialog: focus trap, restore focus, escape and accessible title; Navigation: route, permission hint, active state, unsaved guard; EntityEditor: schema-approved fields, CRUD actions and audit, no arbitrary executable metadata.
+## Identifier contract
+Candidate IIdentifier.Value() returns canonical path; segment grammar ASCII lowercase letters/digits/hyphen/underscore, dot separator, reject empty/ambiguous segments. Compose parent/child deterministically; instance suffix encoded separately, collision detection in development. Stable across locale/theme/viewport; repeated rows use opaque stable keys. No global counter for SSR identity. Test nested scope, duplicates, invalid segments, repeated rows and runtime locale switch.
+## Acceptance
+Story/example per component, keyboard/focus, error/loading/empty, disabled/read-only, long labels, RTL, zoom, mobile and theme tests. API permission checks independent. Exact TypeScript/C# interfaces and accessibility review before approval.
