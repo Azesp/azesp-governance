@@ -52,7 +52,7 @@ jobs:
         env:
           APP_ID: ${{ secrets.AZESP_APP_ID }}
           APP_KEY: ${{ secrets.AZESP_APP_PRIVATE_KEY }}
-          CREATE: ${{ github.event_name == 'push' || inputs.create }}
+          CREATE: ${{ github.event_name == 'workflow_dispatch' && inputs.create }}
         shell: bash
         run: |
           set -euo pipefail
