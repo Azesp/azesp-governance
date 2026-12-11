@@ -27,3 +27,9 @@ Observed action pins in SBOM workflow (not a complete action inventory):
 - [upload-artifact](https://github.com/actions/upload-artifact/commit/ea165f8d65b6e75b540449e92b4886f43607fa02): ea165f8d65b6e75b540449e92b4886f43607fa02
 
 Action release mapping, runner support and advisories pending. Container-security workflow accepts caller-provided Trivy digest; enumerate callers before declaring a version. SDK 10.0.x setup and latestFeature roll-forward are not exact servicing pins; capture resolved SDK in evidence. No adoption approvals.
+
+## Upstream test stack evidence (2026-12-11)
+- [xUnit 4.0.4](https://www.nuget.org/packages/xunit.v3/4.0.4): Apache-2.0, published Dec 4, 2026, exact xunit.v3.mtp-v2 4.0.4 dependency, net8.0 compatible with net10.0. Latest listed stable in inspected metadata.
+- [Coverlet MTP 10.1.1](https://www.nuget.org/packages/coverlet.MTP/10.1.1): MIT, published Nov 15, 2026; latest listed stable on [registry](https://www.nuget.org/packages/coverlet.MTP/). net10.0 dependency minimum MTP 2.5.2. Native threshold enforcement and report merging are not supported; implement external fail-closed threshold gate without VSTest fallback.
+- [TRX Report 2.5.3](https://www.nuget.org/packages/Microsoft.Testing.Extensions.TrxReport): MIT, published Nov 11, 2026, latest listed stable in inspected metadata.
+Recent releases indicate activity, not a formal support guarantee. Existing sandbox CI provides functional evidence. Exact resolved transitive graph, security advisories, upstream support policy, alternatives and reviewer approval remain outstanding. No pin changes.
