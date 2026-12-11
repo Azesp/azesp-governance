@@ -33,5 +33,10 @@
     "name": "forge",
     "description": "Azesp scaffolding and external code generation orchestration",
     "visibility": "public"
+  },
+  {
+    "name": "data-access",
+    "description": "Azesp shared SQL Server and PostgreSQL data access foundation",
+    "visibility": "public"
   }
 ]
