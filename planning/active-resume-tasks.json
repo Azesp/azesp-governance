@@ -8,13 +8,14 @@
       "repository": "Azesp/devops",
       "issue": "Azesp/devops#69",
       "dependsOn": [],
-      "state": "review-ready",
+      "state": "accepted",
       "scope": "Synthetic multi-artifact publisher/consolidator positive, negative and recovery fixture; no adopted pin changes",
       "priorityLabel": "priority:p0",
       "assignedAgent": "Codex",
       "pr": 70,
       "headSha": "449f52e5c8ff011bf2f73b1005f6866e72fad19a",
-      "ciRun": "https://github.com/Azesp/devops/actions/runs/48862039658"
+      "ciRun": "https://github.com/Azesp/devops/actions/runs/48862039658",
+      "acceptanceEvidence": "Independent ChatGPT review and owner-directed regular merge 9ff96d61a96a824e002f8f15e06a2111946b681b; synthetic scope clarified in DevOps#69 and Sandbox#36; live publication remains mandatory in Sandbox."
     },
     {
       "id": "R01-suitability",
@@ -36,7 +37,7 @@
         "R01-fixture"
       ],
       "state": "pending",
-      "scope": "Integrate validated synthetic fixture and verify exact-head reporting",
+      "scope": "Verify isolated candidate integration with actual managed GitHub comment creation/update, exact-head artifact readback, positive/negative/recovery; no adopted pin changes",
       "priorityLabel": "priority:p1"
     },
     {
