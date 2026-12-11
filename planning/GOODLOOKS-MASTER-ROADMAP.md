@@ -244,3 +244,6 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ## Completion
 Business release is accepted only after owner-approved staging journey from sign-in through catalogue, cart, sandbox payment, order, fulfilment and support, with admin/mobile/desktop scope accepted, tenant isolation, restore and rollback demonstrated. Production release is a separate explicit approval. No implementation or repository creation authorized by this proposal.
+
+## Executable task selection
+Run `python3 scripts/resolve-goodlooks-tasks.py --test --agents 1` or `--agents 3`. Empty eligible list is expected while proposal is unapproved. Owner-approved updates must populate issue, owner, approvalEvidence and acceptance evidence; never use fixture values in live graph. Resolver validates structure and selects candidates only; it cannot authenticate evidence or atomically claim work. Recheck GitHub live state before acting.
