@@ -169,7 +169,7 @@ Repository: goodlooks-database. Prerequisites: R12, R09.
 
 ## R15: API modular monolith foundation
 
-Repository: goodlooks-platform-api. Prerequisites: R12, R08, R14.
+Repository: goodlooks-platform-api. Prerequisites: R12, R08, R14, R10.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Approve/provision; Clean Architecture/CQRS, /api/v1, DI, health, OpenTelemetry, error contract, RabbitMQ only where approved.
@@ -191,7 +191,7 @@ Repository: goodlooks-infrastructure. Prerequisites: R12, R09, R10.
 
 ## R17: Identity and tenant entitlements
 
-Repository: goodlooks-platform-api. Prerequisites: R15.
+Repository: goodlooks-platform-api. Prerequisites: R15, R10.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Password/OTP and approved identity provider; CustomerAccount hierarchy, RBAC, tenant isolation, audit and rate limits.
@@ -235,7 +235,7 @@ Repository: goodlooks-desktop. Prerequisites: R12, R17.
 
 ## R21: Catalogue and inventory vertical slice
 
-Repository: goodlooks-platform-api. Prerequisites: R17, R18, R19, R20.
+Repository: goodlooks-platform-api. Prerequisites: R17, R18, R19, R20, R10.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner.
@@ -257,7 +257,7 @@ Repository: goodlooks-web. Prerequisites: R21.
 
 ## R23: Cart and wishlist
 
-Repository: goodlooks-platform-api. Prerequisites: R21.
+Repository: goodlooks-platform-api. Prerequisites: R21, R10.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Persist customer cart, quantities, pricing recalculation, wishlist and stock validation.
@@ -279,7 +279,7 @@ Repository: goodlooks-web. Prerequisites: R22, R23.
 
 ## R25: Checkout payments and orders
 
-Repository: goodlooks-platform-api. Prerequisites: R23.
+Repository: goodlooks-platform-api. Prerequisites: R23, R10.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Owner approve payment provider; server-side totals, idempotency, signed webhooks, order state and stock reservation.
@@ -301,7 +301,7 @@ Repository: goodlooks-web. Prerequisites: R24, R25.
 
 ## R27: Fulfilment and support
 
-Repository: goodlooks-platform-api. Prerequisites: R25.
+Repository: goodlooks-platform-api. Prerequisites: R25, R10.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Shipping, notifications, returns/refunds, SignalR support chat; approve external providers.
@@ -334,7 +334,7 @@ Repository: goodlooks-desktop. Prerequisites: R20, R21, R25, R27.
 
 ## R30: Release acceptance
 
-Repository: goodlooks-infrastructure. Prerequisites: R16, R26, R27, R28, R29.
+Repository: goodlooks-infrastructure. Prerequisites: R16, R26, R27, R28, R29, R31.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs.
