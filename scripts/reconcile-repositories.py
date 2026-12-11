@@ -27,6 +27,13 @@ def reconcile(approved, visible):
                      "codex_access": "unverified", "implementation_authorized": False})
     return rows
 
+def public_summary(rows):
+    counts = {}
+    for row in rows:
+        state = row["state"]
+        counts[state] = counts.get(state, 0) + 1
+    return {"counts": counts, "codex_access": "unverified"}
+
 def test():
     def item(name, visibility="public", archived=False):
         return dict(name=name, full_name="Azesp/"+name, visibility=visibility, archived=archived)
@@ -34,6 +41,8 @@ def test():
     rows = reconcile(approved, [item("ok"), item("new"), item("old", archived=True), item("wrong", "private")])
     assert {r["repository"].split("/")[1]: r["state"] for r in rows} == {"ok":"registered","missing":"not-visible","old":"inactive","wrong":"visibility-mismatch","new":"unregistered"}
     assert all(not r["implementation_authorized"] for r in rows)
+    assert public_summary(rows)["counts"]["unregistered"] == 1
+    assert "Azesp/" not in json.dumps(public_summary(rows))
     for bad in [[item("ok"),item("ok")], [dict(item("ok"),full_name="other/ok")]]:
         try:
             reconcile(approved,bad)
@@ -45,5 +54,8 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--test"]:
         test()
     else:
-        approved, visible = (json.loads(Path(p).read_text()) for p in sys.argv[1:])
-        print(json.dumps(reconcile(approved, visible), indent=2))
+        args = sys.argv[1:]
+        summary = args[0] == "--public-summary"
+        approved, visible = (json.loads(Path(p).read_text()) for p in (args[1:] if summary else args))
+        rows = reconcile(approved, visible)
+        print(json.dumps(public_summary(rows) if summary else rows, indent=2))
