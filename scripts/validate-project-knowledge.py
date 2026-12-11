@@ -9,9 +9,12 @@ REQUIRED = ("SKILL.md", "AGENTS.md", "README.md", "ARCHITECTURE.md",
             "DECISIONS.md", "STATUS.md", "HANDOVER.md", "ROADMAP.md")
 
 
+DIRECTORY_INDEXES = ("skills/README.md", "docs/README.md")
+
+
 def validate(root):
     errors = []
-    for name in REQUIRED:
+    for name in REQUIRED + DIRECTORY_INDEXES:
         path = root / name
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
             errors.append(f"Missing or empty: {name}")
@@ -49,12 +52,13 @@ def validate(root):
 def self_test():
     with tempfile.TemporaryDirectory() as tmp:
         root = pathlib.Path(tmp)
-        for name in REQUIRED:
+        for name in REQUIRED + DIRECTORY_INDEXES:
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
             (root / name).write_text("# Fixture\n", encoding="utf-8")
         (root / "AGENTS.md").write_text("[Skill](SKILL.md)\n", encoding="utf-8")
         if validate(root):
             raise SystemExit("Positive fixture failed")
-        for name in REQUIRED:
+        for name in REQUIRED + DIRECTORY_INDEXES:
             path = root / name
             original = path.read_text()
             path.unlink()
