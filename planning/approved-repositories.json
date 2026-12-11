@@ -34,5 +34,13 @@
   {
     "name": "factory-protected-test",
     "visibility": "public"
+  },
+  {
+    "name": "factory-library-test",
+    "visibility": "public"
+  },
+  {
+    "name": "factory-private-test",
+    "visibility": "private"
   }
 ]
