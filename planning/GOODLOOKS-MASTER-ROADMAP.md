@@ -125,7 +125,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R15 — API modular monolith foundation
 - Repository: `goodlooks-platform-api` (candidate until inventory/approval)
-- Prerequisites: R12, R08, R14
+- Prerequisites: R12, R08, R14, R10
 - Execution: Approve/provision; Clean Architecture/CQRS, /api/v1, DI, health, OpenTelemetry, error contract, RabbitMQ only where approved
 - Acceptance: API build, integration tests, OpenAPI and no direct client DB
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -139,7 +139,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R17 — Identity and tenant entitlements
 - Repository: `goodlooks-platform-api` (candidate until inventory/approval)
-- Prerequisites: R15
+- Prerequisites: R15, R10
 - Execution: Password/OTP and approved identity provider; CustomerAccount hierarchy, RBAC, tenant isolation, audit and rate limits
 - Acceptance: Cross-tenant denial, token expiry, OTP abuse and authorization tests
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -167,7 +167,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R21 — Catalogue and inventory vertical slice
 - Repository: `goodlooks-platform-api` (candidate until inventory/approval)
-- Prerequisites: R17, R18, R19, R20
+- Prerequisites: R17, R18, R19, R20, R10
 - Execution: Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner
 - Acceptance: Tenant-safe CRUD, inventory concurrency and catalogue consumer tests
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -181,7 +181,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R23 — Cart and wishlist
 - Repository: `goodlooks-platform-api` (candidate until inventory/approval)
-- Prerequisites: R21
+- Prerequisites: R21, R10
 - Execution: Persist customer cart, quantities, pricing recalculation, wishlist and stock validation
 - Acceptance: Concurrent updates, invalid quantity and tenant isolation tests
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -195,7 +195,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R25 — Checkout payments and orders
 - Repository: `goodlooks-platform-api` (candidate until inventory/approval)
-- Prerequisites: R23
+- Prerequisites: R23, R10
 - Execution: Owner approve payment provider; server-side totals, idempotency, signed webhooks, order state and stock reservation
 - Acceptance: Sandbox payment success/failure/replay, no live charges
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -209,7 +209,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R27 — Fulfilment and support
 - Repository: `goodlooks-platform-api` (candidate until inventory/approval)
-- Prerequisites: R25
+- Prerequisites: R25, R10
 - Execution: Shipping, notifications, returns/refunds, SignalR support chat; approve external providers
 - Acceptance: State transitions, redaction, authorization and retry tests
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -230,7 +230,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R30 — Release acceptance
 - Repository: `goodlooks-infrastructure` (candidate until inventory/approval)
-- Prerequisites: R16, R26, R27, R28, R29
+- Prerequisites: R16, R26, R27, R28, R29, R31
 - Execution: Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs
 - Acceptance: Staging E2E, recovery evidence and explicit production authorization
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
