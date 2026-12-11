@@ -8,8 +8,12 @@
       "repository": "Azesp/devops",
       "issue": "Azesp/azesp-governance#52",
       "dependsOn": [],
-      "state": "pending",
-      "scope": "Synthetic multi-artifact publisher/consolidator positive, negative and recovery fixture; no adopted pin changes"
+      "state": "review-ready",
+      "scope": "Synthetic multi-artifact publisher/consolidator positive, negative and recovery fixture; no adopted pin changes",
+      "assignedAgent": "Codex",
+      "pr": 70,
+      "headSha": "449f52e5c8ff011bf2f73b1005f6866e72fad19a",
+      "ciRun": "https://github.com/Azesp/devops/actions/runs/48862039658"
     },
     {
       "id": "R01-suitability",
@@ -17,8 +21,9 @@
       "repository": "Azesp/azesp-governance",
       "issue": "Azesp/azesp-governance#42",
       "dependsOn": [],
-      "state": "pending",
-      "scope": "Resolve candidate bundled license and advisory applicability with exact evidence; no pin adoption"
+      "state": "in-progress",
+      "scope": "Resolve candidate bundled license and advisory applicability with exact evidence; no pin adoption",
+      "assignedAgent": "Codex"
     },
     {
       "id": "R01-integration",
