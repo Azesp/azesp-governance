@@ -25,3 +25,5 @@ CodeGen and Forge: owner-approved public provisioning tracked in #78; shared com
 New Azesp repositories are public by default, including CodeGen and Forge. Convert to private later only on explicit owner approval after validating cross-repository access and CI. This supersedes earlier private-default wording. Preserve existing visibility; never publish secrets or internal-only material. Explicit public visibility in factory manifests is mandatory for new repositories.
 
 Owner-approved #82: provision public Azesp/data-access through factory. Prioritize first shared connectivity and transaction slice for SQL Server and PostgreSQL alongside CodeGen; DbOps and TestOps design may proceed concurrently. Detailed architecture and dependency suitability gates remain. CodeGen and Forge provisioning verified public in #78.
+
+Data Access public empty repository verified (ID 1492468987); provisioning PR #83 merged. Architecture proposal PR #84 merged; see planning/DATA-ACCESS-ARCHITECTURE.md. CodeGen #81 alignment pending. Implementation remains gated; prioritize shared connectivity and CodeGen, then routine generation and DbOps/TestOps integration.
