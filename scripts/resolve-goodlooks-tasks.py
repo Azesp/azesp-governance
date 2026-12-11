@@ -2,6 +2,7 @@
 """Fail-closed roadmap validation and deterministic scheduling."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 def validate(graph):
@@ -54,6 +55,21 @@ def select(graph, limit):
                 break
     return result
 
+def validate_prose(graph, prose):
+    expected = {t["id"]: set(t["dependsOn"]) for t in graph["tasks"]}
+    found = {}
+    current = None
+    for line in prose.splitlines():
+        heading = re.match(r"^#{2,3} (R\d\d)[ :—]", line)
+        if heading:
+            current = heading.group(1)
+        if current and "Prerequisites:" in line:
+            if current in found:
+                raise ValueError(f"duplicate prerequisites: {current}")
+            found[current] = set(re.findall(r"\bR\d\d\b", line.split("Prerequisites:", 1)[1]))
+    if found != expected:
+        raise ValueError("roadmap/card prerequisite drift: " + ", ".join(sorted(k for k in expected.keys() | found.keys() if expected.get(k) != found.get(k))))
+
 def self_test():
     import copy
     def task(i, repo, deps=(), state="ready"):
@@ -63,6 +79,14 @@ def self_test():
     assert select(g,4)==["A","B"]
     g["tasks"][0]["state"]="accepted"
     assert select(g,4)==["B","C","D"]
+    for parent, child in (("R10", "R15"), ("R31", "R30")):
+        fixture = dict(schemaVersion=1, status="approved", tasks=[task(parent,"producer"), task(child,"consumer",[parent])])
+        assert child not in select(fixture, 2)
+        fixture["tasks"][0]["state"] = "accepted"
+        assert child in select(fixture, 2)
+        try: validate_prose(fixture, f"## {parent}: producer\nPrerequisites: none\n## {child}: consumer\nPrerequisites: none")
+        except ValueError: pass
+        else: raise AssertionError("missing prose edge")
     g["status"]="proposal"
     assert select(g,4)==[]
     for mutation in ("cycle","missing","duplicate","writers","approval"):
@@ -81,9 +105,13 @@ if __name__ == "__main__":
     p.add_argument("--graph",type=Path,default=Path(__file__).resolve().parents[1]/"planning/goodlooks-execution-dag.json")
     p.add_argument("--agents",type=int,default=1)
     p.add_argument("--test",action="store_true")
+    p.add_argument("--check-prose",action="store_true")
     a=p.parse_args()
     if a.agents<1: p.error("agents must be positive")
     if a.test: self_test()
     g=json.loads(a.graph.read_text())
     validate(g)
+    if a.check_prose:
+        for name in ("GOODLOOKS-MASTER-ROADMAP.md", "GOODLOOKS-TASK-CARDS.md"):
+            validate_prose(g, (a.graph.parent / name).read_text())
     print(json.dumps({"eligible":select(g,a.agents),"note":"Planning candidates only; verify live issue, approval, CI and ownership before writes."}))
