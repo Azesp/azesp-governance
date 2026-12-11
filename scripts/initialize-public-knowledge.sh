@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 name="$1"
-case "$name" in data-access|codegen|forge|dbops|testops) ;; *) exit 1;; esac
+[[ "$name" =~ ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ ]]
 repo="Azesp/$name"
 jq -e --arg name "$name" 'any(.[]; .name == $name and .visibility == "public")' planning/approved-repositories.json >/dev/null
 metadata=$(gh api "/repos/$repo")
