@@ -27,11 +27,11 @@
   {
     "name": "codegen",
     "description": "Azesp reusable compile-time attributes, generators and analyzers",
-    "visibility": "private"
+    "visibility": "public"
   },
   {
     "name": "forge",
     "description": "Azesp scaffolding and external code generation orchestration",
-    "visibility": "private"
+    "visibility": "public"
   }
 ]
