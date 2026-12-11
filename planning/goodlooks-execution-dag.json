@@ -8,7 +8,7 @@
       "repository": "governance",
       "dependsOn": [],
       "title": "Reconcile original steering and live repository inventory",
-      "steps": "Read historical portfolio, decisions, source and current issues; map old names to current names; obtain owner approval for unresolved decisions",
+      "steps": "Read historical portfolio, decisions, source and current issues; map old names to current names; obtain owner approval for unresolved decisions Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Approved source map and conflict register; no duplicate repos",
       "state": "unverified",
       "owner": null,
@@ -21,7 +21,7 @@
       "repository": "governance",
       "dependsOn": [],
       "title": "Mandatory foundation acceptance",
-      "steps": "Reconcile sandbox #6 and #42/#52; verify active tool versions/licenses and actual CI; defer private #125",
+      "steps": "Reconcile sandbox #6 and #42/#52; verify active tool versions/licenses and actual CI; defer private #125 Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Mandatory criteria accepted with exact evidence",
       "state": "unverified",
       "owner": null,
@@ -34,7 +34,7 @@
       "repository": "governance",
       "dependsOn": [],
       "title": "Agent cold start and partition",
-      "steps": "Read AGENTS/SKILL/STATUS/HANDOVER/MILESTONES; verify access, pause competing writer, record scopes in #90",
+      "steps": "Read AGENTS/SKILL/STATUS/HANDOVER/MILESTONES; verify access, pause competing writer, record scopes in #90 Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Read-only report and owner-authorized assignment",
       "state": "unverified",
       "owner": null,
@@ -49,7 +49,7 @@
         "R00"
       ],
       "title": "Shared contract design",
-      "steps": "Inventory real consumers; separate domain contracts from common contracts; decide whether separate attributes package justified; specify versioning and compatibility",
+      "steps": "Inventory real consumers; separate domain contracts from common contracts; decide whether separate attributes package justified; specify versioning and compatibility Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Approved API ADR and public-safe repo provisioning authorization",
       "state": "unverified",
       "owner": null,
@@ -66,7 +66,7 @@
         "R03"
       ],
       "title": "Shared contracts MVP",
-      "steps": "Provision approved public repo through factory; implement only approved interfaces; unit and packed consumer tests",
+      "steps": "Provision approved public repo through factory; implement only approved interfaces; unit and packed consumer tests Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Versioned package, API baseline, CI and consumer evidence",
       "state": "unverified",
       "owner": null,
@@ -83,7 +83,7 @@
         "R03"
       ],
       "title": "Declarative metadata MVP",
-      "steps": "Provision if approved; implement approved attribute targets and validation semantics; no runtime dependencies unless justified",
+      "steps": "Provision if approved; implement approved attribute targets and validation semantics; no runtime dependencies unless justified Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Versioned package, reflection/compiler tests and consumer evidence",
       "state": "unverified",
       "owner": null,
@@ -98,7 +98,7 @@
         "R04"
       ],
       "title": "Native relational connectivity",
-      "steps": "Approve #82/#88 architecture; implement provider connection, parameters, transactions, cancellation, disposal and redaction",
+      "steps": "Approve #82/#88 architecture; implement provider connection, parameters, transactions, cancellation, disposal and redaction Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Real PostgreSQL and SQL Server positive/negative tests; packed consumer",
       "state": "unverified",
       "owner": null,
@@ -114,7 +114,7 @@
         "R05"
       ],
       "title": "Compile-time binding and validation",
-      "steps": "Approve #80/#87; incremental generator, diagnostics, deterministic output and packed consumer",
+      "steps": "Approve #80/#87; incremental generator, diagnostics, deterministic output and packed consumer Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Compiler fixtures and invalid-input diagnostics",
       "state": "unverified",
       "owner": null,
@@ -130,7 +130,7 @@
         "R07"
       ],
       "title": "Generated stored-procedure repositories",
-      "steps": "Typed mapping, CRUD, alternate keys and partial updates; provider-specific procedure semantics",
+      "steps": "Typed mapping, CRUD, alternate keys and partial updates; provider-specific procedure semantics Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Real dual-provider tests and generated consumer",
       "state": "unverified",
       "owner": null,
@@ -145,7 +145,7 @@
         "R06"
       ],
       "title": "Database deployment MVP",
-      "steps": "Approve #61; deterministic migrations, history/checksums, drift, dry run, audited overrides and recovery",
+      "steps": "Approve #61; deterministic migrations, history/checksums, drift, dry run, audited overrides and recovery Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Disposable dual-provider deployment, failure and recovery evidence",
       "state": "unverified",
       "owner": null,
@@ -162,7 +162,7 @@
         "R07"
       ],
       "title": "API testing MVP",
-      "steps": "Approve #60; HTTP actions, typed binding, assertions, cancellation, plugin boundary and redacted reports",
+      "steps": "Approve #60; HTTP actions, typed binding, assertions, cancellation, plugin boundary and redacted reports Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Positive/negative HTTP fixtures, CLI exit codes, report schema",
       "state": "unverified",
       "owner": null,
@@ -179,7 +179,7 @@
         "R07"
       ],
       "title": "Scaffolding MVP",
-      "steps": "Approve scope; deterministic templates, safe output paths, no overwrite by default",
+      "steps": "Approve scope; deterministic templates, safe output paths, no overwrite by default Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Generated consumer builds and negative overwrite tests",
       "state": "unverified",
       "owner": null,
@@ -194,7 +194,7 @@
         "R00"
       ],
       "title": "Good Look product portfolio and architecture",
-      "steps": "Reconcile six historical repos, epics, tenant model, identity, secrets, geo data, PostgreSQL, client contracts and release gates; owner approve portfolio before issue expansion Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "steps": "Reconcile six historical repos, epics, tenant model, identity, secrets, geo data, PostgreSQL, client contracts and release gates; owner approve portfolio before issue expansion Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-DATA-DESIGN.md, GOODLOOKS-API-DESIGN.md, GOODLOOKS-SECURITY-DESIGN.md, GOODLOOKS-PERMISSION-MATRIX.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Approved epics, repository mapping, ADRs, MVP scope; applicable locale fallback, formatting and regional policy tests.",
       "state": "unverified",
       "owner": null,
@@ -211,7 +211,7 @@
         "R02"
       ],
       "title": "React design system and shell",
-      "steps": "Approve/provision repo; TypeScript/Vite, responsive navigation, accessible components, mocked API, storefront/admin boundaries Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Approve/provision repo; TypeScript/Vite, responsive navigation, accessible components, mocked API, storefront/admin boundaries Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Component tests, responsive/accessibility evidence; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -227,7 +227,7 @@
         "R09"
       ],
       "title": "Database baseline",
-      "steps": "Approve/provision; PostgreSQL schemas, tenant keys, migrations, reference geography and synthetic seed; preserve SQL Server compatibility plan Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "steps": "Approve/provision; PostgreSQL schemas, tenant keys, migrations, reference geography and synthetic seed; preserve SQL Server compatibility plan Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-DATA-DESIGN.md, GOODLOOKS-API-DESIGN.md, GOODLOOKS-SECURITY-DESIGN.md, GOODLOOKS-PERMISSION-MATRIX.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Clean install, upgrade, tenant isolation and rollback/recovery; applicable locale fallback, formatting and regional policy tests.",
       "state": "unverified",
       "owner": null,
@@ -245,7 +245,7 @@
         "R10"
       ],
       "title": "API modular monolith foundation",
-      "steps": "Approve/provision; Clean Architecture/CQRS, /api/v1, DI, health, OpenTelemetry, error contract, RabbitMQ only where approved Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "steps": "Approve/provision; Clean Architecture/CQRS, /api/v1, DI, health, OpenTelemetry, error contract, RabbitMQ only where approved Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-DATA-DESIGN.md, GOODLOOKS-API-DESIGN.md, GOODLOOKS-SECURITY-DESIGN.md, GOODLOOKS-PERMISSION-MATRIX.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "API build, integration tests, OpenAPI and no direct client DB; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
@@ -262,7 +262,7 @@
         "R10"
       ],
       "title": "Disposable environment and CI",
-      "steps": "Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates.",
+      "steps": "Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Reproducible local/CI environment and negative gates; both runners' applicable evidence and failing-test gate verification.",
       "state": "unverified",
       "owner": null,
@@ -278,7 +278,7 @@
         "R10"
       ],
       "title": "Identity and tenant entitlements",
-      "steps": "Password/OTP and approved identity provider; CustomerAccount hierarchy, RBAC, tenant isolation, audit and rate limits Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "steps": "Password/OTP and approved identity provider; CustomerAccount hierarchy, RBAC, tenant isolation, audit and rate limits Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-DATA-DESIGN.md, GOODLOOKS-API-DESIGN.md, GOODLOOKS-SECURITY-DESIGN.md, GOODLOOKS-PERMISSION-MATRIX.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Cross-tenant denial, token expiry, OTP abuse and authorization tests; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
@@ -294,7 +294,7 @@
         "R17"
       ],
       "title": "Authenticated storefront/admin and governed forms",
-      "steps": "Session handling, role navigation, reusable list/form/detail, CRUD actions and error states Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Session handling, role navigation, reusable list/form/detail, CRUD actions and error states Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "E.5 web acceptance, accessibility and authorization tests; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -310,7 +310,7 @@
         "R17"
       ],
       "title": "MAUI client foundation",
-      "steps": "Approve/provision; Android/iOS/Windows as applicable; secure token storage, shared API, native forms and navigation Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Approve/provision; Android/iOS/Windows as applicable; secure token storage, shared API, native forms and navigation Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Platform build evidence and auth tests; unavailable platforms explicit; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.; applicable locale fallback, formatting and regional policy tests.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -326,7 +326,7 @@
         "R17"
       ],
       "title": "WPF desktop foundation",
-      "steps": "Approve/provision; system-browser PKCE, collapsible DB-driven menu, tabs, unsaved changes, reusable governed forms Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Approve/provision; system-browser PKCE, collapsible DB-driven menu, tabs, unsaved changes, reusable governed forms Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "E.5 desktop acceptance; duplicate tabs and unauthorized actions denied; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.; applicable locale fallback, formatting and regional policy tests.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -345,7 +345,7 @@
         "R10"
       ],
       "title": "Catalogue and inventory vertical slice",
-      "steps": "Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "steps": "Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-DATA-DESIGN.md, GOODLOOKS-API-DESIGN.md, GOODLOOKS-SECURITY-DESIGN.md, GOODLOOKS-PERMISSION-MATRIX.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Tenant-safe CRUD, inventory concurrency and catalogue consumer tests; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
@@ -360,7 +360,7 @@
         "R21"
       ],
       "title": "Catalogue storefront and admin",
-      "steps": "Browse/search/filter, product detail, stock display, catalogue management Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Browse/search/filter, product detail, stock display, catalogue management Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Responsive end-to-end browse and authorized admin CRUD; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -376,7 +376,7 @@
         "R10"
       ],
       "title": "Cart and wishlist",
-      "steps": "Persist customer cart, quantities, pricing recalculation, wishlist and stock validation Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "steps": "Persist customer cart, quantities, pricing recalculation, wishlist and stock validation Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-DATA-DESIGN.md, GOODLOOKS-API-DESIGN.md, GOODLOOKS-SECURITY-DESIGN.md, GOODLOOKS-PERMISSION-MATRIX.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Concurrent updates, invalid quantity and tenant isolation tests; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
@@ -392,7 +392,7 @@
         "R23"
       ],
       "title": "Shopping journey",
-      "steps": "Cart, wishlist, search and checkout preparation Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Cart, wishlist, search and checkout preparation Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "End-to-end browse-to-cart tests; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -408,7 +408,7 @@
         "R10"
       ],
       "title": "Checkout payments and orders",
-      "steps": "Owner approve payment provider; server-side totals, idempotency, signed webhooks, order state and stock reservation Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "steps": "Owner approve payment provider; server-side totals, idempotency, signed webhooks, order state and stock reservation Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-DATA-DESIGN.md, GOODLOOKS-API-DESIGN.md, GOODLOOKS-SECURITY-DESIGN.md, GOODLOOKS-PERMISSION-MATRIX.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Sandbox payment success/failure/replay, no live charges; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
@@ -424,7 +424,7 @@
         "R25"
       ],
       "title": "Checkout and order history",
-      "steps": "Address, delivery options, payment redirect, order confirmation and history Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Address, delivery options, payment redirect, order confirmation and history Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Sandbox purchase and failure recovery E2E; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -440,7 +440,7 @@
         "R10"
       ],
       "title": "Fulfilment and support",
-      "steps": "Shipping, notifications, returns/refunds, SignalR support chat; approve external providers Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "steps": "Shipping, notifications, returns/refunds, SignalR support chat; approve external providers Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-DATA-DESIGN.md, GOODLOOKS-API-DESIGN.md, GOODLOOKS-SECURITY-DESIGN.md, GOODLOOKS-PERMISSION-MATRIX.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "State transitions, redaction, authorization and retry tests; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
@@ -459,7 +459,7 @@
         "R27"
       ],
       "title": "Mobile shopping journey",
-      "steps": "Catalogue, cart, checkout, order history and support Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Catalogue, cart, checkout, order history and support Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Device/platform E2E and secure storage evidence; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -477,7 +477,7 @@
         "R27"
       ],
       "title": "Desktop operational workflows",
-      "steps": "Catalogue, stock, orders, fulfilment and governed actions Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation.",
+      "steps": "Catalogue, stock, orders, fulfilment and governed actions Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant. Enforce responsive localized control contracts, runtime locale switching, RTL and input preservation. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-UI-COMPONENT-DESIGN.md, GOODLOOKS-SCREEN-DESIGN.md, GOODLOOKS-LOCALIZATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Role-based operational acceptance; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.; control-level locale/theme/viewport matrix, long translations, keyboard and unsaved input preservation.",
       "state": "unverified",
       "owner": null,
@@ -493,10 +493,11 @@
         "R26",
         "R27",
         "R28",
-        "R29"
+        "R29",
+        "R31"
       ],
       "title": "Release acceptance",
-      "steps": "Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates.",
+      "steps": "Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Staging E2E, recovery evidence and explicit production authorization; both runners' applicable evidence and failing-test gate verification.",
       "state": "unverified",
       "owner": null,
@@ -512,7 +513,7 @@
         "R10"
       ],
       "title": "Reusable product CI integration",
-      "steps": "Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates.",
+      "steps": "Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Disposable DB/API CI positive/negative/recovery; both runners' applicable evidence and failing-test gate verification.",
       "state": "unverified",
       "owner": null,
