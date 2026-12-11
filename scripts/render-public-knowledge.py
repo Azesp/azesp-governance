@@ -26,7 +26,12 @@ def render(root, name):
         "HANDOVER.md": f"# Handover\nRead [governance milestones]({GOV}MILESTONES.md), verify repository state and applicable acceptance gates before selecting work.\n",
         "ROADMAP.md": f"# Roadmap\nEnd goal: {purpose}\nFollow applicable [central milestones]({GOV}MILESTONES.md).\n",
     }
+    docs.update({
+        "skills/README.md": "# Project skills\nAdd approved project-specific procedures here; start with [root skill](../SKILL.md).\n",
+        "docs/README.md": "# Project documentation\nStart with [architecture](../ARCHITECTURE.md) and [decisions](../DECISIONS.md).\n",
+    })
     for name, content in docs.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
         with (root / name).open("x", encoding="utf-8") as stream:
             stream.write(content)
 
