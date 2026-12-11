@@ -23,5 +23,15 @@
     "name": "testops",
     "description": "Azesp testing lifecycle automation",
     "visibility": "public"
+  },
+  {
+    "name": "codegen",
+    "description": "Azesp reusable compile-time attributes, generators and analyzers",
+    "visibility": "public"
+  },
+  {
+    "name": "forge",
+    "description": "Azesp scaffolding and external code generation orchestration",
+    "visibility": "public"
   }
 ]

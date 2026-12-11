@@ -26,3 +26,8 @@ The default library quality workflow at Templates PR #21 enables build, test, co
 Owner explicitly deferred private cross-repository access validation until a private visibility transition is proposed; nonblocking for current public products. Decision recorded in [Sandbox #6](https://github.com/Azesp/factory-sandbox/issues/6#issuecomment-7613227789). No private access test is claimed. Live negative colored reporting verified at [Sandbox PR #26](https://github.com/Azesp/factory-sandbox/pull/26), closed unmerged; [run 48730337190](https://github.com/Azesp/factory-sandbox/actions/runs/48730337190). Publisher adoption merged in Sandbox #27 and Templates #23. Manual execution evidence and active tool suitability review remain outstanding; preserve architecture gates. Optional reporting enhancements do not block product work after mandatory acceptance.
 
 DbOps architecture proposal: [planning/DBOPS-ARCHITECTURE.md](planning/DBOPS-ARCHITECTURE.md), #61. Dual-provider, deterministic mixed migrations and configurable connection profiles; review pending, no implementation gate waived.
+
+CodeGen and Forge: owner-approved public provisioning tracked in #78; shared compile-time infrastructure separated from scaffolding. Factory validation and post-merge verification required.
+
+## Owner visibility policy (2026-12-11)
+New Azesp repositories are public by default, including CodeGen and Forge. Convert to private later only on explicit owner approval after validating cross-repository access and CI. This supersedes earlier private-default wording. Preserve existing visibility; never publish secrets or internal-only material. Explicit public visibility in factory manifests is mandatory for new repositories.

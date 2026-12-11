@@ -4,7 +4,10 @@ Approved brand: Azesp (A to Z Enterprise Solution Provider). Organization and re
 - Packages and namespaces: Azesp.<Capability>[.<Component>], PascalCase. Tool packages: Azesp.<Product>.Tool; core packages: Azesp.<Product>.Core.
 - Products: Azesp Schema (azschema), Azesp Probe (azprobe), Azesp Forge (azforge), Azesp Query (azquery).
 - Images: ghcr.io/azesp/<repository>:<version>; release tags vMAJOR.MINOR.PATCH; branches feature/<description>, fix/<description>, docs/<description>.
-- Private source and artifacts by default. Cross-repository dependencies use versioned NuGet packages, not source references. Related projects within a repository may use project references.
+- Public source repositories by default; artifact visibility is separately controlled. Cross-repository dependencies use versioned NuGet packages, not source references. Related projects within a repository may use project references.
 - Applicable CLI tools ship as .NET tools and Docker images; standalone binaries where compatible. Test actual packaged artifacts before release.
 - Do not embed source or secrets in restricted packages. Compiled assemblies can be decompiled; binary distribution is not absolute IP protection.
 - Check package, command and trademark conflicts before public release. No public publication without approval.
+
+## Owner visibility policy (2026-12-11)
+New Azesp repositories are public by default, including CodeGen and Forge. Convert to private later only on explicit owner approval after validating cross-repository access and CI. This supersedes earlier private-default wording. Preserve existing visibility; never publish secrets or internal-only material. Explicit public visibility in factory manifests is mandatory for new repositories.
