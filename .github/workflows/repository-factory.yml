@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/select-provisioning.py, scripts/verify-public-readiness.sh, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/test-factory-profile.py, scripts/reconcile-repositories.py]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/select-provisioning.py, scripts/verify-public-readiness.sh, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/test-factory-profile.py, scripts/reconcile-repositories.py, scripts/provision-delivery-labels.sh]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/verify-public-readiness.sh, scripts/select-provisioning.py, scripts/test-factory-profile.py, scripts/reconcile-repositories.py]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/verify-public-readiness.sh, scripts/select-provisioning.py, scripts/test-factory-profile.py, scripts/reconcile-repositories.py, scripts/provision-delivery-labels.sh]
   workflow_dispatch:
     inputs:
       create:
@@ -32,7 +32,7 @@ jobs:
       - run: python3 scripts/validate-project-knowledge.py --test
       - run: python3 scripts/validate-capability-drift.py --test
       - run: python3 scripts/select-provisioning.py --test
-      - run: bash -n scripts/verify-public-readiness.sh
+      - run: bash -n scripts/verify-public-readiness.sh && bash -n scripts/provision-delivery-labels.sh
       - name: Exercise pinned library profile
         run: python3 scripts/test-factory-profile.py
       - name: Validate public knowledge seeds
@@ -136,6 +136,7 @@ jobs:
               exit 1
             fi
             gh api "/repos/Azesp/$name" --jq .private | grep -qx "$private"
+            bash scripts/provision-delivery-labels.sh "$name"
             if [ "$visibility" = public ]; then
               bash scripts/initialize-public-knowledge.sh "$name"
               bash scripts/verify-public-readiness.sh "$name"
