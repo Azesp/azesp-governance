@@ -6,3 +6,6 @@ IText, INumber<T>, IIdentifier candidates; prefer built-in values for simple dat
 Incremental generator, attribute metadata with stable aliases, typed parameter binding and validation; deterministic output and diagnostics for duplicate alias, invalid type, missing required value and incompatible decorator contract. No runtime reflection requirement unless approved. Generator tests inspect diagnostics and compile generated consumer; package smoke test in clean project. No speculative decorator generator until manual composition proven.
 ## Compatibility
 Check SDK/compiler/provider versions, license, target frameworks, AOT/trimming applicability and transitive dependencies before selection. Pin approved versions, semantic versioning, public API compatibility and migration notes. No dependency on private legacy source. Architecture tests reject forbidden references; exact allowlist owner-approved.
+
+## Owner decision checkpoint
+Generated repositories consume approved IDataSource; no Dapper/EF. Separate Abstractions and Attributes approved; exact IDataSource package placement pending contract review.
