@@ -1,15 +1,18 @@
 [
   {
     "name": "devops",
-    "description": "Azesp reusable CI/CD"
+    "description": "Azesp reusable CI/CD",
+    "visibility": "public"
   },
   {
     "name": "templates",
-    "description": "Azesp project templates"
+    "description": "Azesp project templates",
+    "visibility": "public"
   },
   {
     "name": "factory-sandbox",
-    "description": "Private permanent engineering sandbox for repository factory, templates and CI validation"
+    "description": "Private permanent engineering sandbox for repository factory, templates and CI validation",
+    "visibility": "public"
   },
   {
     "name": "dbops",
