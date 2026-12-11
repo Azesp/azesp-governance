@@ -13,3 +13,6 @@ GitHub issues and verified CI are canonical. This sequence coordinates approved 
 | M08 | CI integration | Real database deployment and API testing in CI with consolidated evidence and negative gate validation. |
 
 Forge discovery and approved independent work may proceed in parallel. No optional improvement blocks mandatory delivery. Each milestone can contain multiple PRs. Record exact issue/PR/CI links and remaining criteria; never mark complete on PR creation alone. Before starting Codex implementation, verify cross-repository write and CI capabilities and coordinate ownership with existing scheduled agent.
+
+## Business roadmap proposal
+Review [Good Look master roadmap](planning/GOODLOOKS-MASTER-ROADMAP.md) and [execution DAG](planning/goodlooks-execution-dag.json). Existing approved gates remain authoritative until owner accepts the reconciled plan. Do not start new implementation based on proposal alone.
