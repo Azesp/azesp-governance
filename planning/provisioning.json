@@ -43,5 +43,17 @@
     "name": "factory-protected-test",
     "visibility": "public",
     "description": "Disposable public acceptance of factory permission preflight, baseline readback and branch protection"
+  },
+  {
+    "name": "factory-library-test",
+    "visibility": "public",
+    "profile": "dotnet-library",
+    "description": "Disposable factory acceptance for dotnet-library public"
+  },
+  {
+    "name": "factory-private-test",
+    "visibility": "private",
+    "profile": "generic",
+    "description": "Disposable factory acceptance for generic private"
   }
 ]
