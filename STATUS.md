@@ -64,3 +64,6 @@ Governance #99 and #100 merged. Data Access, CodeGen, Forge, DbOps and TestOps #
 
 ## Factory profile checkpoint
 Public generic baseline and protected merge gate verified; see governance #90. Versioned generic and public library profiles implemented in #124 pending exact-head CI and live acceptance. Private generic initialization requires owner review and live CI; no paid branch protection. API and private library profiles are not yet supported. No Codex transfer claimed.
+
+## Owner decision checkpoint
+Owner architecture direction recorded in planning/GOODLOOKS-OWNER-DECISIONS.md; final contracts, foundation evidence and combined CI pending.
