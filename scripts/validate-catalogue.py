@@ -7,14 +7,17 @@ def validate(manifest, approved):
     names = [entry["name"] for entry in manifest]
     if len(names) != len(set(names)):
         raise ValueError("Duplicate repository")
-    unknown = set(names) - set(approved)
-    if unknown:
-        raise ValueError("Repository not approved: " + ", ".join(sorted(unknown)))
+    allowed = {entry if isinstance(entry, str) else entry["name"]: "private" if isinstance(entry, str) else entry["visibility"] for entry in approved}
+    for entry in manifest:
+        visibility = entry.get("visibility", "private")
+        if visibility not in ("private", "public") or allowed.get(entry["name"]) != visibility:
+            raise ValueError("Repository or visibility not approved: " + entry["name"])
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--test":
         validate([{"name": "devops"}], ["devops"])
-        for entries in [[{"name": "unknown"}], [{"name": "devops"}, {"name": "devops"}]]:
+        validate([{"name": "dbops", "visibility": "public"}], [{"name": "dbops", "visibility": "public"}])
+        for entries in [[{"name": "unknown"}], [{"name": "devops"}, {"name": "devops"}], [{"name": "devops", "visibility": "public"}], [{"name": "devops", "visibility": "internal"}]]:
             try:
                 validate(entries, ["devops"])
             except ValueError:
