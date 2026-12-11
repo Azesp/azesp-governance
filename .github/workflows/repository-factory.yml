@@ -102,6 +102,11 @@ jobs:
             name=$(jq -r .name <<< "$entry")
             description=$(jq -r .description <<< "$entry")
             visibility=$(jq -r '.visibility // "private"' <<< "$entry")
+            # Recheck current authorization before any repository mutation, including historical reruns.
+            gh api --method GET /repos/Azesp/azesp-governance/contents/planning/provisioning.json -f ref=main --jq .content | base64 -d > /tmp/factory-current.json
+            gh api --method GET /repos/Azesp/azesp-governance/contents/planning/approved-repositories.json -f ref=main --jq .content | base64 -d > /tmp/factory-approved.json
+            jq -e --argjson entry "$entry" 'any(.[]; . == $entry)' /tmp/factory-current.json >/dev/null || { echo "::error::Target retired or changed; refusing stale provisioning: $name"; exit 1; }
+            jq -e --arg name "$name" --arg visibility "$visibility" 'any(.[]; if type == "string" then . == $name and $visibility == "private" else .name == $name and .visibility == $visibility end)' /tmp/factory-approved.json >/dev/null || { echo "::error::Current authorization missing: $name"; exit 1; }
             private=true
             if [ "$visibility" = public ]; then private=false; fi
             if existing=$(gh api --include "/repos/Azesp/$name" 2>&1); then
