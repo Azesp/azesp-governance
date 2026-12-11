@@ -1,0 +1,20 @@
+name: validate-knowledge-freshness
+on:
+  pull_request:
+    paths:
+      - 'scripts/validate-knowledge-freshness.py'
+      - '.github/workflows/validate-knowledge-freshness.yml'
+  push:
+    paths:
+      - 'scripts/validate-knowledge-freshness.py'
+      - '.github/workflows/validate-knowledge-freshness.yml'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/validate-knowledge-freshness.py --test
