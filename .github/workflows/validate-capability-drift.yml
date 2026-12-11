@@ -1,0 +1,16 @@
+name: Validate capability drift fixtures
+on:
+  pull_request:
+    paths: [scripts/validate-capability-drift.py, .github/workflows/validate-capability-drift.yml]
+  push:
+    paths: [scripts/validate-capability-drift.py, .github/workflows/validate-capability-drift.yml]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/validate-capability-drift.py --test
