@@ -18,3 +18,6 @@ Read standards/CODING-STANDARDS.md for canonical coding conventions and legacy c
 
 ## Mandatory version preflight
 Before selecting or changing any tool or dependency version, read and apply [version suitability](standards/version-suitability.md). Record official evidence before implementation; block adoption when suitability is unknown. Applies to all agents and automation.
+
+## Standing owner authorization — DbOps and TestOps
+Owner explicitly approved public `Azesp/dbops` and `Azesp/testops` provisioning through the governance repository factory, in parallel with foundation acceptance. No further confirmation is required for routine factory changes, validated PR merges or creation of these two repositories. Track #63; extend manifest with explicit visibility, preserve existing private repositories, fail closed on visibility mismatch, and review public-safe initial content. Use factory rather than asking owner to create repositories manually. Verify actual creation, visibility and initial content. Product implementation remains gated by mandatory foundation and applicable architecture acceptance. No legacy writes, secrets or unapproved releases.

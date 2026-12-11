@@ -31,3 +31,12 @@ Status: naming approved; repository boundaries and creation sequence subject to 
 
 ## Approved engineering sandbox
 `factory-sandbox` — permanent private infrastructure validation repository, separate from the 24 production/foundation candidates. Owner approved sandbox pilot and parallel read-only legacy audit. No production dependencies or public publishing.
+
+## Approved public repository exception
+`Azesp/dbops` (product Azesp DbOps, root namespace Azesp.DbOps, proposed CLI azdbops) may be provisioned as an empty public repository in parallel with foundation acceptance, per user approval. No legacy source, internal configuration, credentials or unapproved license/release may be published. Product implementation remains gated by foundation and architecture acceptance. All other visibility defaults remain unchanged. Repository creation is pending: current connector exposes no create-repository action.
+
+## Approved testing product name
+Azesp TestOps (`Azesp/testops`, root namespace `Azesp.TestOps`, proposed CLI `aztestops`) replaces the working product name API Tester. API testing is a capability of TestOps. Existing `probe` and `testing` catalogue entries require architecture reconciliation; do not provision duplicate products. Public visibility explicitly approved. Implementation remains gated.
+
+## Standing owner authorization — DbOps and TestOps
+Owner explicitly approved public `Azesp/dbops` and `Azesp/testops` provisioning through the governance repository factory, in parallel with foundation acceptance. No further confirmation is required for routine factory changes, validated PR merges or creation of these two repositories. Track #63; extend manifest with explicit visibility, preserve existing private repositories, fail closed on visibility mismatch, and review public-safe initial content. Use factory rather than asking owner to create repositories manually. Verify actual creation, visibility and initial content. Product implementation remains gated by mandatory foundation and applicable architecture acceptance. No legacy writes, secrets or unapproved releases.
