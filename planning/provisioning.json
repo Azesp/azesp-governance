@@ -38,10 +38,5 @@
     "name": "data-access",
     "description": "Azesp shared SQL Server and PostgreSQL data access foundation",
     "visibility": "public"
-  },
-  {
-    "name": "factory-dummy",
-    "description": "Disposable public repository for Azesp factory acceptance; no production data",
-    "visibility": "public"
   }
 ]

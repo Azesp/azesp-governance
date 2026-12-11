@@ -2,15 +2,19 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/select-provisioning.py]
   pull_request:
     paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py]
   workflow_dispatch:
     inputs:
       create:
-        description: Apply approved manifest (unchecked validates only)
+        description: Retry one approved target (unchecked validates only)
         type: boolean
         default: false
+      target:
+        description: Explicit approved repository name for retry
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -27,6 +31,7 @@ jobs:
       - run: bash scripts/test-public-knowledge.sh
       - run: python3 scripts/validate-project-knowledge.py --test
       - run: python3 scripts/validate-capability-drift.py --test
+      - run: python3 scripts/select-provisioning.py --test
       - name: Validate public knowledge seeds
         run: |
           set -euo pipefail
@@ -48,11 +53,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Authenticate and provision approved repositories
         env:
           APP_ID: ${{ secrets.AZESP_APP_ID }}
           APP_KEY: ${{ secrets.AZESP_APP_PRIVATE_KEY }}
-          CREATE: ${{ github.event_name == 'workflow_dispatch' && inputs.create }}
+          CREATE: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.create) }}
+          BEFORE: ${{ github.event.before }}
+          TARGET: ${{ inputs.target }}
         shell: bash
         run: |
           set -euo pipefail
@@ -76,6 +85,13 @@ jobs:
           if [ "$CREATE" != "true" ]; then
             echo "Validation only; no repository created."
             exit 0
+          fi
+          # Only newly added entries on main; never reconcile missing historical repositories.
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            git show "$BEFORE:planning/provisioning.json" > /tmp/factory-before.json
+            python3 scripts/select-provisioning.py /tmp/factory-before.json planning/provisioning.json > /tmp/factory-targets.json
+          else
+            python3 scripts/select-provisioning.py --retry "$TARGET" planning/provisioning.json > /tmp/factory-targets.json
           fi
           while IFS= read -r entry; do
             name=$(jq -r .name <<< "$entry")
@@ -103,4 +119,4 @@ jobs:
             if [ "$visibility" = public ]; then
               bash scripts/initialize-public-knowledge.sh "$name"
             fi
-          done < <(jq -c '.[]' planning/provisioning.json)
+          done < <(jq -c '.[]' /tmp/factory-targets.json)
