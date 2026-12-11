@@ -194,8 +194,8 @@
         "R00"
       ],
       "title": "Good Look product portfolio and architecture",
-      "steps": "Reconcile six historical repos, epics, tenant model, identity, secrets, geo data, PostgreSQL, client contracts and release gates; owner approve portfolio before issue expansion",
-      "acceptance": "Approved epics, repository mapping, ADRs, MVP scope",
+      "steps": "Reconcile six historical repos, epics, tenant model, identity, secrets, geo data, PostgreSQL, client contracts and release gates; owner approve portfolio before issue expansion Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Approved epics, repository mapping, ADRs, MVP scope; applicable locale fallback, formatting and regional policy tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -211,8 +211,8 @@
         "R02"
       ],
       "title": "React design system and shell",
-      "steps": "Approve/provision repo; TypeScript/Vite, responsive navigation, accessible components, mocked API, storefront/admin boundaries Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views.",
-      "acceptance": "Component tests, responsive/accessibility evidence; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.",
+      "steps": "Approve/provision repo; TypeScript/Vite, responsive navigation, accessible components, mocked API, storefront/admin boundaries Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Component tests, responsive/accessibility evidence; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -227,8 +227,8 @@
         "R09"
       ],
       "title": "Database baseline",
-      "steps": "Approve/provision; PostgreSQL schemas, tenant keys, migrations, reference geography and synthetic seed; preserve SQL Server compatibility plan",
-      "acceptance": "Clean install, upgrade, tenant isolation and rollback/recovery",
+      "steps": "Approve/provision; PostgreSQL schemas, tenant keys, migrations, reference geography and synthetic seed; preserve SQL Server compatibility plan Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Clean install, upgrade, tenant isolation and rollback/recovery; applicable locale fallback, formatting and regional policy tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -241,11 +241,12 @@
       "dependsOn": [
         "R12",
         "R08",
-        "R14"
+        "R14",
+        "R10"
       ],
       "title": "API modular monolith foundation",
-      "steps": "Approve/provision; Clean Architecture/CQRS, /api/v1, DI, health, OpenTelemetry, error contract, RabbitMQ only where approved",
-      "acceptance": "API build, integration tests, OpenAPI and no direct client DB",
+      "steps": "Approve/provision; Clean Architecture/CQRS, /api/v1, DI, health, OpenTelemetry, error contract, RabbitMQ only where approved Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "API build, integration tests, OpenAPI and no direct client DB; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -261,8 +262,8 @@
         "R10"
       ],
       "title": "Disposable environment and CI",
-      "steps": "Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates",
-      "acceptance": "Reproducible local/CI environment and negative gates",
+      "steps": "Approve/provision; WSL Compose, PostgreSQL, RabbitMQ if required, secret injection, database deployment and API test gates Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates.",
+      "acceptance": "Reproducible local/CI environment and negative gates; both runners' applicable evidence and failing-test gate verification.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -273,11 +274,12 @@
       "id": "R17",
       "repository": "goodlooks-platform-api",
       "dependsOn": [
-        "R15"
+        "R15",
+        "R10"
       ],
       "title": "Identity and tenant entitlements",
-      "steps": "Password/OTP and approved identity provider; CustomerAccount hierarchy, RBAC, tenant isolation, audit and rate limits",
-      "acceptance": "Cross-tenant denial, token expiry, OTP abuse and authorization tests",
+      "steps": "Password/OTP and approved identity provider; CustomerAccount hierarchy, RBAC, tenant isolation, audit and rate limits Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Cross-tenant denial, token expiry, OTP abuse and authorization tests; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -292,8 +294,8 @@
         "R17"
       ],
       "title": "Authenticated storefront/admin and governed forms",
-      "steps": "Session handling, role navigation, reusable list/form/detail, CRUD actions and error states Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views.",
-      "acceptance": "E.5 web acceptance, accessibility and authorization tests; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.",
+      "steps": "Session handling, role navigation, reusable list/form/detail, CRUD actions and error states Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "E.5 web acceptance, accessibility and authorization tests; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -308,8 +310,8 @@
         "R17"
       ],
       "title": "MAUI client foundation",
-      "steps": "Approve/provision; Android/iOS/Windows as applicable; secure token storage, shared API, native forms and navigation Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views.",
-      "acceptance": "Platform build evidence and auth tests; unavailable platforms explicit; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.",
+      "steps": "Approve/provision; Android/iOS/Windows as applicable; secure token storage, shared API, native forms and navigation Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Platform build evidence and auth tests; unavailable platforms explicit; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.; applicable locale fallback, formatting and regional policy tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -324,8 +326,8 @@
         "R17"
       ],
       "title": "WPF desktop foundation",
-      "steps": "Approve/provision; system-browser PKCE, collapsible DB-driven menu, tabs, unsaved changes, reusable governed forms Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views.",
-      "acceptance": "E.5 desktop acceptance; duplicate tabs and unauthorized actions denied; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.",
+      "steps": "Approve/provision; system-browser PKCE, collapsible DB-driven menu, tabs, unsaved changes, reusable governed forms Implement reusable client-native component library driven by shared semantic design tokens; light/dark and brand themes, responsive layouts, accessible states, no hardcoded feature-level colors or duplicated controls. Separate theme provider, primitives, composed controls and feature views. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "E.5 desktop acceptance; duplicate tabs and unauthorized actions denied; theme switching, token override, reusable component consumer, accessibility and responsive tests; no feature-level hardcoded styling.; applicable locale fallback, formatting and regional policy tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -339,11 +341,12 @@
         "R17",
         "R18",
         "R19",
-        "R20"
+        "R20",
+        "R10"
       ],
       "title": "Catalogue and inventory vertical slice",
-      "steps": "Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner",
-      "acceptance": "Tenant-safe CRUD, inventory concurrency and catalogue consumer tests",
+      "steps": "Approve E.5 cross-client gate; products, variants, categories, images, stock, pricing, admin CRUD and public browse API; database changes coordinated with database owner Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Tenant-safe CRUD, inventory concurrency and catalogue consumer tests; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -357,8 +360,8 @@
         "R21"
       ],
       "title": "Catalogue storefront and admin",
-      "steps": "Browse/search/filter, product detail, stock display, catalogue management Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls.",
-      "acceptance": "Responsive end-to-end browse and authorized admin CRUD; component reuse and theme compatibility review.",
+      "steps": "Browse/search/filter, product detail, stock display, catalogue management Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Responsive end-to-end browse and authorized admin CRUD; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -369,11 +372,12 @@
       "id": "R23",
       "repository": "goodlooks-platform-api",
       "dependsOn": [
-        "R21"
+        "R21",
+        "R10"
       ],
       "title": "Cart and wishlist",
-      "steps": "Persist customer cart, quantities, pricing recalculation, wishlist and stock validation",
-      "acceptance": "Concurrent updates, invalid quantity and tenant isolation tests",
+      "steps": "Persist customer cart, quantities, pricing recalculation, wishlist and stock validation Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Concurrent updates, invalid quantity and tenant isolation tests; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -388,8 +392,8 @@
         "R23"
       ],
       "title": "Shopping journey",
-      "steps": "Cart, wishlist, search and checkout preparation Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls.",
-      "acceptance": "End-to-end browse-to-cart tests; component reuse and theme compatibility review.",
+      "steps": "Cart, wishlist, search and checkout preparation Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "End-to-end browse-to-cart tests; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -400,11 +404,12 @@
       "id": "R25",
       "repository": "goodlooks-platform-api",
       "dependsOn": [
-        "R23"
+        "R23",
+        "R10"
       ],
       "title": "Checkout payments and orders",
-      "steps": "Owner approve payment provider; server-side totals, idempotency, signed webhooks, order state and stock reservation",
-      "acceptance": "Sandbox payment success/failure/replay, no live charges",
+      "steps": "Owner approve payment provider; server-side totals, idempotency, signed webhooks, order state and stock reservation Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Sandbox payment success/failure/replay, no live charges; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -419,8 +424,8 @@
         "R25"
       ],
       "title": "Checkout and order history",
-      "steps": "Address, delivery options, payment redirect, order confirmation and history Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls.",
-      "acceptance": "Sandbox purchase and failure recovery E2E; component reuse and theme compatibility review.",
+      "steps": "Address, delivery options, payment redirect, order confirmation and history Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Sandbox purchase and failure recovery E2E; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.; Playwright browser acceptance with locale/theme/responsive cases.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -431,11 +436,12 @@
       "id": "R27",
       "repository": "goodlooks-platform-api",
       "dependsOn": [
-        "R25"
+        "R25",
+        "R10"
       ],
       "title": "Fulfilment and support",
-      "steps": "Shipping, notifications, returns/refunds, SignalR support chat; approve external providers",
-      "acceptance": "State transitions, redaction, authorization and retry tests",
+      "steps": "Shipping, notifications, returns/refunds, SignalR support chat; approve external providers Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "State transitions, redaction, authorization and retry tests; applicable locale fallback, formatting and regional policy tests.; TestOps black-box API acceptance plus unit/integration tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -453,8 +459,8 @@
         "R27"
       ],
       "title": "Mobile shopping journey",
-      "steps": "Catalogue, cart, checkout, order history and support Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls.",
-      "acceptance": "Device/platform E2E and secure storage evidence; component reuse and theme compatibility review.",
+      "steps": "Catalogue, cart, checkout, order history and support Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Device/platform E2E and secure storage evidence; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -471,8 +477,8 @@
         "R27"
       ],
       "title": "Desktop operational workflows",
-      "steps": "Catalogue, stock, orders, fulfilment and governed actions Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls.",
-      "acceptance": "Role-based operational acceptance; component reuse and theme compatibility review.",
+      "steps": "Catalogue, stock, orders, fulfilment and governed actions Consume approved shared UI components and semantic theme tokens; extend library via reviewed change rather than duplicating controls. Apply approved localization and market configuration contracts; separate locale, currency, region and tenant.",
+      "acceptance": "Role-based operational acceptance; component reuse and theme compatibility review.; applicable locale fallback, formatting and regional policy tests.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -490,8 +496,8 @@
         "R29"
       ],
       "title": "Release acceptance",
-      "steps": "Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs",
-      "acceptance": "Staging E2E, recovery evidence and explicit production authorization",
+      "steps": "Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates.",
+      "acceptance": "Staging E2E, recovery evidence and explicit production authorization; both runners' applicable evidence and failing-test gate verification.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -506,8 +512,8 @@
         "R10"
       ],
       "title": "Reusable product CI integration",
-      "steps": "Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency",
-      "acceptance": "Disposable DB/API CI positive/negative/recovery",
+      "steps": "Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates.",
+      "acceptance": "Disposable DB/API CI positive/negative/recovery; both runners' applicable evidence and failing-test gate verification.",
       "state": "unverified",
       "owner": null,
       "issue": null,
