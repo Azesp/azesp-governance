@@ -1,5 +1,13 @@
 [
   "devops",
   "templates",
-  "factory-sandbox"
+  "factory-sandbox",
+  {
+    "name": "dbops",
+    "visibility": "public"
+  },
+  {
+    "name": "testops",
+    "visibility": "public"
+  }
 ]
