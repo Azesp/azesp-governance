@@ -13,7 +13,7 @@ One cohesive feature or milestone delivery = one dedicated branch from current m
 Before any logical engineering change, search for an existing GitHub issue in the owning repository; create one if absent, with scope, acceptance criteria, validation and dependencies. Use branches such as feature/123-description and link the issue in the PR using Closes #123 when the PR fully resolves it, or Refs #123 for partial work. Use owner/repo#123 for cross-repository references. Verify closure after validated merge. Existing open PRs may be linked retrospectively. GitHub Issues replace Jira; no Jira dependency or ticket IDs. No legacy writes.
 
 ## Validated agent-managed merge
-Native auto-merge is not required for current private repositories. Agents independently verify applicable CI success, issue linkage, scope and mergeability before squash merging routine approved PRs. Never bypass checks or required reviews. No unapproved high-impact changes.
+Native auto-merge is not required for current private repositories. Agents independently verify applicable CI success, issue linkage, scope and mergeability before merging routine approved PRs using a regular merge commit. Never bypass checks or required reviews. No unapproved high-impact changes.
 
 Read standards/CODING-STANDARDS.md for canonical coding conventions and legacy comparison.
 
