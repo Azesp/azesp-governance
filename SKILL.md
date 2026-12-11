@@ -1,0 +1,13 @@
+---
+name: azesp-governance
+description: Continue Azesp engineering using verified repository state, approved architecture and evidence-based handover.
+---
+# Azesp governance project skill
+## Purpose and end goal
+Enable any authorized agent to deliver maintainable .NET libraries and CLI products with reusable engineering gates, without relying on conversation history. Governance coordinates DevOps, templates, factory sandbox, Data Access, CodeGen, Forge, DbOps and TestOps.
+## Start here
+Read [AGENTS](AGENTS.md), [context](CONTEXT.md), [status and verified achievements](STATUS.md), [handover and next work](HANDOVER.md), [roadmap](ROADMAP.md), [engineering standards](standards/ENGINEERING.md) and [version suitability](standards/version-suitability.md). Reconcile these with actual GitHub issues, PRs and exact-head CI before choosing work. Do not treat historical milestones as current evidence.
+## Workflow
+Select an approved unblocked issue, inspect source and dependencies, use isolated branches and canonical PR template, validate positive and negative cases, review exact head, merge only when applicable gates pass, update living knowledge. Legacy repositories are read-only. No secrets, unapproved releases, destructive changes or paid infrastructure.
+## Current rollout
+Track [repository-local project skills #90](https://github.com/Azesp/azesp-governance/issues/90). Each repository needs its own purpose, end goal, architecture, decisions, verified achievements, current blockers and executable next steps. Link canonical living documents rather than duplicating mutable status. Root skill discovery must be explicit in AGENTS.md; tool-specific adapters may point to the same source. Template and factory enforcement and cold-start tests remain outstanding.
