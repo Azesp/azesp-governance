@@ -27,4 +27,7 @@ Owner explicitly deferred private cross-repository access validation until a pri
 
 DbOps architecture proposal: [planning/DBOPS-ARCHITECTURE.md](planning/DBOPS-ARCHITECTURE.md), #61. Dual-provider, deterministic mixed migrations and configurable connection profiles; review pending, no implementation gate waived.
 
-CodeGen and Forge: owner-approved private provisioning tracked in #78; shared compile-time infrastructure separated from scaffolding. Factory validation and post-merge verification required.
+CodeGen and Forge: owner-approved public provisioning tracked in #78; shared compile-time infrastructure separated from scaffolding. Factory validation and post-merge verification required.
+
+## Owner visibility policy (2026-12-11)
+New Azesp repositories are public by default, including CodeGen and Forge. Convert to private later only on explicit owner approval after validating cross-repository access and CI. This supersedes earlier private-default wording. Preserve existing visibility; never publish secrets or internal-only material. Explicit public visibility in factory manifests is mandatory for new repositories.
