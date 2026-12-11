@@ -47,3 +47,6 @@ Change control: update this baseline and affected ADRs/cards/DAG together; owner
 - [Design index](GOODLOOKS-DESIGN-INDEX.md)
 - [Foundation design](GOODLOOKS-FOUNDATION-DESIGN.md)
 - [UI component and identity design](GOODLOOKS-UI-COMPONENT-DESIGN.md)
+
+## Owner decision checkpoint
+Owner-approved React-first release; native clients separate gates. IDataSource is the native ADO.NET boundary. See owner decisions.
