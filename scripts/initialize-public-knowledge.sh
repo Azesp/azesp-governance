@@ -20,7 +20,7 @@ git -C "$tmp" add -- .
 git -C "$tmp" -c user.name="Azesp Repository Factory" -c user.email="factory@users.noreply.github.com" commit -m "Initialize public project knowledge (governance #90)"
 # Explicit empty expected ref prevents overwriting a concurrently initialized main.
 git -C "$tmp" -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --force-with-lease=refs/heads/main: "https://github.com/$repo.git" HEAD:refs/heads/main
-for path in "$tmp"/*.md "$tmp"/skills/README.md "$tmp"/docs/README.md; do
+for path in "$tmp"/*.md "$tmp"/skills/README.md "$tmp"/docs/README.md "$tmp"/.github/workflows/*.yml; do
   gh api --method GET "/repos/$repo/contents/${path#"$tmp"/}" -f ref=main --jq .content | base64 -d | cmp - "$path"
 done
 echo "Verified public knowledge: $repo"
