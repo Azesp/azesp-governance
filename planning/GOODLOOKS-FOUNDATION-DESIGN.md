@@ -17,3 +17,11 @@ public sealed class HierarchicalId(IIdentifier parent, IIdentifier child) : IIde
 Validate individual segments before composition; escaping and instance IDs separate. Async translation I/O uses cancellation-aware contracts; no blocking async calls. Retry only eligible transient operations with explicit idempotency. DI composition tests verify order and scope; no service locator.
 ## ADR gates
 Approve package graph, primitive API, target frameworks, dependency/license suitability, async/cancellation, serialization boundaries and exception conventions. Evidence: build/test prototype, compatibility and benchmark comparison, examples and anti-patterns. R03 remains unaccepted until owner approval. Do not block unrelated work on speculative primitives.
+
+## Agent object design standards (proposed)
+- [ELEGANT-OBJECTS-STANDARD.md](architecture/ELEGANT-OBJECTS-STANDARD.md)
+- [DESIGN-PATTERN-CATALOGUE.md](architecture/DESIGN-PATTERN-CATALOGUE.md)
+- [PRIMITIVE-CATALOGUE.md](architecture/PRIMITIVE-CATALOGUE.md)
+- [DECORATOR-STANDARD.md](architecture/DECORATOR-STANDARD.md)
+- [ARCHITECTURE-ENFORCEMENT.md](architecture/ARCHITECTURE-ENFORCEMENT.md)
+R03 approval and pilot evidence required before these become mandatory implementation standards.
