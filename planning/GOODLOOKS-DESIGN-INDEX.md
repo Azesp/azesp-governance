@@ -6,3 +6,8 @@ All entries proposed until approved; read AGENTS and system design first.
 - Commerce: GOODLOOKS-COMMERCE-DESIGN.md
 - Roadmap/cards/DAG: existing planning files
 Pending: historical reconciliation, approved package graph/ADRs, screen/routes, ERD and ownership, API schemas, role matrix, localization persistence, events, deployment, threat model, SLOs, test catalogue. Each requires explicit acceptance and traceability. No implementation authorization from this index.
+
+Draft logical designs (physical schemas, OpenAPI and exact permissions still pending):
+- [Data](GOODLOOKS-DATA-DESIGN.md)
+- [API](GOODLOOKS-API-DESIGN.md)
+- [Security](GOODLOOKS-SECURITY-DESIGN.md)
