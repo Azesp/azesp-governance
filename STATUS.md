@@ -10,4 +10,4 @@ Engineering foundation is not yet accepted.
 - Development-tool licensing policy merged; enforcement remains pending.
 
 ## Outstanding acceptance
-Enhanced publisher real create/update, actual generated sandbox parity, secret/SAST integration, coverage thresholds, revision-bound negative tests beyond build, licensing enforcement and applicable database, packaging, container and provisioning recovery validation. Legacy audit remains incomplete. Foundation and applicable architecture approval precede new DbDeploy and API Tester.
+Enhanced publisher real create/update, actual generated sandbox parity, secret/SAST integration, coverage thresholds, revision-bound negative tests beyond build, licensing enforcement and applicable database, packaging, container and provisioning recovery validation. Legacy audit remains incomplete. Foundation and applicable architecture approval precede new DbDeploy and API Tester repository creation and implementation. Read-only discovery and architecture preparation for both may proceed now in parallel; implementation tracks proceed concurrently after their gates. Optional enhancements are nonblocking.
