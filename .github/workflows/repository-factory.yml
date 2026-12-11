@@ -2,9 +2,9 @@ name: Repository factory
 on:
   push:
     branches: [main]
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/select-provisioning.py, scripts/verify-public-readiness.sh, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/test-factory-profile.py, scripts/reconcile-repositories.py, scripts/provision-delivery-labels.sh, scripts/test-delivery-labels.py]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/select-provisioning.py, scripts/verify-public-readiness.sh, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/test-factory-profile.py, scripts/reconcile-repositories.py, scripts/provision-delivery-labels.sh, scripts/test-delivery-labels.py, scripts/check-label-permissions.sh]
   pull_request:
-    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/verify-public-readiness.sh, scripts/select-provisioning.py, scripts/test-factory-profile.py, scripts/reconcile-repositories.py, scripts/provision-delivery-labels.sh, scripts/test-delivery-labels.py]
+    paths: [planning/provisioning.json, .github/workflows/repository-factory.yml, scripts/initialize-repository.sh, scripts/test-initialization.sh, scripts/create-from-foundation.sh, scripts/test-foundation.sh, scripts/validate-catalogue.py, scripts/validate-project-knowledge.py, scripts/render-public-knowledge.py, scripts/initialize-public-knowledge.sh, scripts/test-public-knowledge.sh, planning/approved-repositories.json, planning/public-product-capabilities.json, scripts/validate-capability-drift.py, scripts/profile-manifest.py, planning/factory-profiles.json, scripts/verify-public-readiness.sh, scripts/select-provisioning.py, scripts/test-factory-profile.py, scripts/reconcile-repositories.py, scripts/provision-delivery-labels.sh, scripts/test-delivery-labels.py, scripts/check-label-permissions.sh]
   workflow_dispatch:
     inputs:
       create:
@@ -34,6 +34,12 @@ jobs:
       - run: python3 scripts/select-provisioning.py --test
       - run: bash -n scripts/verify-public-readiness.sh && bash -n scripts/provision-delivery-labels.sh
       - run: python3 scripts/test-delivery-labels.py
+      - name: Verify label permission preflight
+        run: |
+          echo '{"permissions":{"issues":"write"}}' | bash scripts/check-label-permissions.sh
+          echo '{"permissions":{"pull_requests":"write"}}' | bash scripts/check-label-permissions.sh
+          if echo '{"permissions":{"issues":"read"}}' | bash scripts/check-label-permissions.sh; then exit 1; fi
+          if echo '{}' | bash scripts/check-label-permissions.sh; then exit 1; fi
       - name: Exercise pinned library profile
         run: python3 scripts/test-factory-profile.py
       - name: Validate public knowledge seeds
@@ -108,7 +114,7 @@ jobs:
           fi
           if jq -e 'length > 0' /tmp/factory-targets.json >/dev/null; then
             jq -e '.permissions.workflows == "write" and .permissions.contents == "write" and .permissions.administration == "write"' <<< "$token_response" >/dev/null || { echo "::error::Factory requires workflows, contents and administration write permissions"; exit 1; }
-            jq -e '.permissions.issues == "write" or .permissions.pull_requests == "write"' <<< "$token_response" >/dev/null || { echo "::error::Factory requires issues or pull requests write permission for delivery labels"; exit 1; }
+            bash scripts/check-label-permissions.sh <<< "$token_response"
           fi
           while IFS= read -r entry; do
             name=$(jq -r .name <<< "$entry")
