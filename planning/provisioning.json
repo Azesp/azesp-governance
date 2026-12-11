@@ -40,8 +40,8 @@
     "visibility": "public"
   },
   {
-    "name": "factory-acceptance-test",
-    "description": "Disposable public factory acceptance repository for automated provisioning and PR validation",
-    "visibility": "public"
+    "name": "factory-protected-test",
+    "visibility": "public",
+    "description": "Disposable public acceptance of factory permission preflight, baseline readback and branch protection"
   }
 ]
