@@ -2,6 +2,14 @@
 set -euo pipefail
 name="$1"
 description="$2"
+visibility="${3:-private}"
+[[ "$visibility" == private || "$visibility" == public ]]
+if [[ "$visibility" == public ]]; then
+  # Public repositories deliberately start empty; never copy internal foundation files.
+  gh api --method POST /orgs/Azesp/repos -f name="$name" -f description="$description" -F private=false -F auto_init=false --jq .html_url
+  gh api "/repos/Azesp/$name" --jq .private | grep -qx false
+  exit 0
+fi
 [[ "$name" =~ ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ ]]
 repo="Azesp/$name"
 pin=8c00dd438fb116dabb2c221b024d3ba2282eb980
