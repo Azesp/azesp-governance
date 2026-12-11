@@ -16,10 +16,19 @@ if (( count > 0 )); then
 fi
 declare -A files
 files[AGENTS.md]='# Agent instructions
-Read [SKILL.md](SKILL.md) and follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and applicable standards. Use focused PRs, validated merges, private artifacts and no secrets. Update STATUS.md and HANDOVER.md.'
-files[SKILL.md]="# Project skill
-Repository: $repo
-Read AGENTS.md, STATUS.md, HANDOVER.md and central governance at https://github.com/Azesp/azesp-governance/blob/main/SKILL.md. Establish approved project purpose, architecture, end goal and acceptance criteria before implementation. Inspect current issues, source and exact-head CI; record verified achievements, blockers and next actions. Missing knowledge documents remain initialization gaps under governance #90."
+Read [SKILL.md](SKILL.md) and follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and applicable standards. Use cohesive delivery PRs, private artifacts and no secrets. Codex stops at owner review; no auto-approval or merge. Update STATUS.md and HANDOVER.md.'
+files[SKILL.md]="# Purpose
+Repository: $repo; approved scope pending.
+# End goal
+Deliver approved project scope.
+# Capabilities
+Establish approved architecture and acceptance criteria before implementation.
+# Boundaries
+No secrets or unapproved changes. Codex must not approve or merge PRs.
+# Discovery
+Read [AGENTS.md](AGENTS.md), [STATUS.md](STATUS.md), [HANDOVER.md](HANDOVER.md) and central governance at https://github.com/Azesp/azesp-governance/blob/main/SKILL.md.
+# Continuation
+Inspect live issues, source and exact-head CI; record verified achievements, blockers and next actions. Stop for owner review."
 files[SECURITY.md]='# Security
 Follow https://github.com/Azesp/azesp-governance/blob/main/SECURITY.md. Report vulnerabilities privately to maintainers.'
 files[STATUS.md]='# Status
