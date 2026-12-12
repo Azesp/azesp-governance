@@ -12,7 +12,7 @@ def trusted_references(run, policy):
                 path, sha = entry["path"], entry["sha"]
                 if not re.fullmatch(r"[0-9a-f]{40}", sha):
                     raise ValueError("Unpinned revision")
-                if not re.fullmatch(r"Azesp/[A-Za-z0-9_.-]+/\\.github/workflows/[A-Za-z0-9_.-]+\\.ya?ml@" + sha, path):
+                if not re.fullmatch(r"Azesp/[A-Za-z0-9_.-]+/\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml@" + sha, path):
                     raise ValueError("Invalid reference")
                 if (path, sha) in result:
                     raise ValueError("Duplicate reference")
@@ -64,7 +64,6 @@ if __name__ == "__main__":
         assert not verify(check, bad, job, policy, head)
     assert not verify(check, run, dict(job, id=35), policy, head)
     assert not verify(check, {}, job, policy, head)
-    print("Offline workflow provenance fixtures passed")
 
     ref = dict(path="Azesp/devops/.github/workflows/test.yml@" + head, sha=head)
     assert trusted_references(dict(referenced_workflows=[ref]), dict(referencedWorkflows=[ref]))
@@ -72,3 +71,4 @@ if __name__ == "__main__":
     assert not trusted_references(dict(referenced_workflows=[ref,ref]), dict(referencedWorkflows=[ref]))
     assert not trusted_references({}, dict(referencedWorkflows=[]))
     assert not trusted_references(dict(referenced_workflows=[dict(ref, sha="main")]), dict(referencedWorkflows=[ref]))
+    print("Offline workflow provenance and reference fixtures passed")
