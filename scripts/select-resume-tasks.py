@@ -429,6 +429,8 @@ if __name__ == "__main__":
         test()
         test_preparation()
         test_analysis_candidates()
+        from agent_claim import test as test_claim
+        test_claim()
         test_live()
         test_snapshot()
         test_boundaries()
