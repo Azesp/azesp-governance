@@ -166,6 +166,32 @@ def test_checked_in_roadmap():
         if not row["issue"]:
             assert row["readiness"] == "needs-review"
 
+def review_candidates(snapshot):
+    """Inventory only: actual independence and authority require reconciliation."""
+    result = []
+    for key, pr in sorted(snapshot["pullRequests"].items()):
+        repo = snapshot["repositories"][key.split("#")[0]]
+        if pr["deferred"] or repo["archived"] or repo["disabled"]:
+            continue
+        result.append(dict(pr=key, headSha=pr["headSha"], branch=pr["branch"],
+                           headRepository=pr["headRepository"],
+                           readiness="verify-review-authority",
+                           writeAuthorized=False, mergeAuthorized=False))
+    return result
+
+
+def test_review_candidates():
+    repo = "Azesp/example"
+    pr = dict(headSha="a"*40, branch="agent/1-example", headRepository=repo, deferred=False)
+    snapshot = dict(repositories={repo: dict(archived=False, disabled=False)},
+                    pullRequests={repo+"#1": pr, repo+"#2": dict(pr, deferred=True)})
+    rows = review_candidates(snapshot)
+    assert len(rows) == 1 and rows[0]["pr"] == repo+"#1"
+    assert not rows[0]["writeAuthorized"] and not rows[0]["mergeAuthorized"]
+    snapshot["repositories"][repo]["archived"] = True
+    assert review_candidates(snapshot) == []
+
+
 def analysis_candidates(reviews, snapshot):
     """Read-only discovery, not a claim or permission to edit."""
     return [dict(item, readiness="analysis-ready", writeAuthorized=False)
@@ -506,6 +532,9 @@ if __name__ == "__main__":
         test()
         test_preparation()
         test_analysis_candidates()
+        test_review_candidates()
+        import runpy
+        runpy.run_path(str(Path(__file__).with_name("validate-review-evidence.py")))["test"]()
         test_roadmap_dispatch()
         test_continuation()
         test_checked_in_roadmap()
@@ -529,6 +558,7 @@ if __name__ == "__main__":
             snapshot = live_snapshot(data, mapping, fetch_live)
             candidates, conflicts = reconcile(candidates, snapshot)
             evidence = dict(live=snapshot, needsReview=conflicts,
+                            reviewCandidates=review_candidates(snapshot),
                             analysisCandidates=analysis_candidates(reviews, snapshot),
                             roadmapDispatch=roadmap_dispatch(json.loads((planning / "goodlooks-execution-dag.json").read_text()), mapping, snapshot))
         print(json.dumps({

@@ -119,3 +119,6 @@ The [reference-only proposal](planning/architecture/R03-SHARED-CONTRACTS.md) tes
 
 ## R03 pilot after #156
 The [isolated examples](planning/architecture/R03-SHARED-CONTRACTS.md#isolated-evidence) compare generated and reflected metadata, input presence and default handling, and three identifier representations. The recovered R00 baseline is accepted. Shared API disposition, packed compatibility and provisioning remain gated.
+
+## Cross-agent review
+See [review protocol](planning/AGENT-REVIEW-PROTOCOL.md). Run selector --test and --live; reviewCandidates is advisory. Independent acceptance of this governance change and live authority verification are required before adopting the review protocol; existing merge policy remains unchanged. Structural validation is not branch protection.

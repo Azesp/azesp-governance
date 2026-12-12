@@ -94,3 +94,6 @@ Read-only analysis candidates are agent-neutral. Do not wait for an inactive pre
 
 ## Isolated development readiness
 Owner decision #90 comment 7653991676 separates R01D from full R01. Individually approved tooling only; record exact scope and independent acceptance before isolated implementation. Local builds and packs are not publication. Full R01 remains mandatory for production CI adoption, package publication and releases. Preserve R02, API, provisioning and writer gates. Public disposable fork checkout permitted; disposable SQL Server/PostgreSQL integration only after provider suitability approval. Never treat an unverified gate as accepted.
+
+## Cross-agent technical review dispatch
+Read [Agent PR review protocol](planning/AGENT-REVIEW-PROTOCOL.md) before technical review. On Resume inspect `reviewCandidates` from the live selector and reconcile actual contributors and authority. Review other agents' eligible PRs, challenge assumptions and identify mistakes with actionable evidence, then continue independent implementation. Technical review comments do not grant native approval, merge authority or writer ownership. Existing role-specific merge restrictions remain unchanged. Apply through central discovery to newly onboarded repositories.
