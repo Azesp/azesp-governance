@@ -60,13 +60,13 @@ def validate_prose(graph, prose):
     found = {}
     current = None
     for line in prose.splitlines():
-        heading = re.match(r"^#{2,3} (R\d\d)[ :—]", line)
+        heading = re.match(r"^#{2,3} (R\d\d[A-Z]?)[ :—]", line)
         if heading:
             current = heading.group(1)
         if current and "Prerequisites:" in line:
             if current in found:
                 raise ValueError(f"duplicate prerequisites: {current}")
-            found[current] = set(re.findall(r"\bR\d\d\b", line.split("Prerequisites:", 1)[1]))
+            found[current] = set(re.findall(r"\bR\d\d[A-Z]?\b", line.split("Prerequisites:", 1)[1]))
     if found != expected:
         raise ValueError("roadmap/card prerequisite drift: " + ", ".join(sorted(k for k in expected.keys() | found.keys() if expected.get(k) != found.get(k))))
 
@@ -79,7 +79,7 @@ def self_test():
     assert select(g,4)==["A","B"]
     g["tasks"][0]["state"]="accepted"
     assert select(g,4)==["B","C","D"]
-    for parent, child in (("R10", "R15"), ("R31", "R30")):
+    for parent, child in (("R10", "R15"), ("R31", "R30"), ("R01D", "R04")):
         fixture = dict(schemaVersion=1, status="approved", tasks=[task(parent,"producer"), task(child,"consumer",[parent])])
         assert child not in select(fixture, 2)
         fixture["tasks"][0]["state"] = "accepted"
