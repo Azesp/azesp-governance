@@ -9,6 +9,7 @@ from pathlib import Path
 
 from r01_modules import ACTIONS, inspect, parse_integrity
 
+REQUIRED_NPM = "11.19.1"
 PIN = ACTIONS["setup-dotnet"][1]
 SCRIPTS = Path(__file__).resolve().parent
 
@@ -87,7 +88,10 @@ def replay(root, refresh):
         subprocess.run(cmd, cwd=cwd, env=env, check=True)
 
     run("node", "-e", "console.log(process.version); if(process.versions.node.split('.')[0] !== '24') process.exit(1)")
-    run("npm", "--version")
+    npm = subprocess.check_output(["npm", "--version"], cwd=root, env=env, text=True).strip()
+    if npm != REQUIRED_NPM:
+        raise ValueError(f"Replay requires npm {REQUIRED_NPM}, found {npm!r}")
+    print("Verified npm", npm, flush=True)
     run("git", "init", "-q", repo)
     run("git", "fetch", "--depth=1", "https://github.com/actions/setup-dotnet.git",
         "refs/tags/v6.1.0", cwd=repo)

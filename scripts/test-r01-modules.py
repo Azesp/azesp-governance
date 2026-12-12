@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from replay_r01_setup import attestation_coverage, compare_files, validate_lock
+from replay_r01_setup import attestation_coverage, compare_files, replay, validate_lock
 from verify_r01_setup import compare, lookup
 
 from r01_modules import comparison, emitted, verify_archive, verify_snapshot, verify_sources
@@ -162,6 +162,18 @@ class ModuleTests(unittest.TestCase):
 
 
 class ReplayTests(unittest.TestCase):
+    @patch("replay_r01_setup.subprocess.check_output")
+    @patch("replay_r01_setup.subprocess.run")
+    def test_wrong_npm_stops_before_fetch_or_install(self, run, output):
+        for version in ("11.19.0", "11.19.10", "11.19.1-rc.1", ""):
+            with self.subTest(version=version), TemporaryDirectory() as root:
+                run.reset_mock()
+                output.return_value = version + "\n"
+                with self.assertRaisesRegex(ValueError, "requires npm 11[.]19[.]1"):
+                    replay(Path(root), False)
+                self.assertEqual(output.call_args.args[0], ["npm", "--version"])
+                self.assertEqual([call.args[0][0] for call in run.call_args_list], ["node"])
+
     def test_replay_rejects_unpinned_and_non_registry_downloads(self):
         record = {"resolved": "https://registry.npmjs.org/a/-/a-1.tgz",
                   "integrity": sri(b"package")}
