@@ -1,6 +1,6 @@
 # R03 decision proposal for shared .NET contracts
 
-**Proposed for review under [#141](https://github.com/Azesp/azesp-governance/issues/141).** Codex prepared this against governance main `343edf362896e955e7bf3624888a65ae54d6ac90` on 2026-12-12. [Owner assignment](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651303152) permits contract preparation. ChatGPT owns R00 source reconciliation and independent architecture review. Kiro owns provider interfaces, the provider matrix and DbOps. No runtime implementation, package reservation, repository creation or release follows from this document.
+**Proposed for review under [#141](https://github.com/Azesp/azesp-governance/issues/141).** Codex prepared this against governance main `343edf362896e955e7bf3624888a65ae54d6ac90` on 2026-12-12. [Owner assignment](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651303152) permits contract preparation. ChatGPT owns R00 source reconciliation and independent architecture review. Kiro owns provider interfaces, the provider matrix and DbOps. The [recovered R00 baseline](../assessments/R00-SOURCE-RECONCILIATION.md) is accepted under [#126](https://github.com/Azesp/azesp-governance/issues/126#issuecomment-7651769517). Historical originals are no longer a prerequisite. The artifact review, API approval and provisioning gates remain distinct. No product implementation, package reservation, repository creation or release follows from this document.
 
 ## Decision requested
 
@@ -64,12 +64,40 @@ BindingAlias exposes the supplied name unchanged. Restrict names to ASCII `[A-Za
 
 Reject unknown keys and multiple inputs targeting one property. Missing optional input preserves the declared default. Explicit null is valid only for nullable inputs that allow it. Required values must be present and satisfy the declared constraints. Use invariant scalar conversion and distinguish zero from missing. A sensitive declaration applies to every alias. Emit stable codes and safe member names only. Never include raw values, payloads or secrets in diagnostics, logs, generated examples or reports. Absence of a marker does not authorize disclosure.
 
+## Review cases following #156
+
+**Recommendation.** Retain the validated string as the baseline. Keep IIdentifier local to the pilot until a second real consumer demonstrates a benefit. Neither the proposal nor this fixture requires its publication. Keep the generic assembly free of provider interfaces. The proposed Azesp.Data.Abstractions placement requires joint disposition with [#88](https://github.com/Azesp/azesp-governance/issues/88).
+
+### Effective properties
+
+Consider public instance input properties from the most derived class toward its base classes. An unchanged inherited property uses its original declaration and all declared aliases. A true override occupies the same virtual slot. Its own declaration supplies the aliases, nullability, required state and sensitivity. Reject an override dropping a sensitive marker anywhere in that chain before binding, even if no alias is provided. Reject an unrelated same-name declaration, including case-only shadowing, independently of the supplied keys. Do not silently select the derived property. Attributes on fields, indexers and static properties are outside this input model. The pilot exercises ordinary instance properties only.
+
+### Presence and defaults
+
+| Input | Expected result |
+| --- | --- |
+| Absent required property, including required nullable | Missing-input error even with an initializer |
+| Explicit null on a required nullable property | Satisfies presence unless a separate constraint rejects null |
+| Absent optional property | Preserve its initializer, or the language default if there is none |
+| Explicit null on nullable property with a default | Preserve null |
+| Explicit null on a non-nullable property or alias | Reject before conversion |
+| Zero for a numeric property initialized to 30 | Preserve zero |
+| Alias and canonical name supplied together | Duplicate-input error even for identical values |
+
+The C# required modifier tests presence. A separate validation rule such as DataAnnotations Required can impose additional constraints. This fixture does not infer validation attributes or evaluate custom constraints.
+
+### Isolated evidence
+
+Run `python3 -B scripts/r03-pilot/run.py /path/to/verified-sdk-root` with the same compiler as the reference check. The [pilot](../../scripts/r03-pilot/run.py) uses the SDK's own Roslyn assemblies and .NET reference pack without NuGet restore. It builds and runs disposable synthetic code only. The incremental generator emits a metadata constant for three fixed models. Reflection reads CustomAttributeData without invoking the placeholder constructor. Both paths must match an explicit expected inventory, including rejection markers for shadowing and removed sensitivity, in two alias orders. A fixture-specific input check consumes that metadata. This is not a packed generator, a general binder or a product runtime.
+
+Local Linux x64 SDK 10.0.405, 2026-12-12, tiered compilation disabled. Two runs each read the same four-segment path 100,000 times per representation after 1,000 warm-up reads. A precomputed string and a local immutable value returned it with 0 allocated bytes per read. A composite rebuilding its dotted string allocated 216 bytes per read. Observed times were 2.0–2.3 ns, 2.5–4.1 ns and 71.1–75.0 ns per read respectively. These are single-machine observations with delegate overhead. They exclude construction, registration, cache costs and real application traffic. No timing threshold controls CI. Reassess if future consumers need lazy composition. The pilot checks two locales, duplicate siblings and distinct row scope. Real product compatibility remains unverified.
+
 ## Compatibility and acceptance
 
 Version the packages independently using SemVer. Compare against each prior supported package and its reference assembly. Treat removal, rename, signature, nullability, target, multiplicity, inheritance, alias comparison or redaction changes as breaking until proven compatible. Adding an abstract interface member breaks implementers. Use a new major for incompatible changes, document old-to-new mappings, verify side-by-side consumers in separate projects and give a retirement window before dropping the prior line. Add independent optional types in a minor only after collision and source compatibility checks. Reserve patches for compatible fixes. Version generator diagnostics, wire formats and physical routines separately. Roll back by retaining the previously accepted pair of package versions and regenerating with the corresponding supported compiler.
 
 1. Run the [contract check](../../scripts/check-r03-contracts.py) with the SDK described below. It checks the declarations, positive consumers, forbidden references, target misuse and example semantics. It does not run a generator or any candidate assembly.
-2. After R00 reconciliation, obtain API and architecture disposition on #141, including the Kiro boundary and the [identifier pilot](../GOODLOOKS-FOUNDATION-DESIGN.md). Record any deferred symbols. Conditional public provisioning requires R01, R02 and R03 acceptance for both R04 and R05. Recheck catalogue, name availability, writer ownership, public-safe contents and factory gates before creating either repository.
+2. Using the accepted R00 baseline, obtain API and architecture disposition on #141, including the Kiro boundary and the [identifier pilot](../GOODLOOKS-FOUNDATION-DESIGN.md). Record any deferred symbols. Conditional public provisioning requires R01, R02 and R03 acceptance for both R04 and R05. Recheck catalogue, name availability, writer ownership, public-safe contents and factory gates before creating either repository.
 3. At R04/R05 verify packaged public API baselines, target and transitive graph, SBOM, licenses, advisories, deterministic builds and actual clean consumers. For R05 compare reflection and incremental compiler output for repeated aliases, overrides, invalid inputs and sensitive diagnostics. For R07 test the packed analyzer on supported hosts without runtime Roslyn dependencies. No adoption before independent review.
 
 ## Reproduction and tool limits
