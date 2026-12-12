@@ -39,11 +39,18 @@
       "title": "Agent cold start and partition",
       "steps": "Read AGENTS/SKILL/STATUS/HANDOVER/MILESTONES; verify access, pause competing writer, record scopes in #90 Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Read-only report and owner-authorized assignment",
-      "state": "unverified",
-      "owner": null,
-      "issue": null,
-      "evidence": [],
-      "approvalRequired": true
+      "state": "accepted",
+      "owner": "Codex (partitioned delivery), independent reviewer required",
+      "issue": "Azesp/azesp-governance#90",
+      "evidence": [
+        "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654494945",
+        "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7653909275",
+        "https://github.com/Azesp/factory-sandbox/issues/39#issuecomment-7653951676",
+        "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654355867"
+      ],
+      "approvalRequired": true,
+      "approvalEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654415819",
+      "scope": "Isolated work only under explicit nonoverlapping writer assignments reverified before writes. No exclusive claim reliance. Fork trial and independent sandbox cleanup deferred."
     },
     {
       "id": "R03",
@@ -54,11 +61,17 @@
       "title": "Shared contract design",
       "steps": "Inventory real consumers; separate domain contracts from common contracts; define approved separate Abstractions and Attributes packages; specify versioning and compatibility Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.; Follow owner-approved IDataSource direction in GOODLOOKS-OWNER-DECISIONS.md; exact contracts remain gated.",
       "acceptance": "Approved API ADR and public-safe repo provisioning authorization",
-      "state": "unverified",
-      "owner": null,
-      "issue": null,
-      "evidence": [],
-      "approvalRequired": true
+      "state": "accepted",
+      "owner": "Codex (partitioned delivery), independent reviewer required",
+      "issue": "Azesp/azesp-governance#141",
+      "evidence": [
+        "https://github.com/Azesp/azesp-governance/issues/141#issuecomment-7653022709",
+        "https://github.com/Azesp/azesp-governance/issues/141#issuecomment-7653176396",
+        "https://github.com/Azesp/azesp-governance/issues/88#issuecomment-7654417310"
+      ],
+      "approvalRequired": true,
+      "approvalEvidence": "https://github.com/Azesp/azesp-governance/issues/141#issuecomment-7654416573",
+      "scope": "Separate shared package boundaries and conditional public factory provisioning only. No invented Abstractions API, public IIdentifier, relational API acceptance or publication."
     },
     {
       "id": "R04",
