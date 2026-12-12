@@ -45,7 +45,7 @@ jobs:
       - name: Validate public knowledge seeds
         run: |
           set -euo pipefail
-          for name in data-access codegen forge dbops testops; do
+          for name in data-access codegen forge dbops testops abstractions attributes; do
             dir=$(mktemp -d)
             python3 scripts/render-public-knowledge.py "$name" "$dir"
             python3 scripts/validate-project-knowledge.py "$dir"

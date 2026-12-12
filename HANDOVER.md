@@ -1,8 +1,11 @@
 # Current handover
 
 ## Active checkpoint — authoritative continuation
-R01D #90 · Review the [isolated SDK evidence](planning/assessments/R01D-SDK.md) and replay the archive check before recording a scoped disposition. For the fork trial, use a new public disposable fork and a PR touching the native pilot workflow. Preserve the base merge ref and empty permissions. Independent cleanup of factory-sandbox #39 remains separate.
+R02/R03 · [Owner decision](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654415819) permits explicitly partitioned isolated work. Verify the factory run on main after independent merge. Check public visibility, project knowledge, protection, labels, workflow results and current writers in both new repositories. Reconcile R04/R05 issues and mappings before implementation. If a target fails, inspect the failure and retry only that approved name through the factory. Keep Abstractions free of invented interfaces. Use only scoped R01D tooling. No publication.
 
+[Deferred laptop checks](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654355867) remain open. No fork retry, automatic release of claims/39 or reliance on exclusivity. Recheck all writers and record the partition before each delivery.
+
+## Previous tooling checkpoint
 R01 #42 · Review clean-environment and package verification in the #163 follow-up. Confirm the logged /usr/bin/git digest, dpkg ownership and package policy. A public fork event remains a separate validation step.  Review the [anonymous checkout pilot](.github/workflows/r01-native-checkout.yml) against the event merge SHA. Compare the logged Git executable, SHA-256, version and distribution package with [upstream fixes](https://github.com/git/git/security/advisories/GHSA-vp2w-7xxj-jvxr). Verify package provenance and applicable backports separately. Repeat on a public fork PR and dispatch from a branch after merge. Any ref movement requires a fresh event. No pin changes or private repository support.
 
 ## Previous R03 checkpoint

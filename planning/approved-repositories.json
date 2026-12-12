@@ -42,5 +42,13 @@
   {
     "name": "factory-private-test",
     "visibility": "private"
+  },
+  {
+    "name": "abstractions",
+    "visibility": "public"
+  },
+  {
+    "name": "attributes",
+    "visibility": "public"
   }
 ]
