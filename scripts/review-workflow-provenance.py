@@ -74,6 +74,21 @@ def verify_required_workflows(evidence, policies, head):
     except (KeyError, TypeError, ValueError):
         return False
 
+def verify_callers(get, snapshot, policy):
+    """Require independently pinned caller blobs at both exact PR revisions."""
+    for item in policy["requiredWorkflows"]:
+        path = item["path"]
+        blob = item["callerBlob"]
+        if not re.fullmatch(r"\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml", path) or not re.fullmatch(r"[0-9a-f]{40}", blob):
+            raise ValueError("Invalid caller policy")
+        for key in ("headSha", "baseSha"):
+            revision = snapshot[key]
+            if not re.fullmatch(r"[0-9a-f]{40}", revision):
+                raise ValueError("Invalid revision")
+            data = get("/repos/Azesp/factory-sandbox/contents/" + path + "?ref=" + revision)
+            if data["type"] != "file" or data["sha"] != blob:
+                raise ValueError("Caller workflow changed")
+
 if __name__ == "__main__":
     from copy import deepcopy
     repo = "Azesp/factory-sandbox"
@@ -116,3 +131,10 @@ if __name__ == "__main__":
     push["run"]["event"] = "push"
     assert verify_required_workflows([evidence,push], [policy], head)
     assert verify_required_workflows([evidence,push], [policy,dict(policy,event="push")], head)
+
+    caller = dict(policy, callerBlob=head)
+    snap = dict(headSha=head,baseSha="b"*40)
+    verify_callers(lambda path: dict(type="file",sha=head), snap, dict(requiredWorkflows=[caller]))
+    try: verify_callers(lambda path: dict(type="file",sha="c"*40), snap, dict(requiredWorkflows=[caller]))
+    except ValueError: pass
+    else: raise AssertionError("Changed caller accepted")
