@@ -50,3 +50,22 @@ for bad in ([],e+e,[dict(e[0],job=dict(job,head_sha=b))]):
     except ValueError: continue
     raise AssertionError("Invalid provenance accepted")
 print("Additive provenance preflight fixtures passed")
+
+complete = runpy.run_path(str(root/"run-review-gate.py"))["complete_provenance_preflight"]
+s["observedChecks"] = dict(total_count=1,check_runs=[check])
+assert complete(s,p,a,e)
+def reject_complete(change):
+    x,y,z,v = deepcopy((s,p,a,e))
+    change(x,y,z,v)
+    try: complete(x,y,z,v)
+    except ValueError: return
+    raise AssertionError("Invalid complete provenance accepted")
+reject_complete(lambda x,y,z,v:v.clear())
+reject_complete(lambda x,y,z,v:v.append(v[0]))
+reject_complete(lambda x,y,z,v:x["observedChecks"].update(total_count=2))
+reject_complete(lambda x,y,z,v:v[0]["check"].update(details_url="other"))
+reject_complete(lambda x,y,z,v:y.update(requiredWorkflows=[]))
+reject_complete(lambda x,y,z,v:x.update(reviews=[]))
+reject_complete(lambda x,y,z,v:x["reviews"][0].update(edited=True))
+reject_complete(lambda x,y,z,v:z.update(baseSha=h))
+print("Complete provenance fixtures passed")

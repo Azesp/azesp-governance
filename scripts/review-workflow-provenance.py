@@ -55,12 +55,13 @@ def verify_required_workflows(evidence, policies, head):
             return False
         seen = set()
         for policy in policies:
-            key = (policy["workflowId"], policy["path"], policy["jobName"])
+            key = (policy["workflowId"], policy["path"], policy["event"], policy["jobName"])
             if key in seen:
                 return False
             seen.add(key)
             matches = [e for e in evidence if
                        e["run"]["workflow_id"] == policy["workflowId"]
+                       and e["run"]["event"] == policy["event"]
                        and e["job"]["name"] == policy["jobName"]]
             if len(matches) != 1:
                 return False
@@ -72,6 +73,21 @@ def verify_required_workflows(evidence, policies, head):
         return True
     except (KeyError, TypeError, ValueError):
         return False
+
+def verify_callers(get, snapshot, policy):
+    """Require independently pinned caller blobs at both exact PR revisions."""
+    for item in policy["requiredWorkflows"]:
+        path = item["path"]
+        blob = item["callerBlob"]
+        if not re.fullmatch(r"\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml", path) or not re.fullmatch(r"[0-9a-f]{40}", blob):
+            raise ValueError("Invalid caller policy")
+        for key in ("headSha", "baseSha"):
+            revision = snapshot[key]
+            if not re.fullmatch(r"[0-9a-f]{40}", revision):
+                raise ValueError("Invalid revision")
+            data = get("/repos/Azesp/factory-sandbox/contents/" + path + "?ref=" + revision)
+            if data["type"] != "file" or data["sha"] != blob:
+                raise ValueError("Caller workflow changed")
 
 if __name__ == "__main__":
     from copy import deepcopy
@@ -110,3 +126,19 @@ if __name__ == "__main__":
     other["run"]["workflow_id"] = 57
     assert verify_required_workflows([evidence,other], [policy], head)
     print("Required workflow policy fixtures passed")
+
+    push = deepcopy(evidence)
+    push["run"]["event"] = "push"
+    push["run"]["id"] = 13
+    push["job"]["run_id"] = 13
+    push["job"]["id"] = push["check"]["id"] = 35
+    push["job"]["html_url"] = push["check"]["details_url"] = f"https://github.com/{repo}/actions/runs/13/job/35"
+    assert verify_required_workflows([evidence,push], [policy], head)
+    assert verify_required_workflows([evidence,push], [policy,dict(policy,event="push")], head)
+
+    caller = dict(policy, callerBlob=head)
+    snap = dict(headSha=head,baseSha="b"*40)
+    verify_callers(lambda path: dict(type="file",sha=head), snap, dict(requiredWorkflows=[caller]))
+    try: verify_callers(lambda path: dict(type="file",sha="c"*40), snap, dict(requiredWorkflows=[caller]))
+    except ValueError: pass
+    else: raise AssertionError("Changed caller accepted")

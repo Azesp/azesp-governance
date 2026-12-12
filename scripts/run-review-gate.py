@@ -48,10 +48,36 @@ def protected_preflight(number, revision):
     snapshot = collect(number)
     get = load("collect-review-evidence.py", "get")
     policy, attestation = load("review-protected-inputs.py", "load_inputs")(get, revision, snapshot)
+    load("review-workflow-provenance.py", "verify_callers")(get, snapshot, policy)
     evidence = load("collect-review-evidence.py", "collect_provenance")(snapshot)
     if collect(number) != snapshot:
         raise ValueError("Review snapshot changed")
-    return provenance_preflight(snapshot, policy, attestation, evidence)
+    return complete_provenance_preflight(snapshot, policy, attestation, evidence)
+
+def complete_provenance_preflight(snapshot, policy, attestation, evidence):
+    """Strict protected path: every observed check must match exactly one policy job."""
+    if snapshot["pr"].split("#")[0] != "Azesp/factory-sandbox" or policy["repository"] != "Azesp/factory-sandbox":
+        raise ValueError("Outside pilot scope")
+    if snapshot.get("observedNativeReviews"):
+        raise ValueError("Native review reconciliation not implemented")
+    checks = snapshot["observedChecks"]
+    observed = checks["check_runs"]
+    policies = policy["requiredWorkflows"]
+    ids = [e["check"]["id"] for e in evidence]
+    if not observed or checks["total_count"] != len(observed) or len(set(ids)) != len(ids):
+        raise ValueError("Incomplete check inventory")
+    if len(policies) != len(evidence) or sorted(ids) != sorted(x["id"] for x in observed):
+        raise ValueError("Policy inventory mismatch")
+    by_id = {x["id"]: x for x in observed}
+    if any(e["check"] != by_id[e["check"]["id"]] for e in evidence):
+        raise ValueError("Evidence differs from snapshot")
+    if not load("review-workflow-provenance.py", "verify_required_workflows")(evidence, policies, snapshot["headSha"]):
+        raise ValueError("Required workflow provenance not accepted")
+    contributors = load("review-contributor-policy.py", "contributors_for")(snapshot, attestation)
+    candidate = dict(snapshot, contributors=contributors, requiredCiPassed=True, complete=True)
+    if not load("evaluate-review-gate.py", "evaluate")(candidate, load("validate-review-evidence.py", "validate")):
+        raise ValueError("Review not accepted")
+    return True
 
 if __name__ == "__main__":
     if len(sys.argv) != 4:
