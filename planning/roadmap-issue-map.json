@@ -34,16 +34,16 @@
     {
       "id": "R04",
       "repository": "Azesp/abstractions",
-      "issue": null,
+      "issue": "Azesp/abstractions#1",
       "priority": "p1",
-      "mappingState": "deferred-until-provisioning-verified"
+      "mappingState": "mapped"
     },
     {
       "id": "R05",
       "repository": "Azesp/attributes",
-      "issue": null,
+      "issue": "Azesp/attributes#1",
       "priority": "p1",
-      "mappingState": "deferred-until-provisioning-verified"
+      "mappingState": "mapped"
     },
     {
       "id": "R06",
