@@ -4,7 +4,6 @@ import os
 import re
 import sys
 import urllib.request
-from urllib.parse import urlparse
 
 REPO = "Azesp/factory-sandbox"
 MARKER = "AZESP-REVIEW-EVIDENCE-V1\n"
@@ -36,8 +35,11 @@ def collect(number):
             records.append(dict(login=comment["user"]["login"],
                                 edited=comment["created_at"] != comment["updated_at"],
                                 record=json.loads(body[len(MARKER):]), id=comment["id"]))
+    latest_comments = get(prefix + "/issues/" + number + "/comments?per_page=100")
+    if comments != latest_comments:
+        raise ValueError("Comments changed during collection")
     latest = get(path)
-    if any(pr[k]["sha"] != latest[k]["sha"] for k in ("head","base")):
+    if any(pr[k]["sha"] != latest[k]["sha"] for k in ("head","base")) or any(pr[k] != latest[k] for k in ("state","draft")):
         raise ValueError("PR changed during collection")
     return dict(pr=REPO+"#"+number, headSha=pr["head"]["sha"], baseSha=pr["base"]["sha"],
                 open=pr["state"]=="open", draft=pr["draft"], reviews=records,
