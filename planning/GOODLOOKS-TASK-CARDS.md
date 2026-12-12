@@ -48,7 +48,7 @@ Repository: governance. Prerequisites: R00.
 
 ## R04: Shared contracts MVP
 
-Repository: abstractions. Prerequisites: R01, R02, R03.
+Repository: abstractions. Prerequisites: R01D, R02, R03.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Provision approved public repo through factory; implement only approved interfaces; unit and packed consumer tests.
@@ -59,7 +59,7 @@ Repository: abstractions. Prerequisites: R01, R02, R03.
 
 ## R05: Declarative metadata MVP
 
-Repository: attributes. Prerequisites: R01, R02, R03.
+Repository: attributes. Prerequisites: R01D, R02, R03.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Provision if approved; implement approved attribute targets and validation semantics; no runtime dependencies unless justified.
@@ -147,7 +147,7 @@ Repository: governance. Prerequisites: R00.
 
 ## R13: React design system and shell
 
-Repository: goodlooks-web. Prerequisites: R12, R01, R02.
+Repository: goodlooks-web. Prerequisites: R12, R01D, R02.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Approve/provision repo; TypeScript/Vite, responsive navigation, accessible components, mocked API, storefront/admin boundaries.
@@ -334,7 +334,7 @@ Repository: goodlooks-desktop. Prerequisites: R20, R21, R25, R27.
 
 ## R30: Web release acceptance
 
-Repository: goodlooks-infrastructure. Prerequisites: R16, R26, R27, R31.
+Repository: goodlooks-infrastructure. Prerequisites: R16, R26, R27, R31, R01.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs.
@@ -345,7 +345,7 @@ Repository: goodlooks-infrastructure. Prerequisites: R16, R26, R27, R31.
 
 ## R31: Reusable product CI integration
 
-Repository: devops. Prerequisites: R09, R10.
+Repository: devops. Prerequisites: R09, R10, R01.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
 2. Scope: Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency.
@@ -367,3 +367,8 @@ Web UI: Playwright is mandatory for React storefront/admin browser end-to-end te
 Every reusable primitive, composite control and page template must inherit locale, text direction, theme and responsive layout context; feature callers supply resource keys or explicitly localized content, not hardcoded strings. Localize placeholders, labels, tooltips, accessible names, validation, dialog actions, empty/loading/error states, table headers, pagination, sorting, search, date-picker calendar labels, number/currency formatting and notifications. Preserve user-entered data; use invariant API/storage contracts and locale-aware parsing with explicit validation. Locale changes update mounted controls without losing unsaved input, focus or selection; support fallback, pluralization, long translations, RTL logical layout and bidirectional mixed content. Responsive controls adapt to container/viewport using shared breakpoint tokens, flexible sizing and appropriate touch targets; no fixed desktop-only widths, clipped text or unintended horizontal page scrolling. Tables may use accessible bounded scrolling or card/priority-column layout; dialogs adapt to small screens; navigation collapses; forms reflow without changing logical tab order. WPF/MAUI use native adaptive layouts, not browser CSS. Proposed web test widths 320/375/768/1024/1440 CSS px plus zoom/reflow and orientation; approve exact matrix. Playwright tests component consumers across locale, direction, theme, viewport, keyboard and long text, including runtime language switch and unsaved input preservation. Native clients use approved native test equivalents. Component acceptance precedes feature adoption; missing capabilities require shared library extension, not page-level duplication.
 
 Owner decisions: [GOODLOOKS-OWNER-DECISIONS.md](GOODLOOKS-OWNER-DECISIONS.md) supersedes conflicting proposed release and provider scope. Native release gates remain separate.
+
+
+## R01D: Isolated development tooling readiness
+Repository: governance. Prerequisites: none.
+Steps: verify exact individually approved tooling and scope; independently accept evidence before isolated implementation. Full R01 remains mandatory for publication and production adoption.
