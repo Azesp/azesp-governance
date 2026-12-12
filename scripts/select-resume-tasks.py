@@ -89,6 +89,27 @@ def preparation_reviews(registry, mapping):
     return reviews
 
 
+def analysis_candidates(reviews, snapshot):
+    """Read-only discovery, not a claim or permission to edit."""
+    return [dict(item, readiness="analysis-ready", writeAuthorized=False)
+            for item in reviews
+            if snapshot["issues"][item["localIssue"]]["state"] == "open"
+            and not snapshot["repositories"][item["localIssue"].split("#")[0]]["archived"]
+            and not snapshot["repositories"][item["localIssue"].split("#")[0]]["disabled"]]
+
+
+def test_analysis_candidates():
+    item = dict(localIssue="Azesp/testops#11")
+    snapshot = dict(issues={item["localIssue"]: dict(state="open")},
+                    repositories={"Azesp/testops": dict(archived=False, disabled=False)})
+    assert analysis_candidates([item], snapshot) == [dict(item, readiness="analysis-ready", writeAuthorized=False)]
+    snapshot["issues"][item["localIssue"]]["state"] = "closed"
+    assert analysis_candidates([item], snapshot) == []
+    snapshot["issues"][item["localIssue"]]["state"] = "open"
+    snapshot["repositories"]["Azesp/testops"]["disabled"] = True
+    assert analysis_candidates([item], snapshot) == []
+
+
 def test_preparation():
     row = dict(id="R10", mappingState="mapped", issue="Azesp/testops#11")
     item = dict(id="R10", governanceIssue=60, remaining="Inspect reporting evidence")
@@ -407,6 +428,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--test"]:
         test()
         test_preparation()
+        test_analysis_candidates()
         test_live()
         test_snapshot()
         test_boundaries()
@@ -424,7 +446,8 @@ if __name__ == "__main__":
         if sys.argv[1:]:
             snapshot = live_snapshot(data, mapping, fetch_live)
             candidates, conflicts = reconcile(candidates, snapshot)
-            evidence = dict(live=snapshot, needsReview=conflicts)
+            evidence = dict(live=snapshot, needsReview=conflicts,
+                            analysisCandidates=analysis_candidates(reviews, snapshot))
         print(json.dumps({
             **evidence,
             "authorization": "candidate only; independently verify branch-only claims, PR head repository/ref/SHA, access, issue, approvals and writer before writes",
