@@ -1,5 +1,8 @@
+import hashlib
 import json
+import subprocess
 import sys
+import re
 from pathlib import Path
 
 ACTIVE = {"in-progress", "pr-raised", "review-ready"}
@@ -116,23 +119,252 @@ def test_preparation():
 
 def live_comments(repo, number, fetch):
     """Read all comment pages; errors propagate, never imply approval."""
-    if not repo.startswith("Azesp/") or type(number) is not int or number <= 0:
+    if not re.fullmatch(r"Azesp/[A-Za-z0-9_.-]+", repo) or type(number) is not int or number <= 0:
         raise ValueError("Invalid issue")
-    comments = []
-    page = 1
-    while True:
-        rows = fetch(f"repos/{repo}/issues/{number}/comments?per_page=100&page={page}")
-        if not isinstance(rows, list):
-            raise ValueError("Comment retrieval failed")
-        comments.extend({"id": row["id"], "author": row["user"]["login"],
-                         "association": row["author_association"], "body": row["body"],
-                         "updatedAt": row["updated_at"]} for row in rows)
+    return [{"id": row["id"], "author": row["user"]["login"],
+             "association": row["author_association"], "body": row["body"],
+             "updatedAt": row["updated_at"]}
+            for row in pages(f"repos/{repo}/issues/{number}/comments", fetch)]
+
+
+MAX_PAGES = 100
+GH_TIMEOUT = 30
+
+
+def pages(path, fetch):
+    separator = "&" if "?" in path else "?"
+    seen = set()
+    for page in range(1, MAX_PAGES + 1):
+        rows = fetch(f"{path}{separator}per_page=100&page={page}")
+        if not isinstance(rows, list) or len(rows) > 100:
+            raise ValueError(f"Invalid page from {path}")
+        digest = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).digest()
+        if digest in seen:
+            raise ValueError(f"Repeated page from {path}")
+        seen.add(digest)
+        yield from rows
         if len(rows) < 100:
-            return comments
-        page += 1
+            return
+    raise ValueError(f"Pagination limit exceeded for {path}")
+
+
+def live_snapshot(registry, mapping, fetch):
+    """Collect evidence only. No comment text is used as a command or state change."""
+    central = "Azesp/azesp-governance"
+    required = {central + "#90"}
+    required.update(t["issue"] for t in registry["tasks"])
+    required.update(t["issue"] for t in mapping["tasks"] if t["mappingState"] == "mapped")
+    required.update(f"{central}#{t['governanceIssue']}" for t in registry.get("readOnlyPreparation", []))
+    repositories = {}
+    issues = {}
+    pulls = {}
+
+    def record(repo, row):
+        number = row["number"]
+        key = f"{repo}#{number}"
+        if key in issues or key in pulls or row["url"] != f"https://api.github.com/repos/{repo}/issues/{number}":
+            raise ValueError(f"Duplicate or mismatched issue: {key}")
+        evidence = dict(title=row["title"], state=row["state"], updatedAt=row["updated_at"],
+                        assignees=[user["login"] for user in row["assignees"]])
+        if "pull_request" in row:
+            pr = fetch(f"repos/{repo}/pulls/{number}")
+            if pr["state"] != "open" or pr["number"] != number or pr["base"]["repo"]["full_name"] != repo:
+                raise ValueError(f"PR changed during discovery: {key}")
+            head = pr["head"]
+            source = (head["repo"] or {}).get("full_name")
+            pulls[key] = dict(evidence, headSha=head["sha"], branch=head["ref"],
+                              headRepository=source, deferred=False)
+            # A changed, deleted or forked source must be reconciled again.
+            approval = registry.get("deferredPullRequests", {}).get(key)
+            if approval and source == repo:
+                identity = json.dumps([key, source, head["ref"], head["sha"]]).encode()
+                if hashlib.sha256(identity).hexdigest() == approval["identitySha256"]:
+                    pulls[key].update(deferred=True, relatedIssues=approval["relatedIssues"])
+            return
+        comments = live_comments(repo, number, fetch) if row["comments"] else []
+        if len(comments) != row["comments"] or len({c["id"] for c in comments}) != len(comments):
+            raise ValueError(f"Comment inventory changed: {key}")
+        issues[key] = dict(evidence, body=row["body"], comments=comments)
+
+    for repository in pages("orgs/Azesp/repos?type=all", fetch):
+        repo = repository["full_name"]
+        if not re.fullmatch(r"Azesp/[A-Za-z0-9_.-]+", repo) or repo in repositories:
+            raise ValueError("Unexpected or duplicate repository")
+        repositories[repo] = {k: repository[k] for k in ("visibility", "archived", "disabled")}
+        branches = {}
+        for branch in pages(f"repos/{repo}/branches", fetch):
+            name = branch["name"]
+            if name in branches:
+                raise ValueError(f"Duplicate branch in {repo}")
+            branches[name] = branch["commit"]["sha"]
+        repositories[repo]["branches"] = branches
+        for row in pages(f"repos/{repo}/issues?state=open", fetch):
+            record(repo, row)
+
+    # Closed roadmap items and owner decisions still carry relevant evidence.
+    for key in sorted(required - issues.keys()):
+        repo, number = key.split("#")
+        if repo not in repositories or not re.fullmatch("[1-9][0-9]*", number):
+            raise ValueError(f"Missing required issue repository or invalid reference: {key}")
+        row = fetch(f"repos/{repo}/issues/{number}")
+        if row["state"] != "closed" or row["number"] != int(number) or "pull_request" in row:
+            raise ValueError(f"Inconsistent open issue discovery: {key}")
+        record(repo, row)
+    return dict(repositories=repositories, issues=issues, pullRequests=pulls)
+
+
+def reconcile(candidates, snapshot):
+    """Surface possible conflicts for human reconciliation without transferring ownership."""
+    available, review = [], []
+    for task in candidates:
+        repo = task["repository"]
+        issue = snapshot["issues"][task["issue"]]
+        metadata = snapshot["repositories"][repo]
+        reasons = []
+        if issue["state"] != "open":
+            reasons.append("Issue closed")
+        if issue["assignees"]:
+            reasons.append("Check issue assignment")
+        for key, pr in snapshot["pullRequests"].items():
+            if key.split("#")[0] != repo:
+                continue
+            if not pr["deferred"] or task["issue"] in pr["relatedIssues"]:
+                reasons.append(f"Check {key} scope, source and writer")
+        number = task["issue"].split("#")[1]
+        for name in metadata["branches"]:
+            if re.match(r"^[^/]+/" + re.escape(number) + r"(-|$)", name):
+                reasons.append(f"Verify possible branch claim: {name}")
+        if metadata["archived"] or metadata["disabled"]:
+            reasons.append("Repository inactive")
+        if reasons:
+            review.append(dict(task=task, reasons=reasons))
+        else:
+            available.append(task)
+    return available, review
+
+
+def test_snapshot():
+    repo = "Azesp/azesp-governance"
+    repository = dict(full_name=repo, visibility="public", archived=False, disabled=False)
+    def issue(n, **extra):
+        return dict(number=n, title="fixture", state="open", comments=0, updated_at="now",
+                    body="", assignees=[], url=f"https://api.github.com/repos/{repo}/issues/{n}") | extra
+    def comment(n):
+        return dict(id=n, body="approved", updated_at="now", user=dict(login="fixture"),
+                    author_association="NONE")
+    data = {
+        "orgs/Azesp/repos?type=all&per_page=100&page=1": [repository],
+        f"repos/{repo}/branches?per_page=100&page=1": [
+            dict(name="kiro/92-task", commit=dict(sha="fixture"))],
+        f"repos/{repo}/issues?state=open&per_page=100&page=1":
+            [issue(n) for n in range(100, 200)],
+        f"repos/{repo}/issues?state=open&per_page=100&page=2":
+            [issue(90, comments=101), issue(91, pull_request={})],
+        f"repos/{repo}/issues/90/comments?per_page=100&page=1": [comment(i) for i in range(100)],
+        f"repos/{repo}/issues/90/comments?per_page=100&page=2": [comment(100)],
+        f"repos/{repo}/pulls/91": dict(number=91, state="open", base=dict(repo=repository),
+                                       head=dict(sha="abc", ref="codex/90-branch", repo=repository)),
+        f"repos/{repo}/issues/42": issue(42, state="closed"),
+    }
+    registry = dict(tasks=[dict(issue=repo+"#42", state="blocked")])
+    snapshot = live_snapshot(registry, dict(tasks=[]), data.__getitem__)
+    assert snapshot["issues"][repo+"#90"]["comments"][-1]["id"] == 100
+    assert snapshot["issues"][repo+"#42"]["state"] == "closed"
+    assert snapshot["pullRequests"][repo+"#91"]["headSha"] == "abc"
+    assert repo+"#91" not in snapshot["issues"] and registry["tasks"][0]["state"] == "blocked"
+    other = "Azesp/testops"
+    snapshot["repositories"][other] = dict(repository, branches={})
+    snapshot["issues"][other+"#11"] = issue(11)
+    independent = dict(repository=other, issue=other+"#11")
+    conflict = dict(repository=repo, issue=repo+"#42")
+    available, review = reconcile([conflict, independent], snapshot)
+    assert available == [independent] and len(review[0]["reasons"]) == 2
+    snapshot["issues"][other+"#11"]["assignees"] = ["writer"]
+    assert not reconcile([independent], snapshot)[0]
+    for bad in ([], [comment(0)], {"message": "forbidden"}):
+        data[f"repos/{repo}/issues/90/comments?per_page=100&page=2"] = bad
+        try:
+            live_snapshot(registry, dict(tasks=[]), data.__getitem__)
+        except ValueError:
+            continue
+        raise AssertionError("Incomplete comments accepted")
+
+
+def test_boundaries():
+    from unittest.mock import patch
+
+    def reject(operation, expected):
+        try:
+            operation()
+        except ValueError as exc:
+            assert expected in str(exc), exc
+            return
+        raise AssertionError(f"Expected {expected}")
+
+    reject(lambda: list(pages("fixture", lambda _: [1] * 100)), "Repeated page")
+    calls = []
+    def endless(path):
+        calls.append(path)
+        return [len(calls)] * 100
+    reject(lambda: list(pages("fixture", endless)), "Pagination limit")
+    assert len(calls) == MAX_PAGES
+    with patch.object(subprocess, "check_output",
+                      side_effect=subprocess.TimeoutExpired("gh", GH_TIMEOUT)) as run:
+        reject(lambda: fetch_live("fixture"), "timed out")
+        run.assert_called_once_with(["gh", "api", "fixture"], text=True, timeout=GH_TIMEOUT)
+
+
+def test_deferrals():
+    central = "Azesp/azesp-governance"
+    private = "Azesp/factory-private-test"
+    repos = [dict(full_name=r, visibility="private", archived=False, disabled=False)
+             for r in (central, private)]
+    data = {"orgs/Azesp/repos?type=all&per_page=100&page=1": repos}
+    registry = dict(tasks=[], deferredPullRequests={})
+    tasks = []
+    for repo, n in ((central, 57), (private, 1)):
+        key = f"{repo}#{n}"
+        task = dict(repository=repo, issue=repo+"#90")
+        tasks.append(task)
+        data[f"repos/{repo}/branches?per_page=100&page=1"] = []
+        rows = [dict(number=i, title="fixture", state="open", comments=0, updated_at="now",
+                     body="", assignees=[], url=f"https://api.github.com/repos/{repo}/issues/{i}")
+                for i in (90, n)]
+        rows[1]["pull_request"] = {}
+        data[f"repos/{repo}/issues?state=open&per_page=100&page=1"] = rows
+        data[f"repos/{repo}/pulls/{n}"] = dict(
+            number=n, state="open", base=dict(repo=dict(full_name=repo)),
+            head=dict(sha="abc", ref="legacy", repo=dict(full_name=repo)))
+        identity = json.dumps([key, repo, "legacy", "abc"]).encode()
+        registry["deferredPullRequests"][key] = dict(
+            identitySha256=hashlib.sha256(identity).hexdigest(), relatedIssues=[])
+
+    def snapshot():
+        return live_snapshot(registry, dict(tasks=[]), data.__getitem__)
+
+    assert reconcile(tasks, snapshot()) == (tasks, [])
+    for index, (repo, n) in enumerate(((central, 57), (private, 1))):
+        head = data[f"repos/{repo}/pulls/{n}"]["head"]
+        for field, changed in (("sha", "new"), ("repo", None),
+                               ("repo", dict(full_name="fork/other")), ("ref", "renamed")):
+            old = head[field]
+            head[field] = changed
+            result = snapshot()
+            assert result["pullRequests"][f"{repo}#{n}"]["headRepository"] == (
+                head["repo"] or {}).get("full_name")
+            assert reconcile(tasks, result)[0] == [tasks[1-index]]
+            head[field] = old
+    related = registry["deferredPullRequests"][central+"#57"]["relatedIssues"]
+    related.append(central+"#90")
+    assert reconcile(tasks, snapshot())[0] == [tasks[1]]
+    related.clear()
+    data[f"repos/{central}/branches?per_page=100&page=1"].append(
+        dict(name="kiro/90-review", commit=dict(sha="other")))
+    available, review = reconcile(tasks, snapshot())
+    assert available == [tasks[1]] and "kiro/90-review" in review[0]["reasons"][0]
+
 
 def agent_branch(agent, issue, slug):
-    import re
     if agent not in {"codex", "chatgpt", "kiro", "opencode", "feature", "fix", "hotfix"} or type(issue) is not int or issue <= 0 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError("Invalid agent branch components")
     return f"{agent}/{issue}-{slug}"
@@ -158,8 +390,11 @@ def test_live():
     raise AssertionError("Failed retrieval accepted")
 
 def fetch_live(path):
-    import subprocess
-    return json.loads(subprocess.check_output(["gh", "api", path], text=True))
+    try:
+        result = subprocess.check_output(["gh", "api", path], text=True, timeout=GH_TIMEOUT)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError(f"GitHub lookup timed out for {path}") from exc
+    return json.loads(result)
 
 
 if __name__ == "__main__":
@@ -173,6 +408,9 @@ if __name__ == "__main__":
         test()
         test_preparation()
         test_live()
+        test_snapshot()
+        test_boundaries()
+        test_deferrals()
     elif sys.argv[1:2] == ["--comments"]:
         if len(sys.argv) != 4:
             raise SystemExit("Usage: --comments Azesp/repository issue-number")
@@ -181,11 +419,19 @@ if __name__ == "__main__":
         if len(sys.argv) != 5:
             raise SystemExit("Usage: --branch agent issue-number slug")
         print(agent_branch(sys.argv[2], int(sys.argv[3]), sys.argv[4]))
-    else:
+    elif sys.argv[1:] in ([], ["--live"]):
+        evidence = {}
+        if sys.argv[1:]:
+            snapshot = live_snapshot(data, mapping, fetch_live)
+            candidates, conflicts = reconcile(candidates, snapshot)
+            evidence = dict(live=snapshot, needsReview=conflicts)
         print(json.dumps({
-            "authorization": "candidate only; verify live issue, access, ownership, approvals and existing PRs before writes",
+            **evidence,
+            "authorization": "candidate only; independently verify branch-only claims, PR head repository/ref/SHA, access, issue, approvals and writer before writes",
             "existingWork": [t for t in tasks if t["state"] in {"in-progress", "pr-raised"}],
             "awaitingReview": [t for t in tasks if t["state"] == "review-ready"],
             "candidates": candidates,
             "readOnlyPreparation": reviews,
         }, indent=2))
+    else:
+        raise SystemExit("Expected --live, --comments, --branch, --test or no arguments")

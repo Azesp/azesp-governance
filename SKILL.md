@@ -18,6 +18,6 @@ Select an approved unblocked issue, inspect source and dependencies, use isolate
 ## Current rollout
 Track [repository-local project skills #90](https://github.com/Azesp/azesp-governance/issues/90). Each repository needs its own purpose, end goal, architecture, decisions, verified achievements, current blockers and executable next steps. Link canonical living documents rather than duplicating mutable status. Root skill discovery must be explicit in AGENTS.md; tool-specific adapters may point to the same source. Template and factory enforcement and cold-start tests remain outstanding.
 
-On Resume follow AGENTS.md live comment discovery and continue independent repositories after each PR. Use the agent-specific branch prefix.
+On Resume run `python3 scripts/select-resume-tasks.py --live` following AGENTS.md live comment discovery and continue independent repositories after each PR. Use the agent-specific branch prefix.
 
 Kiro and OpenCode use `kiro/<local-issue-id>-<slug>` and `opencode/<local-issue-id>-<slug>` respectively. Apply the same live issue/comment discovery, independent continuation, existing branch reuse, writer coordination and validation rules. Agent prefixes do not authorize writes or merges; existing role-specific merge restrictions remain in force.

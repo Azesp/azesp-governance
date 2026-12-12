@@ -12,8 +12,10 @@ jobs:
           HEAD_BRANCH: ${{ github.head_ref }}
         shell: bash
         run: |
-          case "$HEAD_BRANCH" in
-            codex/*|chatgpt/*|kiro/*|opencode/*|feature/*|fix/*|hotfix/*)
+          export LC_ALL=C
+          case "${HEAD_BRANCH%%/*}" in
+            ''|*[[:space:]]*) echo "Invalid branch context"; exit 1 ;;
+            codex|chatgpt|kiro|opencode|feature|fix|hotfix)
               [[ "$HEAD_BRANCH" =~ ^(codex|chatgpt|kiro|opencode|feature|fix|hotfix)/[1-9][0-9]*-[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "Invalid development branch name"; exit 1; }
               ;;
             *) echo "Non-agent or existing legacy prefix; writer identity cannot be inferred from branch alone." ;;

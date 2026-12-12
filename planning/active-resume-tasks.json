@@ -1,6 +1,20 @@
 {
   "schemaVersion": 1,
   "mode": "candidate dispatch only; live authorization and ownership required",
+  "deferredPullRequests": {
+    "Azesp/azesp-governance#57": {
+      "identitySha256": "a1756f477f54d6055f3958405432a29096be697edf8c13a3fb81e0fb15d4db13",
+      "relatedIssues": [
+        "Azesp/azesp-governance#52"
+      ]
+    },
+    "Azesp/factory-private-test#1": {
+      "identitySha256": "8b5ab7478dd9f637447e1aafafdd60cf07d29dbb666e6142fab4eab0711f3961",
+      "relatedIssues": [
+        "Azesp/azesp-governance#125"
+      ]
+    }
+  },
   "readOnlyPreparation": [
     {
       "id": "R06",

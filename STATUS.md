@@ -94,3 +94,8 @@ Owner architecture direction recorded in planning/GOODLOOKS-OWNER-DECISIONS.md; 
 
 ## Governance knowledge for [#90](https://github.com/Azesp/azesp-governance/issues/90)
 The [architecture](ARCHITECTURE.md) and [decisions](DECISIONS.md) now cover the two missing root documents. This resolves the local file gap only. Organization-wide rollout remains tracked separately in #90.
+
+## Live Resume discovery (#138)
+The selector now collects open issues, related closed roadmap and registry issues, comments with attribution, and open PR heads. It separates possible conflicts from independent candidates without changing any task state. Use [the active handover](HANDOVER.md) for verification.
+
+PR #155 review fixes retain deferred PR evidence while separating unrelated candidates. Live discovery includes branch SHAs and PR head repository identity. A snapshot is advisory and requires independent writer checks before every write.

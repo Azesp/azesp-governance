@@ -1,6 +1,11 @@
 # Current handover
 
 ## Active checkpoint — authoritative continuation
+For [#138](https://github.com/Azesp/azesp-governance/issues/138), rerun `python3 scripts/select-resume-tasks.py --live` with authenticated gh. Reconcile visible repositories with the catalogue, verify #90 decision 7645285690 and inspect open PR heads, reviews and assignments. Check [DevOps #74](https://github.com/Azesp/devops/pull/74) and [Templates #35](https://github.com/Azesp/templates/pull/35) independently. The output contains issue text and must stay private. Review flags require inspection. They do not grant or revoke writer authority.
+
+[DevOps #73](https://github.com/Azesp/devops/pull/73) merged for isolated validation only. Production adoption and other R01 actions remain gated. Governance #152 and #153 merged and the local knowledge check passed.
+
+## Historical replay checkpoint
 PR #152 review response · Codex · R01-suitability-setup-dotnet. Re-review the exact head and CI in [#152](https://github.com/Azesp/azesp-governance/pull/152). The retained [reviewer workflow](.github/workflows/r01-clean-replay.yml) and script require npm 11.19.1. Independent replay and approval remain with the reviewer and owner.
 
 For [#90](https://github.com/Azesp/azesp-governance/issues/90), use the [preparation review](planning/assessments/RESUME-PREPARATION.md) with the selector's readOnlyPreparation output. Check for changed decisions before additional work. These four local tasks remain unclaimed and gated. No product writer was assigned.
@@ -49,3 +54,6 @@ Read planning/GOODLOOKS-OWNER-DECISIONS.md before continuing. Next: reconcile #6
 
 ## Governance documentation review for [#90](https://github.com/Azesp/azesp-governance/issues/90)
 From a clean checkout, follow [README](README.md) to the [architecture](ARCHITECTURE.md), run both offline checks there and compare the [decision record](DECISIONS.md) with its sources. Verify again on merged main before recording local acceptance. Keep the active delivery checkpoint above in effect.
+
+## #155 review verification
+Inspect the private live snapshot for branch-only claims and PR source repositories. Independently confirm both against GitHub and #90 before writing. Only the two owner-deferred PR identities recorded in the registry are excluded from unrelated PR conflicts. The digest is SHA-256 of UTF-8 Python default JSON serialization of the array [PR key, source repository, branch, head SHA]. Never refresh it without verified owner disposition. Changed or inaccessible heads retain the conflict. Keep governance #52 and private acceptance #125 gated. The selector aborts on repeated pages, a full 100th page or a 30-second gh timeout. Retry or complete verified paginated reads separately.
