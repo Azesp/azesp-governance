@@ -34,6 +34,22 @@
         "metadata": "read"
       },
       "nativeApprovalAuthorized": false
+    },
+    {
+      "agent": "kiro",
+      "roles": [
+        "author",
+        "technical-reviewer"
+      ],
+      "proposedName": "azasp-kiro",
+      "appId": null,
+      "installationId": null,
+      "permissions": {
+        "contents": "write",
+        "pull_requests": "write",
+        "metadata": "read"
+      },
+      "nativeApprovalAuthorized": false
     }
   ],
   "productionAuthorized": false,
