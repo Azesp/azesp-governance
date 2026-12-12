@@ -5,6 +5,8 @@ Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-gov
 
 ## R01 exact-bundle remediation checkpoint
 
+[R01-S03](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md) traces metadata and initialization and groups 30 notice records. The four latest stable releases match the assessed candidates. No approval issued.
+
 The [suitability disposition](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md) now maps the critical advisory matches to exact candidate and adopted bundle manifests and their first fixed dependency versions. These are remediation targets for package versions; candidate pin selection, applicability review and R01 acceptance remain open.
 
 ## R01 action suitability and reporting fixture
