@@ -1,6 +1,28 @@
 {
   "schemaVersion": 1,
   "mode": "candidate dispatch only; live authorization and ownership required",
+  "readOnlyPreparation": [
+    {
+      "id": "R06",
+      "governanceIssue": 88,
+      "remaining": "Await product terms review for SNI and PostgreSQL and a supported provider matrix. No database access."
+    },
+    {
+      "id": "R07",
+      "governanceIssue": 87,
+      "remaining": "Check for a confirmed minimum IDE and SDK matrix before considering packed consumer fixtures. No implementation."
+    },
+    {
+      "id": "R09",
+      "governanceIssue": 61,
+      "remaining": "Check for DevOps #20 decisions on drift, audit and rollback outcomes. No deployment."
+    },
+    {
+      "id": "R10",
+      "governanceIssue": 60,
+      "remaining": "Check for DevOps #20 decisions on muted failures, rebasing and redaction. No runner implementation."
+    }
+  ],
   "tasks": [
     {
       "id": "R01-fixture",

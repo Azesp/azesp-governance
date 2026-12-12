@@ -65,10 +65,69 @@ def test():
             continue
         raise AssertionError("Invalid registry accepted")
 
+def preparation_reviews(registry, mapping):
+    """Expose read-only follow-up separately. Never synthesize a dispatch task."""
+    mapped = {row["id"]: row for row in mapping["tasks"]}
+    seen = set()
+    reviews = []
+    for item in registry.get("readOnlyPreparation", []):
+        if set(item) != {"id", "governanceIssue", "remaining"}:
+            raise ValueError("Preparation cannot carry assignments or task state")
+        key = item["id"]
+        row = mapped.get(key)
+        if key in seen or not row or row["mappingState"] != "mapped" or not row["issue"]:
+            raise ValueError("Preparation requires a unique mapped roadmap task")
+        number = item["governanceIssue"]
+        if type(number) is not int or number <= 0 or not item["remaining"].strip():
+            raise ValueError("Missing preparation issue or follow-up")
+        seen.add(key)
+        reviews.append({"id": key, "issue": f"Azesp/azesp-governance#{number}",
+                        "localIssue": row["issue"], "remaining": item["remaining"]})
+    return reviews
+
+
+def test_preparation():
+    row = dict(id="R10", mappingState="mapped", issue="Azesp/testops#11")
+    item = dict(id="R10", governanceIssue=60, remaining="Inspect reporting evidence")
+    mapping = {"tasks": [row]}
+    registry = {"tasks": [dict(id="held", repository="Azesp/templates", priority=1,
+                               state="blocked", dependsOn=[], blocker="Review required")],
+                "readOnlyPreparation": [item]}
+    assert preparation_reviews({"tasks": []}, mapping) == []
+    assert preparation_reviews(registry, mapping) == [
+        dict(id="R10", issue="Azesp/azesp-governance#60",
+             localIssue="Azesp/testops#11", remaining=item["remaining"])]
+    assert select(registry["tasks"]) == []
+    for invalid in ([item, item], [item | dict(id="unknown")], [item | dict(remaining=" ")],
+                    [item | dict(assignedAgent="Codex")], [item | dict(state="accepted")],
+                    [item | dict(governanceIssue=0)]):
+        try:
+            preparation_reviews({"readOnlyPreparation": invalid}, mapping)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid preparation review accepted")
+    try:
+        preparation_reviews(registry, {"tasks": [row | dict(mappingState="deferred", issue=None)]})
+    except ValueError:
+        return
+    raise AssertionError("Deferred repository accepted for preparation")
+
+
 if __name__ == "__main__":
+    planning = Path(__file__).resolve().parents[1] / "planning"
+    data = json.loads((planning / "active-resume-tasks.json").read_text())
+    mapping = json.loads((planning / "roadmap-issue-map.json").read_text())
+    reviews = preparation_reviews(data, mapping)
+    tasks = data["tasks"]
+    candidates = select(tasks)
     if sys.argv[1:] == ["--test"]:
         test()
+        test_preparation()
     else:
-        data = json.loads(Path(__file__).resolve().parents[1].joinpath("planning/active-resume-tasks.json").read_text())
-        tasks = data["tasks"]
-        print(json.dumps({"authorization": "candidate only; verify live issue, access, ownership, approvals and existing PRs before writes", "existingWork": [t for t in tasks if t["state"] in {"in-progress","pr-raised"}], "awaitingReview": [t for t in tasks if t["state"] == "review-ready"], "candidates": select(tasks)}, indent=2))
+        print(json.dumps({
+            "authorization": "candidate only; verify live issue, access, ownership, approvals and existing PRs before writes",
+            "existingWork": [t for t in tasks if t["state"] in {"in-progress", "pr-raised"}],
+            "awaitingReview": [t for t in tasks if t["state"] == "review-ready"],
+            "candidates": candidates,
+            "readOnlyPreparation": reviews,
+        }, indent=2))
