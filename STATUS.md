@@ -7,6 +7,8 @@ Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-gov
 
 [Setup-dotnet #150](planning/assessments/GOODLOOKS-R01-SETUP-DOTNET.md) has separate hosted SDK, cache and package evidence. Author-side review recommends retaining the hold pending provenance, owner disposition and enforcement. No pin change or approval.
 
+The #151 archive review correction ties cached npm bytes to immutable lock records, including nested and aliased packages. The new CI workflow runs the offline regression suite.
+
 [R01-S05](planning/assessments/GOODLOOKS-R01-REBUILD.md) records 12 reconstructed action entry points, 270 distinct npm package versions and the remaining owner decisions for [#149](https://github.com/Azesp/azesp-governance/pull/149). The emitted inventory supersedes the earlier manifest-only estimates. No approval issued.
 
 The [suitability disposition](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md) now maps the critical advisory matches to exact candidate and adopted bundle manifests and their first fixed dependency versions. These are remediation targets for package versions; candidate pin selection, applicability review and R01 acceptance remain open.
