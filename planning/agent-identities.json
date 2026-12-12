@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "state": "planned",
+  "repository": "Azesp/factory-sandbox",
+  "identities": [
+    {
+      "role": "author",
+      "proposedName": "azesp-agent-author",
+      "appId": null,
+      "installationId": null,
+      "permissions": {
+        "contents": "write",
+        "pull_requests": "write",
+        "metadata": "read"
+      }
+    },
+    {
+      "role": "reviewer",
+      "proposedName": "azesp-agent-reviewer",
+      "appId": null,
+      "installationId": null,
+      "permissions": {
+        "contents": "read",
+        "pull_requests": "write",
+        "metadata": "read"
+      }
+    }
+  ],
+  "productionAuthorized": false,
+  "mergeAuthorized": false
+}
