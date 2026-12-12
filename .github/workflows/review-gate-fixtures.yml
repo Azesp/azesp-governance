@@ -1,0 +1,31 @@
+name: Review gate fixtures
+on:
+  pull_request:
+    paths:
+      - 'scripts/*review*.py'
+      - '.github/workflows/review-gate-fixtures.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/*review*.py'
+      - '.github/workflows/review-gate-fixtures.yml'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fetch exact revision and run unprivileged fixtures
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$REPOSITORY" == Azesp/azesp-governance ]]
+          mkdir -p scripts
+          for file in validate-review-evidence.py evaluate-review-gate.py test-review-gate.py; do
+            curl --fail --silent --show-error --location "https://raw.githubusercontent.com/$REPOSITORY/$REVISION/scripts/$file" -o "scripts/$file"
+          done
+          python3 scripts/validate-review-evidence.py --test
+          python3 scripts/test-review-gate.py
