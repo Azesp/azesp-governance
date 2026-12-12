@@ -24,7 +24,7 @@
       "issue": "Azesp/azesp-governance#42",
       "dependsOn": [],
       "state": "in-progress",
-      "scope": "Resolve candidate bundled license and advisory applicability with exact evidence; no pin adoption",
+      "scope": "Find supported official patched action releases or evidenced applicability for exact high/critical matches; resolve bundled notices and record actionable owner disposition; no pin adoption. Avoid assessment-only repetition.",
       "priorityLabel": "priority:p0",
       "assignedAgent": "Codex"
     },
@@ -36,9 +36,14 @@
       "dependsOn": [
         "R01-fixture"
       ],
-      "state": "pending",
+      "state": "accepted",
       "scope": "Verify isolated candidate integration with actual managed GitHub comment creation/update, exact-head artifact readback, positive/negative/recovery; no adopted pin changes",
-      "priorityLabel": "priority:p1"
+      "priorityLabel": "priority:p1",
+      "assignedAgent": "Codex",
+      "pr": 38,
+      "headSha": "13052b74153df9d707b25450e7664641eb98f194",
+      "ciRun": "https://github.com/Azesp/factory-sandbox/actions/runs/48867127580",
+      "acceptanceEvidence": "Independent ChatGPT review; regular merge 3eb3bf66347873c8df0f6d93be2a593deba7ad0a; final bot comment and four artifact inventories verified; scoped live reporting only."
     },
     {
       "id": "R01-adoption",
