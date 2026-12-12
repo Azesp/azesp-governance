@@ -10,7 +10,11 @@ from unittest.mock import patch
 
 from verify_r01_setup import compare, lookup
 
-from r01_modules import comparison, emitted, verify_archive, verify_snapshot
+from r01_modules import comparison, emitted, verify_archive, verify_snapshot, verify_sources
+
+
+def sri(data, kind="sha512"):
+    return kind + "-" + base64.b64encode(hashlib.new(kind, data).digest()).decode()
 
 
 class ModuleTests(unittest.TestCase):
@@ -32,9 +36,32 @@ class ModuleTests(unittest.TestCase):
                      "node_modules/@org/parent/node_modules/alias":
                          {"name": "resolved", "version": "2.0.0"}}
 
+        for path, record in self.lock.items():
+            record.update(resolved="https://registry.npmjs.org/" + path + ".tgz",
+                          integrity=sri(path.encode()))
+
     def test_emitted_only_nested_version_and_alias(self):
-        self.assertEqual(emitted(self.stats, self.lock),
-                         (["@org/parent@1.0.0", "resolved@2.0.0"], ["node:fs"]))
+        sources, external = emitted(self.stats, self.lock)
+        self.assertEqual(external, ["node:fs"])
+        self.assertEqual(set(sources), {"@org/parent@1.0.0", "resolved@2.0.0"})
+        nested = self.lock["node_modules/@org/parent/node_modules/alias"]
+        self.assertEqual(sources["resolved@2.0.0"], (nested["resolved"], nested["integrity"]))
+
+    def test_ambiguous_alias_fails_even_with_identical_version(self):
+        nested = self.lock["node_modules/@org/parent/node_modules/alias"]
+        self.chunk["modules"].append({"name": "./node_modules/alias/index.js"})
+        self.lock["node_modules/alias"] = nested.copy()
+        self.assertEqual(len(emitted(self.stats, self.lock)[0]), 2)
+        for field in ("resolved", "integrity"):
+            self.lock["node_modules/alias"] = nested | {field: "changed"}
+            with self.assertRaisesRegex(ValueError, "Ambiguous lock"):
+                emitted(self.stats, self.lock)
+
+    def test_missing_pinned_source(self):
+        for field in ("resolved", "integrity"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Missing archive"):
+                emitted(self.stats, self.lock | {"node_modules/@org/parent":
+                        self.lock["node_modules/@org/parent"] | {field: ""}})
 
     def test_unknown_external(self):
         self.chunk["modules"].append({"name": 'external "third-party-package"'})
@@ -61,7 +88,8 @@ class ModuleTests(unittest.TestCase):
 
     def test_snapshot_requires_matching_membership_and_counts(self):
         result = dict(action="example", entry="root", commit="abc", comparison="exact",
-                      sha256="def", ncc="1", typescript="2", packages=["a@1"])
+                      sha256="def", ncc="1", typescript="2", packages=["a@1"],
+                      sources={"a@1": ("fixture.tgz", sri(b"package"))})
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
             (directory / "R01-entry-points.tsv").write_text(
@@ -69,39 +97,59 @@ class ModuleTests(unittest.TestCase):
                 "\tcritical\thigh\tmedium\tlow\nE01\texample\troot\tabc\texact\tdef"
                 "\t1\t2\t1\t0\t1\t0\t0\n")
             packages = directory / "R01-emitted-packages.tsv"
-            data = ("package\tentries\tcritical\thigh\tmedium\tlow\n"
-                    "a@1\tE01\t-\tGHSA-example\t-\t-\n")
+            data = ("package\tentries\tarchive\tintegrity\tcritical\thigh\tmedium\tlow\n"
+                    f"a@1\tE01\tfixture.tgz\t{sri(b'package')}\t-\tGHSA-example\t-\t-\n")
             packages.write_text(data)
             verify_snapshot([result], directory)
-            for old, new in (("E01", "E02"), ("a@1", "a@2"), ("GHSA-example", "-")):
+            for old, new in (("E01", "E02"), ("a@1", "a@2"), ("GHSA-example", "-"),
+                             ("fixture.tgz", "different.tgz"), (sri(b"package"), sri(b"changed"))):
                 packages.write_text(data.replace(old, new))
                 with self.assertRaises(ValueError):
                     verify_snapshot([result], directory)
 
-    def test_cached_archive(self):
-        metadata = b'{"name":"a","version":"1","license":"MIT"}'
-        stream = io.BytesIO()
-        with tarfile.open(fileobj=stream, mode="w:gz") as archive:
-            member = tarfile.TarInfo("package/package.json")
-            member.size = len(metadata)
-            archive.addfile(member, io.BytesIO(metadata))
-        data = stream.getvalue()
-        digest = hashlib.sha512(data)
-        key = digest.hexdigest()
-        row = dict(package="a@1", declared_license="MIT",
-                   integrity="sha512-" + base64.b64encode(digest.digest()).decode())
+    def test_archive_substitution_and_pinned_metadata(self):
+        def populate(cache, extra):
+            metadata = b'{"name":"a","version":"1","license":"MIT"}'
+            stream = io.BytesIO()
+            with tarfile.open(fileobj=stream, mode="w:gz") as archive:
+                for name, data in [("package.json", metadata), ("index.js", extra)]:
+                    member = tarfile.TarInfo("package/" + name)
+                    member.size = len(data)
+                    archive.addfile(member, io.BytesIO(data))
+            data = stream.getvalue()
+            key = hashlib.sha512(data).hexdigest()
+            path = cache / "content-v2/sha512" / key[:2] / key[2:4] / key[4:]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            return data, path
+
         with TemporaryDirectory() as tmp:
             cache = Path(tmp)
-            path = cache / "content-v2/sha512" / key[:2] / key[2:4] / key[4:]
-            path.parent.mkdir(parents=True)
-            path.write_bytes(data)
-            verify_archive(cache, row)
-            for change in (dict(package="b@1"), dict(declared_license="unknown")):
-                with self.assertRaises(ValueError):
-                    verify_archive(cache, row | change)
-            path.write_bytes(data + b"changed")
-            with self.assertRaises(ValueError):
-                verify_archive(cache, row)
+            data, path = populate(cache, b"original")
+            other, _ = populate(cache, b"substitute")
+            url = "https://registry.npmjs.org/a/-/a-1.tgz"
+            row = dict(package="a@1", declared_license="MIT", archive=url, integrity=sri(data))
+            source = (url, sri(data))
+            build = dict(commit="abc", packages=["a@1"], sources={"a@1": source})
+            verify_sources([build], [row], cache)
+            for change in (dict(integrity=sri(other)), dict(archive=url + ".changed"),
+                           dict(declared_license="unknown"), dict(package="b@1")):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    verify_sources([build], [row | change], cache)
+            conflicting = build | {"sources": {"a@1": (url, sri(other))}}
+            with self.assertRaisesRegex(ValueError, "Ambiguous lock"):
+                verify_sources([build, conflicting], [row], cache)
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                verify_archive(cache, row, [source, (url, sri(other))])
+            verify_archive(cache, row, [source, (url, sri(data, "sha1"))])
+            with self.assertRaisesRegex(ValueError, "sha1"):
+                verify_archive(cache, row, [source, (url, sri(other, "sha1"))])
+            with self.assertRaisesRegex(ValueError, "differs from lock"):
+                verify_archive(cache, row | dict(integrity=sri(data, "sha1")),
+                               [source, (url, sri(data, "sha1"))])
+            path.write_bytes(other)
+            with self.assertRaisesRegex(ValueError, "Integrity mismatch"):
+                verify_sources([build], [row], cache)
 
     def test_byte_comparisons(self):
         self.assertEqual(comparison(b"a\n", b"a\n"), "exact")

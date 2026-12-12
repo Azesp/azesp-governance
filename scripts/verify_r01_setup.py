@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from r01_modules import ACTIONS, inspect, verify_archive
+from r01_modules import ACTIONS, inspect, verify_sources
 
 LEVELS = ("critical", "high", "medium", "low")
 DIRECTORY = Path(__file__).resolve().parents[1] / "planning/assessments"
@@ -69,15 +69,15 @@ def main():
                 if {"E05", "E06"}.intersection(r["entries"].split(","))]
     if len(rows) != 59 or len({r["package"] for r in rows}) != 59:
         raise ValueError("Unexpected R01 setup package inventory")
-    for build in inspect(args.root, "setup-dotnet", commit, entries):
+    builds = list(inspect(args.root, "setup-dotnet", commit, entries))
+    for build in builds:
         target = targets[build["entry"]]
         expected = sorted(r["package"] for r in rows if target["id"] in r["entries"].split(","))
         if (build["comparison"] != "exact" or build["packages"] != expected
                 or any(build[key] != target[key] for key in ("commit", "sha256", "ncc", "typescript"))):
             raise ValueError(f"Unexpected build evidence for {target['id']}")
         print(target["id"], build["sha256"], len(expected), "packages")
-    for row in rows:
-        verify_archive(args.cache, row)
+    verify_sources(builds, rows, args.cache)
     print(len(rows), "archive checks passed")
     if args.refresh:
         compare(rows, lookup)
