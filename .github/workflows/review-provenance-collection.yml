@@ -1,0 +1,35 @@
+name: Review provenance collection
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  pull-requests: read
+  issues: read
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Azesp/azesp-governance'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Collect sandbox evidence without authorization
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          for file in collect-review-evidence.py review-workflow-provenance.py; do
+            curl --fail --silent --show-error "https://raw.githubusercontent.com/Azesp/azesp-governance/$REVISION/scripts/$file" -o "$file"
+          done
+          python3 - <<'PY'
+          import runpy
+          m = runpy.run_path("collect-review-evidence.py")
+          s = m["collect"]("40")
+          assert s["headSha"] == "467f266dbcbd82ec6234fb7b45d0fb2891ef1eb7"
+          e = m["collect_provenance"](s)
+          assert len(e) == sum(c["app"]["id"] == 15368 for c in s["observedChecks"]["check_runs"])
+          assert e and m["collect"]("40") == s
+          assert s["complete"] is False
+          print("Stable Actions evidence collected:", len(e), "jobs; no authorization")
+          PY
