@@ -13,3 +13,5 @@ Experimental status only. Publish failure before each evaluation, on review comm
 
 ## Tests
 Missing review, valid review, edited/deleted review, stale head/base, duplicate evidence, failed CI, missing attestation, unexpected workflow revision and API failure. Record exact status IDs and head. Close fixture without merge after testing.
+
+Sandbox #44 implements failure-only invalidation, including main pushes, review events and periodic reconciliation. Native review event execution is subject to GitHub token and event restrictions; verify live. No positive status until independently accepted governance revision is pinned. Scheduled execution is best effort, not an atomic merge guard.
