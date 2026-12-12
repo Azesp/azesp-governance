@@ -61,13 +61,13 @@
       "id": "R04",
       "repository": "abstractions",
       "dependsOn": [
-        "R01",
+        "R01D",
         "R02",
         "R03"
       ],
       "title": "Shared contracts MVP",
       "steps": "Provision approved public repo through factory; implement only approved interfaces; unit and packed consumer tests Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
-      "acceptance": "Versioned package, API baseline, CI and consumer evidence",
+      "acceptance": "Versioned package, API baseline, CI and consumer evidence; local packed consumer only until full R01 and publication approval.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -78,13 +78,13 @@
       "id": "R05",
       "repository": "attributes",
       "dependsOn": [
-        "R01",
+        "R01D",
         "R02",
         "R03"
       ],
       "title": "Declarative metadata MVP",
       "steps": "Provision if approved; implement approved attribute targets and validation semantics; no runtime dependencies unless justified Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
-      "acceptance": "Versioned package, reflection/compiler tests and consumer evidence",
+      "acceptance": "Versioned package, reflection/compiler tests and consumer evidence; local packed consumer only until full R01 and publication approval.",
       "state": "unverified",
       "owner": null,
       "issue": null,
@@ -207,7 +207,7 @@
       "repository": "goodlooks-web",
       "dependsOn": [
         "R12",
-        "R01",
+        "R01D",
         "R02"
       ],
       "title": "React design system and shell",
@@ -490,7 +490,8 @@
         "R16",
         "R26",
         "R27",
-        "R31"
+        "R31",
+        "R01"
       ],
       "title": "Web release acceptance",
       "steps": "Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.; Apply owner-approved GL-02 acceptance target separation in GOODLOOKS-DEPLOYMENT-DESIGN.md.",
@@ -506,11 +507,25 @@
       "repository": "devops",
       "dependsOn": [
         "R09",
-        "R10"
+        "R10",
+        "R01"
       ],
       "title": "Reusable product CI integration",
       "steps": "Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency Integrate TestOps API and Playwright web acceptance with consolidated CI evidence and negative gates. Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-EVENT-DESIGN.md, GOODLOOKS-DEPLOYMENT-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.; Apply owner-approved GL-02 acceptance target separation in GOODLOOKS-DEPLOYMENT-DESIGN.md.",
       "acceptance": "Disposable DB/API CI positive/negative/recovery; both runners' applicable evidence and failing-test gate verification.; Owned disposable synthetic fixtures, positive/negative/recovery evidence; no dependency on unbuilt product clients.",
+      "state": "unverified",
+      "owner": null,
+      "issue": null,
+      "evidence": [],
+      "approvalRequired": true
+    },
+    {
+      "id": "R01D",
+      "repository": "governance",
+      "dependsOn": [],
+      "title": "Isolated development tooling readiness",
+      "steps": "Record exact individually approved tooling, scope, compatibility, licenses, advisories and isolated validation; no artifact adoption, publishing or release. Owner decision #90 comment 7653991676.",
+      "acceptance": "Independent acceptance of scoped tooling evidence and explicit owner authorization; no blanket exception",
       "state": "unverified",
       "owner": null,
       "issue": null,
