@@ -1,9 +1,13 @@
 # Current handover
 
 ## Active checkpoint — authoritative continuation
-R01-suitability-setup-dotnet · Codex · Azesp/azesp-governance · [#150](https://github.com/Azesp/azesp-governance/issues/150) · [PR #151](https://github.com/Azesp/azesp-governance/pull/151). [R01-S06 assessment](planning/assessments/GOODLOOKS-R01-SETUP-DOTNET.md) records separate setup and post-action replay, hosted validation and owner decision. The PR body records final head and CI. Review the version discrepancy, license terms, four residual matches and proposed scope independently. Owner decision and separate DevOps enforcement remain outstanding. Continue this branch for actionable feedback. No self-merge.
+PR #152 review response · Codex · R01-suitability-setup-dotnet. Re-review the exact head and CI in [#152](https://github.com/Azesp/azesp-governance/pull/152). The retained [reviewer workflow](.github/workflows/r01-clean-replay.yml) and script require npm 11.19.1. Independent replay and approval remain with the reviewer and owner.
 
-PR #151 review correction: the setup and full inventory verifiers now bind archive metadata to the exact emitted lock records. Re-review the new head and offline CI. The focused archive substitution and URL changes both failed as expected. No pin or approval decision changed.
+For [#90](https://github.com/Azesp/azesp-governance/issues/90), use the [preparation review](planning/assessments/RESUME-PREPARATION.md) with the selector's readOnlyPreparation output. Check for changed decisions before additional work. These four local tasks remain unclaimed and gated. No product writer was assigned.
+
+R01-suitability-setup-dotnet · Codex · Azesp/azesp-governance · #150 under #42 and #52. Review [PR #152](https://github.com/Azesp/azesp-governance/pull/152) and the [R01-S07 clean replay](planning/assessments/GOODLOOKS-R01-SETUP-DOTNET.md#r01-s07--clean-upstream-replay-for-150). Final head and checks are in the PR body. Two hosted builds matched. The @nodable/entities source version discrepancy still requires independent review and owner disposition. Follow the replay instructions before deciding. No adoption or approval. Keep Templates #33 gated and retain existing production pins.
+
+PR #151 merged at 52e3d4c. Post-merge [archive](https://github.com/Azesp/azesp-governance/actions/runs/48930606925), [roadmap](https://github.com/Azesp/azesp-governance/actions/runs/48930606921) and [reporting](https://github.com/Azesp/azesp-governance/actions/runs/48930606872) checks passed. The reviewer accepted verifier corrections and evidence only. Continue the open branch for actionable feedback. No self-merge.
 
 PR #149 merged as 0bcdb36. [Roadmap](https://github.com/Azesp/azesp-governance/actions/runs/48927065186) and [reporting](https://github.com/Azesp/azesp-governance/actions/runs/48927065311) passed after merge. Acceptance covered evidence and continuation rules only. Keep all production pins unchanged. DevOps #69 and Sandbox #36 are closed. Templates #33 remains blocked by suitability. No other independent delivery was eligible.
 

@@ -60,3 +60,36 @@ Replayed both setup entries and the full twelve-entry inventory with the local c
 [DevOps check_licenses.py](https://github.com/Azesp/devops/blob/9ff96d61a96a824e002f8f15e06a2111946b681b/reporting/check_licenses.py) evaluates product components. The existing three test groups passed. Synthetic inputs confirmed it rejects BlueOak-1.0.0 and unknown terms and accepts the allowed Apache AND BSD expression. Preserve that behavior. A separate pre-use tool check must bind the repository, workflow, exact SHA, both digests, inventory, permitted inputs and purpose to an owner-approved record with reviewer, approval date, expiry or next review, evidence and advisory disposition. Reject missing, stale or mismatched approvals, unexpected features, changed inventories and any tool content in product output. Test each rejection and a scoped positive case before enabling use. No external implementation assignment or exception is inferred.
 
 To replay, follow the [rebuild procedure](GOODLOOKS-R01-REBUILD.md) for setup-dotnet alone. From governance run `python3 -B scripts/test-r01-modules.py` and `python3 -B scripts/verify_r01_setup.py PARENT --cache "$(npm config get cache)/_cacache" --refresh`. Omit --refresh only for offline replay. A failed request or changed advisory set cannot establish approval. If evidence changes, repeat both compatibility and rights checks. Rollback of this assessment leaves production unchanged.
+
+## R01-S07 · clean upstream replay for #150
+
+**Keep the hold.** Codex performed two fresh hosted builds on 2026-12-12 after #151 merged at `52e3d4c4509763d319c6975862057315b3290be7`. Owner-directed interactive Resume, Codex run ID unavailable. This supplies reproducible author evidence for the independent reviewer. No approval, exception, runtime exclusion or pin change follows.
+
+| Check | Evidence and limits |
+| --- | --- |
+| Registry signatures | [First hosted job](https://github.com/Azesp/azesp-governance/actions/runs/48931461513/job/150494497996) at `5ebd799323c5fb5853b6ee01e4c8c5d84651bbea` verified registry signatures for all 471 installed packages. The local npm signature command failed during download. The hosted run completed without a shared npm cache. |
+| Clean build | [Second hosted job](https://github.com/Azesp/azesp-governance/actions/runs/48931604192/job/150494963054) at `d2fe5777e92a025387c7b642b8c4f24199f63c81` used Node 24.22.3 and npm 11.19.1. Both jobs resolved the exact v6.1.0 commit and reproduced the [E05 and E06 bytes](R01-entry-points.tsv). Each verified the 59 emitted package archives against pinned lock records. The build did not execute either action payload. |
+| Attestations | npm reported 99 verified attestation records across the build. Joining by name and version to the emitted set yielded 20 distinct matches and 39 without reported attestations. The job log lists both sets. A registry signature covers publication metadata and integrity. It cannot by itself establish source equivalence. Absence of an attestation alone does not show tampering. |
+| Source exceptions | Neither @nodable/entities 3.0.0 nor xml-naming 0.1.0 had an attestation reported. All four xml-naming files matched the source revision above. Of nine @nodable/entities files, eight matched exactly. Only the package.json version field differed. The verifier reports this as requiring review and rejects new differences. It compares published files to source, not the entire source tree to a packed tarball. |
+| Advisory refresh | A separate local run of verify_r01_setup.py with --refresh matched the four advisory IDs and severities above and found no new action-level match. The hosted replay did not use the advisory API. |
+
+### Independent replay
+
+Use a disposable Linux runner with Git, tar, Python 3, Node 24 and npm 11.19.1, public GitHub and npm access, and no secrets. From the reviewed governance revision run:
+
+```sh
+python3 -B scripts/test-r01-modules.py -v
+python3 -B scripts/replay_r01_setup.py --refresh
+```
+
+The [replay script](../../scripts/replay_r01_setup.py) creates a new temporary home and npm cache, checks the Git tag, requires SHA-512 npm registry records and disables npm lifecycle scripts. It executes the locked build compiler, so use an isolated environment. It compares the two source exceptions, generates ncc statistics with the builds, invokes the archive verifier and runs npm audit signatures. The temporary directory is removed on exit. Omit --refresh to reproduce the hosted check alone. Treat registry failures or changed upstream records as requiring investigation. The temporary [probe workflow](https://github.com/Azesp/azesp-governance/blob/d2fe5777e92a025387c7b642b8c4f24199f63c81/.github/workflows/r01-clean-probe.yml) was removed. Routine module tests remain offline. See the retained reviewer workflow below.
+
+**Handback.** Independent reviewers should replay the reviewed revision and evaluate the source discrepancy. The owner must decide whether this evidence suffices or publisher clarification is required. DevOps enforcement and all earlier approval gates remain outstanding. Neither an npm signature nor a green replay resolves the four lower-severity records. Production rollback is unnecessary because this change affects only evidence and tests.
+
+### Reviewer-triggered replay after #152 feedback
+
+The [retained workflow](../../.github/workflows/r01-clean-replay.yml) supports manual dispatch and runs when its own workflow file changes in a pull request. It uses an ephemeral Ubuntu runner, read-only repository access, no saved checkout credentials and no shared npm cache. The workflow selects a cached Node 24 installation with npm 11.19.1. The script independently checks the exact npm version before any Git fetch or install and stops on mismatch. No automatic upgrade or fallback is allowed by the script.
+
+Once the workflow is on the default branch, open [R01 reviewer replay](https://github.com/Azesp/azesp-governance/actions/workflows/r01-clean-replay.yml), choose **Run workflow** and select the reviewed ref. Verify the logged checkout SHA against the intended revision before relying on the result. Before merge, rerun the PR job or use the disposable Linux commands above from that SHA. The workflow omits the separate advisory refresh. Record reviewer identity, SHA, run URL and any differences. A successful run remains evidence only.
+
+The [author validation job](https://github.com/Azesp/azesp-governance/actions/runs/48932454998/job/150497779985) on `83ffbe3514e945131e4eeb57c554834e08b36709` confirmed Node 24.22.3, npm 11.19.1, both builds and 59 archive checks. Attestation coverage remained 20 of 59 and the source discrepancy remains open. Offline tests reject older, newer, prerelease and empty npm output before fetch or installation. Independent reviewer execution is still outstanding.

@@ -1,0 +1,32 @@
+name: R01 reviewer replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/r01-clean-replay.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Select Node 24 with the reviewed npm version
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r node; do
+            bin=$(dirname "$node")
+            if [[ "$(PATH="$bin:$PATH" "$bin/npm" --version)" == 11.19.1 ]]; then
+              echo "$bin" >> "$GITHUB_PATH"
+              exit 0
+            fi
+          done < <(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin/node' | sort -Vr)
+          echo '::error::No cached Node 24 installation with npm 11.19.1'
+          exit 1
+      - name: Replay from a fresh home and cache
+        run: |
+          git rev-parse HEAD
+          python3 -B scripts/replay_r01_setup.py

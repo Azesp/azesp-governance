@@ -5,6 +5,10 @@ Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-gov
 
 ## R01 exact-bundle remediation checkpoint
 
+The [#152 replay](.github/workflows/r01-clean-replay.yml) checks npm 11.19.1 and supports reviewer dispatch. [Read-only preparation](planning/assessments/RESUME-PREPARATION.md) now appears separately from implementation candidates. Product assignments and prerequisites are unchanged.
+
+[PR #152](https://github.com/Azesp/azesp-governance/pull/152) reproduced both setup-dotnet entries on fresh runners. npm verified 471 registry signatures across the build and reported attestations for 20 of 59 emitted versions. [R01-S07](planning/assessments/GOODLOOKS-R01-SETUP-DOTNET.md#r01-s07--clean-upstream-replay-for-150) documents the remaining source discrepancy and independent replay.
+
 [Setup-dotnet #150](planning/assessments/GOODLOOKS-R01-SETUP-DOTNET.md) has separate hosted SDK, cache and package evidence. Author-side review recommends retaining the hold pending provenance, owner disposition and enforcement. No pin change or approval.
 
 The #151 archive review correction ties cached npm bytes to immutable lock records, including nested and aliased packages. The new CI workflow runs the offline regression suite.

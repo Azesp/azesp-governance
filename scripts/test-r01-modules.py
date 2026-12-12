@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from replay_r01_setup import attestation_coverage, compare_files, replay, validate_lock
 from verify_r01_setup import compare, lookup
 
 from r01_modules import comparison, emitted, verify_archive, verify_snapshot, verify_sources
@@ -158,6 +159,63 @@ class ModuleTests(unittest.TestCase):
         for bad in (b"a \n", b"a\n\n", b"b\n"):
             with self.assertRaises(ValueError):
                 comparison(b"a\n", bad)
+
+
+class ReplayTests(unittest.TestCase):
+    @patch("replay_r01_setup.subprocess.check_output")
+    @patch("replay_r01_setup.subprocess.run")
+    def test_wrong_npm_stops_before_fetch_or_install(self, run, output):
+        for version in ("11.19.0", "11.19.10", "11.19.1-rc.1", ""):
+            with self.subTest(version=version), TemporaryDirectory() as root:
+                run.reset_mock()
+                output.return_value = version + "\n"
+                with self.assertRaisesRegex(ValueError, "requires npm 11[.]19[.]1"):
+                    replay(Path(root), False)
+                self.assertEqual(output.call_args.args[0], ["npm", "--version"])
+                self.assertEqual([call.args[0][0] for call in run.call_args_list], ["node"])
+
+    def test_replay_rejects_unpinned_and_non_registry_downloads(self):
+        record = {"resolved": "https://registry.npmjs.org/a/-/a-1.tgz",
+                  "integrity": sri(b"package")}
+        lock = {"packages": {"": {}, "node_modules/a": record}}
+        validate_lock(lock)
+        for change in ({"integrity": sri(b"package", "sha1")},
+                       {"resolved": "https://registry.npmjs.org.example.invalid/a"},
+                       {"integrity": "sha512-YQ=="}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_lock({"packages": {"": {}, "node_modules/a": record | change}})
+
+    def test_source_comparison_allows_only_documented_version_difference(self):
+        with TemporaryDirectory() as tmp:
+            src, pkg = Path(tmp) / "src", Path(tmp) / "pkg"
+            for path in (src, pkg):
+                path.mkdir()
+                (path / "index.js").write_bytes(b"original")
+            (src / "package.json").write_text('{"version": "1"}')
+            (pkg / "package.json").write_text('{"version": "2"}')
+            with patch("builtins.print") as notice:
+                compare_files(pkg, src, 2, ("1", "2"))
+                self.assertIn("REVIEW REQUIRED", notice.call_args.args[0])
+            with self.assertRaises(ValueError):
+                compare_files(pkg, src, 2)
+            with self.assertRaises(ValueError):
+                compare_files(pkg, src, 2, ("1", "3"))
+            (pkg / "index.js").write_bytes(b"changed")
+            with patch("builtins.print"), self.assertRaisesRegex(ValueError, "Source differs"):
+                compare_files(pkg, src, 2, ("1", "2"))
+            (pkg / "index.js").unlink()
+            with self.assertRaises(ValueError):
+                compare_files(pkg, src, 2, ("1", "2"))
+
+    def test_attestations_are_scoped_to_emitted_versions(self):
+        record = dict(name="a", version="1", attestations={"url": "fixture"},
+                      attestationBundles=["fixture"])
+        report = dict(invalid=[], missing=[], verified=[record, record, record | {"name": "dev"}])
+        self.assertEqual(attestation_coverage(report, {"a@1", "a@2"}), (["a@1"], ["a@2"]))
+        for change in ({"missing": ["x"]}, {"invalid": ["x"]},
+                       {"verified": [record | {"attestationBundles": []}]}):
+            with self.assertRaises(ValueError):
+                attestation_coverage(report | change, {"a@1"})
 
 
 class AdvisoryTests(unittest.TestCase):
