@@ -1,0 +1,58 @@
+name: R01 isolated setup compatibility
+on:
+  pull_request:
+    paths: ['.github/workflows/r01-setup-probe.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Reproduce repository SDK selection
+        run: |
+          echo '{"sdk":{"version":"10.0.100","rollForward":"latestFeature"},"test":{"runner":"Microsoft.Testing.Platform"}}' > global.json
+      - name: Exercise the current input with default installation behavior
+        id: setup
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify SDK selection and package isolation
+        env:
+          RESOLVED: ${{ steps.setup.outputs.dotnet-version }}
+        run: |
+          set -euo pipefail
+          selected=$(dotnet --version)
+          echo "Reported SDK $RESOLVED, selected SDK $selected"
+          [[ "$selected" =~ ^10\.0\.[0-9]+$ ]]
+          test "$selected" = "$RESOLVED"
+          dotnet new classlib --no-restore -n Probe
+          dotnet restore Probe --source "$RUNNER_TEMP"
+          dotnet pack Probe --no-restore -o output
+          python3 - <<'PY'
+          import pathlib, zipfile
+          package, = pathlib.Path("output").glob("*.nupkg")
+          with zipfile.ZipFile(package) as archive:
+              files = archive.namelist()
+              print(files)
+              assert "lib/net10.0/Probe.dll" in files
+              assert not any("node_modules" in f or f.endswith((".js", ".ts")) for f in files)
+              assert b"<dependency " not in archive.read("Probe.nuspec")
+          PY
+      - name: Reject invalid architecture
+        id: invalid
+        continue-on-error: true
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.x'
+          architecture: invalid-fixture
+      - name: Require negative result
+        if: always()
+        run: test "${{ steps.invalid.outcome }}" = failure
+      - name: Confirm SDK selection after rejection
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.x'
+          check-latest: false
