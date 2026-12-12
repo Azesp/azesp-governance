@@ -1,0 +1,20 @@
+name: Agent branch validation
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate-agent-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate agent prefix format
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+        shell: bash
+        run: |
+          case "$HEAD_BRANCH" in
+            codex/*|chatgpt/*)
+              [[ "$HEAD_BRANCH" =~ ^(codex|chatgpt)/[1-9][0-9]*-[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "Invalid agent branch name"; exit 1; }
+              ;;
+            *) echo "Non-agent or existing legacy prefix; writer identity cannot be inferred from branch alone." ;;
+          esac
