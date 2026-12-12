@@ -1,0 +1,79 @@
+name: R01 native checkout pilot
+on:
+  pull_request:
+    paths: ['.github/workflows/r01-native-checkout.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  anonymous:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check public event checkout and rejection paths
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          root=$(mktemp -d "$RUNNER_TEMP/native.XXXXXXXX")
+          trap 'rm -rf -- "$root"' EXIT
+          export HOME="$root" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+          export GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
+          sha256sum "$(command -v git)"
+          git version --build-options
+          dpkg-query -W git
+          [[ "$GITHUB_REPOSITORY" == Azesp/azesp-governance ]]
+          case "$GITHUB_EVENT_NAME" in
+            pull_request)
+              [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+              expected_ref="refs/pull/$PR_NUMBER/merge" ;;
+            workflow_dispatch)
+              [[ "$GITHUB_REF" == refs/heads/* ]]
+              expected_ref="$GITHUB_REF" ;;
+            *) exit 1 ;;
+          esac
+          git check-ref-format "$expected_ref"
+          url=https://github.com/Azesp/azesp-governance.git
+
+          # Explicit failure returns matter when called in an if condition.
+          checkout_event() {
+            local dir=$1 ref=$2 sha=$3 actual
+            [[ "$ref" == "$expected_ref" && "$sha" =~ ^[0-9a-f]{40}$ ]] || return 10
+            git init -q --template= "$dir" || return 11
+            git -C "$dir" -c protocol.allow=never -c protocol.https.allow=always \
+              -c http.followRedirects=false fetch --quiet --no-tags --depth=1 \
+              --no-recurse-submodules "$url" "$ref" || return 12
+            actual=$(git -C "$dir" rev-parse --verify 'FETCH_HEAD^{commit}') || return 13
+            [[ "$actual" == "$sha" ]] || return 14
+            git -C "$dir" checkout --quiet --detach --no-recurse-submodules "$actual" || return 15
+            [[ "$(git -C "$dir" rev-parse HEAD)" == "$sha" ]] || return 16
+          }
+
+          check_config() {
+            local keys
+            keys=$(git -C "$1" config --local --name-only --list) || return 1
+            ! grep -Eiq '^(credential|http|remote|url)\.' <<<"$keys"
+          }
+
+          if checkout_event "$root/wrong" "refs/tags/wrong" "$GITHUB_SHA"; then
+            exit 1
+          else
+            [[ $? == 10 && ! -e "$root/wrong" ]]
+          fi
+          if checkout_event "$root/stale" "$GITHUB_REF" 0000000000000000000000000000000000000000; then
+            exit 1
+          else
+            [[ $? == 14 && ! -e "$root/stale/.git/index" ]]
+          fi
+          check_config "$root/stale"
+          git -C "$root/stale" config credential.helper synthetic
+          if check_config "$root/stale"; then exit 1; fi
+          git -C "$root/stale" config --unset credential.helper
+          check_config "$root/stale"
+          checkout_event "$root/valid" "$GITHUB_REF" "$GITHUB_SHA"
+          check_config "$root/valid"
+          cd "$root/valid"
+          [[ "$(git rev-list --count HEAD)" == 1 ]]
+          [[ -f AGENTS.md && -z "$(git tag --list)" ]]
+          git status --short --branch
+          echo "Verified $GITHUB_REF at $GITHUB_SHA"
