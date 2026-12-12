@@ -1,10 +1,10 @@
 name: Resume registry
 on:
   pull_request:
-    paths: [planning/roadmap-issue-map.json, planning/goodlooks-execution-dag.json, scripts/validate-roadmap-issue-map.py, planning/active-resume-tasks.json, scripts/select-resume-tasks.py, .github/workflows/resume-registry.yml]
+    paths: [planning/roadmap-issue-map.json, planning/goodlooks-execution-dag.json, scripts/validate-roadmap-issue-map.py, planning/active-resume-tasks.json, scripts/select-resume-tasks.py, scripts/validate-review-evidence.py, .github/workflows/resume-registry.yml]
   push:
     branches: [main]
-    paths: [planning/roadmap-issue-map.json, planning/goodlooks-execution-dag.json, scripts/validate-roadmap-issue-map.py, planning/active-resume-tasks.json, scripts/select-resume-tasks.py, .github/workflows/resume-registry.yml]
+    paths: [planning/roadmap-issue-map.json, planning/goodlooks-execution-dag.json, scripts/validate-roadmap-issue-map.py, planning/active-resume-tasks.json, scripts/select-resume-tasks.py, scripts/validate-review-evidence.py, .github/workflows/resume-registry.yml]
 permissions:
   contents: read
 jobs:

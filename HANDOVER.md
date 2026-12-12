@@ -74,3 +74,5 @@ Inspect the private live snapshot for branch-only claims and PR source repositor
 
 ## Cross-agent review
 See [review protocol](planning/AGENT-REVIEW-PROTOCOL.md). Run selector --test and --live; reviewCandidates is advisory. Independent acceptance of this governance change and live authority verification are required before adopting the review protocol; existing merge policy remains unchanged. Structural validation is not branch protection.
+
+Review evidence preflight: `python3 scripts/validate-review-evidence.py RECORD.json LIVE_HEAD LIVE_BASE Azesp/repository#PR` validates current technical review records, including changes-required and blocked dispositions with actionable findings. Passing structural validation is not technical acceptance. Verify identity, actual logs and authority separately. CI runs synthetic regression tests, not live review enforcement.
