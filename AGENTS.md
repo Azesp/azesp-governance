@@ -88,3 +88,6 @@ Kiro and OpenCode use `kiro/<local-issue-id>-<slug>` and `opencode/<local-issue-
 New human development branches use `feature/<local-issue-id>-<slug>`, `fix/<local-issue-id>-<slug>` or `hotfix/<local-issue-id>-<slug>`. Preserve existing active branches; do not rename them. Dependabot and other established automation prefixes are outside this format check. Legacy nonconforming branches require an explicit reviewed exception before enabling required enforcement.
 
 Before any write, separately verify live branches (including claims without PRs), head repository, ref and SHA, current issue comments and writer coordination in #90. Compare fork and base identities. An unavailable head, unexpected change or uncertain claim needs reconciliation before editing that scope. The selector can flag issue-number branches but cannot establish ownership. Recheck linked and differently named branches manually. Do not infer permission from a deferred PR.
+
+## Available-agent analysis
+Read-only analysis candidates are agent-neutral. Do not wait for an inactive preferred agent. Before preparation writes, verify current #90 authority and record a nonoverlapping claim; do not take over active work. Analysis readiness is not implementation readiness. After each PR refresh live discovery and continue independent eligible work. No self approval or merge.
