@@ -1,4 +1,4 @@
-# R00 source reconciliation — proposed, not accepted
+# R00 source reconciliation — owner baseline accepted; artifact review pending
 
 Evidence: [legacy audit](../../audit/LEGACY-DISCOVERY.md), [initial closure](../GOODLOOKS-INITIAL-CLOSURE.md), [owner decisions](../GOODLOOKS-OWNER-DECISIONS.md), [issue checkpoint](https://github.com/Azesp/azesp-governance/issues/126#issuecomment-7651559233). Connected inventory returned 14 Azesp and 22 legacy repositories on 2026-12-12. Historical archive includes an older decisions register and a later independent validation report, not the final authoritative originals. No private archive bytes reproduced.
 
@@ -14,4 +14,4 @@ Evidence: [legacy audit](../../audit/LEGACY-DISCOVERY.md), [initial closure](../
 | Tenant and identity | Historical register | Preserve CustomerAccount boundary, PKCE and no ROPC; exact implementation gated |
 | Geography | Historical register | Provenance and licensing before import |
 
-Historical portfolio identifiers: 0R, A, B, C, D, E, E.5, F, G, H, I, J, K. Map against current roadmap before final acceptance; no new product authorization. Missing originals require recovery or explicit owner disposition. R00 remains open; R03 acceptance and provisioning remain gated.
+Historical portfolio identifiers: 0R, A, B, C, D, E, E.5, F, G, H, I, J, K. Map against current roadmap before final acceptance; no new product authorization. Owner disposition 2026-12-12: accept recovered historical evidence and current repository approved architecture as baseline. Missing originals no longer independently block R00; do not invent historical wording. Independent artifact review remains pending; R03 acceptance and provisioning remain separately gated.
