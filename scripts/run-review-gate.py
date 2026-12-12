@@ -75,7 +75,9 @@ def complete_provenance_preflight(snapshot, policy, attestation, evidence):
         raise ValueError("Required workflow provenance not accepted")
     contributors = load("review-contributor-policy.py", "contributors_for")(snapshot, attestation)
     candidate = dict(snapshot, contributors=contributors, requiredCiPassed=True, complete=True)
-    return load("evaluate-review-gate.py", "evaluate")(candidate, load("validate-review-evidence.py", "validate"))
+    if not load("evaluate-review-gate.py", "evaluate")(candidate, load("validate-review-evidence.py", "validate")):
+        raise ValueError("Review not accepted")
+    return True
 
 if __name__ == "__main__":
     if len(sys.argv) != 4:
