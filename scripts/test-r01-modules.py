@@ -1,9 +1,13 @@
 """Offline fixtures for the R01 module inventory reader."""
+import base64
+import hashlib
+import io
+import tarfile
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from r01_modules import comparison, emitted, verify_snapshot
+from r01_modules import comparison, emitted, verify_archive, verify_snapshot
 
 
 class ModuleTests(unittest.TestCase):
@@ -65,6 +69,31 @@ class ModuleTests(unittest.TestCase):
                 packages.write_text(data.replace(old, new))
                 with self.assertRaises(ValueError):
                     verify_snapshot([result], directory)
+
+    def test_cached_archive(self):
+        metadata = b'{"name":"a","version":"1","license":"MIT"}'
+        stream = io.BytesIO()
+        with tarfile.open(fileobj=stream, mode="w:gz") as archive:
+            member = tarfile.TarInfo("package/package.json")
+            member.size = len(metadata)
+            archive.addfile(member, io.BytesIO(metadata))
+        data = stream.getvalue()
+        digest = hashlib.sha512(data)
+        key = digest.hexdigest()
+        row = dict(package="a@1", declared_license="MIT",
+                   integrity="sha512-" + base64.b64encode(digest.digest()).decode())
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            path = cache / "content-v2/sha512" / key[:2] / key[2:4] / key[4:]
+            path.parent.mkdir(parents=True)
+            path.write_bytes(data)
+            verify_archive(cache, row)
+            for change in (dict(package="b@1"), dict(declared_license="unknown")):
+                with self.assertRaises(ValueError):
+                    verify_archive(cache, row | change)
+            path.write_bytes(data + b"changed")
+            with self.assertRaises(ValueError):
+                verify_archive(cache, row)
 
     def test_byte_comparisons(self):
         self.assertEqual(comparison(b"a\n", b"a\n"), "exact")

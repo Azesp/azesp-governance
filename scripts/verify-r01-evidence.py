@@ -1,4 +1,4 @@
-"""Reproduce R01-S03 from local Git objects without executing action code."""
+"""Reproduce R01-S04 from local Git objects without executing action code."""
 import argparse
 import re
 import subprocess

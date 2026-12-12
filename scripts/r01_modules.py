@@ -1,10 +1,13 @@
 """Read offline ncc stats for the fixed R01 action revisions. Never run action code."""
 import argparse
+import base64
 import csv
 import hashlib
+import io
 import json
 import re
 import subprocess
+import tarfile
 from pathlib import Path
 
 # Adopted, candidate, and build entry labels (root denotes dist/index.js).
@@ -93,7 +96,27 @@ def inspect(root, label, commit, entries):
                    packages=modules, externals=externals)
 
 
-def verify_snapshot(results, directory):
+def verify_archive(cache, row):
+    """Inspect only package metadata, without unpacking to the filesystem."""
+    algorithm, encoded = row["integrity"].split("-", 1)
+    if algorithm not in {"sha1", "sha512"}:
+        raise ValueError("Unexpected npm integrity type")
+    digest = base64.b64decode(encoded, validate=True).hex()
+    path = cache / "content-v2" / algorithm / digest[:2] / digest[2:4] / digest[4:]
+    data = path.read_bytes()
+    if hashlib.new(algorithm, data).hexdigest() != digest:
+        raise ValueError(f"Integrity mismatch for {row['package']}")
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+        member = archive.getmember("package/package.json")
+        if not member.isfile() or member.size > 1024 * 1024:
+            raise ValueError("Unexpected package metadata")
+        metadata = json.load(archive.extractfile(member))
+    spec = metadata["name"] + "@" + metadata["version"]
+    if spec != row["package"] or metadata.get("license", "unknown") != row["declared_license"]:
+        raise ValueError(f"Package identity or license mismatch for {row['package']}")
+
+
+def verify_snapshot(results, directory, cache=None):
     """Check all rows against fresh stats, including aliases and nested modules."""
     with (directory / "R01-entry-points.tsv").open() as source:
         entries = list(csv.DictReader(source, delimiter="\t"))
@@ -106,6 +129,8 @@ def verify_snapshot(results, directory):
         raise ValueError("Package inventory differs")
     valid = {e["id"] for e in entries}
     for package in packages:
+        if cache is not None:
+            verify_archive(cache, package)
         if not set(package["entries"].split(",")) <= valid:
             raise ValueError("Unknown entry point")
     for entry, result in zip(entries, results):
@@ -125,10 +150,11 @@ def verify_snapshot(results, directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    root = parser.parse_args().root
+    parser.add_argument("--cache", type=Path, help="Optional npm _cacache for archive checks")
+    args = parser.parse_args()
     results = []
     for action, (adopted, candidate, entries) in ACTIONS.items():
-        results.extend(inspect(root, "adopted-" + action, adopted, entries))
-        results.extend(inspect(root, action, candidate, entries))
-    verify_snapshot(results, Path(__file__).resolve().parents[1] / "planning/assessments")
+        results.extend(inspect(args.root, "adopted-" + action, adopted, entries))
+        results.extend(inspect(args.root, action, candidate, entries))
+    verify_snapshot(results, Path(__file__).resolve().parents[1] / "planning/assessments", args.cache)
     print(json.dumps(results, indent=2))
