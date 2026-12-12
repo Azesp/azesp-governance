@@ -19,9 +19,9 @@ def load_inputs(get, revision, snapshot):
             raise ValueError("Invalid protected input")
         return json.loads(base64.b64decode(data["content"].replace("\n",""), validate=True))
     policy = read("policy.json")
-    attestation = read("attestations/" + match[1] + "-" + head + "-" + base + ".json")
     if policy.get("active") is not True or policy.get("repository") != "Azesp/factory-sandbox":
         raise ValueError("Inactive policy")
+    attestation = read("attestations/" + match[1] + "-" + head + "-" + base + ".json")
     if any(attestation.get(k) != snapshot[k] for k in ("pr","headSha","baseSha")):
         raise ValueError("Stale attestation")
     return policy, attestation
