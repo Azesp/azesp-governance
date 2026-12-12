@@ -1,0 +1,31 @@
+name: R03 reference contracts
+on:
+  pull_request:
+    paths: &inputs
+      - 'planning/architecture/R03-SHARED-CONTRACTS.md'
+      - 'scripts/check-r03-contracts.py'
+      - '.github/workflows/r03-contracts.yml'
+  push:
+    branches: [main]
+    paths: *inputs
+permissions:
+  contents: read
+jobs:
+  reference-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify isolated compiler and check the proposed API
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk=$(mktemp -d "$RUNNER_TEMP/r03.XXXXXXXX")
+          curl -fsSL --retry 2 --max-time 120 --proto '=https' --proto-redir '=https' \
+            https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz \
+            -o "$sdk/sdk.tar.gz"
+          echo "04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af1433d569f95f3f30c88c6617c3bbc70f54eb8b4c4333a8b02bdb3ec80fb684dce54e2a37da5  $sdk/sdk.tar.gz" | sha512sum --check
+          tar -xzf "$sdk/sdk.tar.gz" -C "$sdk"
+          python3 -B scripts/check-r03-contracts.py "$sdk"

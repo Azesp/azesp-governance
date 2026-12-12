@@ -9,3 +9,6 @@ Check SDK/compiler/provider versions, license, target frameworks, AOT/trimming a
 
 ## Owner decision checkpoint
 Generated repositories consume approved IDataSource; no Dapper/EF. Separate Abstractions and Attributes approved; exact IDataSource package placement pending contract review.
+
+## R03 review
+See the [proposed API and consumer checks](architecture/R03-SHARED-CONTRACTS.md) for the narrower first surface, metadata rules, versioning and Data Access placement decision. R00 reconciliation and API approval remain open.
