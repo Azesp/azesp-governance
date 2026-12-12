@@ -9,3 +9,7 @@ Attestation JSON shape: pr, headSha, baseSha, attestedBy (azasp), contributors, 
 Run: python3 scripts/run-review-gate.py PR_NUMBER TRUSTED_POLICY TRUSTED_ATTESTATION with a read-only GH_TOKEN supplied by the execution environment. Never paste tokens into PRs or logs.
 
 Expected output is preflight acceptance or rejection only. Do not publish Independent Review success or modify rulesets on this basis. Multiple check attempts currently reject conservatively; native reviews and multiple evidence records also reject. A separate pilot status publisher must not use the production context until enforcement acceptance is complete.
+
+## Workflow provenance candidate
+
+Sandbox #40 has duplicate check names across workflows. Do not select checks by name alone. The offline provenance candidate requires trusted repository, workflow ID, path, event, job name and app ID, and correlates exact head, run attempt, job ID and URLs. Live API schema, workflow file revision, reusable workflow pins and completeness of the required policy must be verified before integrating acceptance. No inferred policy or production success status is authorized.
