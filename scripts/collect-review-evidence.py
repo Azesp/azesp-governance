@@ -35,6 +35,8 @@ def collect(number):
             records.append(dict(login=comment["user"]["login"],
                                 edited=comment["created_at"] != comment["updated_at"],
                                 record=json.loads(body[len(MARKER):]), id=comment["id"]))
+    if reviews != get(path + "/reviews?per_page=100") or commits != get(path + "/commits?per_page=100") or checks != get(prefix + "/commits/" + pr["head"]["sha"] + "/check-runs?per_page=100"):
+        raise ValueError("Review, commit or CI evidence changed during collection")
     latest_comments = get(prefix + "/issues/" + number + "/comments?per_page=100")
     if comments != latest_comments:
         raise ValueError("Comments changed during collection")
