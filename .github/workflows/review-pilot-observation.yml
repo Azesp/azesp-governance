@@ -27,4 +27,4 @@ jobs:
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
           curl --fail --silent --show-error "https://raw.githubusercontent.com/Azesp/azesp-governance/$REVISION/scripts/collect-review-evidence.py" -o collector.py
           python3 collector.py "$PR_NUMBER" > evidence.json
-          python3 -c 'import json; d=json.load(open("evidence.json")); assert d["complete"] is False; print("Observed",d["pr"],d["headSha"],"without authorization")'
+          python3 -c 'import json; d=json.load(open("evidence.json")); assert d["complete"] is False and d["requiredCiPassed"] is False; print("Observed",d["pr"],d["headSha"],"without authorization")'
