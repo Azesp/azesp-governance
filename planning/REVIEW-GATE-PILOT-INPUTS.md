@@ -13,3 +13,5 @@ Expected output is preflight acceptance or rejection only. Do not publish Indepe
 ## Workflow provenance candidate
 
 Sandbox #40 has duplicate check names across workflows. Do not select checks by name alone. The offline provenance candidate requires trusted repository, workflow ID, path, event, job name and app ID, and correlates exact head, run attempt, job ID and URLs. Live API schema, workflow file revision, reusable workflow pins and completeness of the required policy must be verified before integrating acceptance. No inferred policy or production success status is authorized.
+
+After independent acceptance of #177, dispatch Review provenance observation on main. It uses fixed historical sandbox #40 run 49004958139 and job 150730245716, read-only API access, and exact merged validator revision. A pass proves identity correlation only; a failure must be investigated without relaxing checks. Referenced workflow trust and current required policy remain separate.
