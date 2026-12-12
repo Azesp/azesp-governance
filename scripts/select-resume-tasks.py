@@ -113,6 +113,55 @@ def test_preparation():
     raise AssertionError("Deferred repository accepted for preparation")
 
 
+
+def live_comments(repo, number, fetch):
+    """Read all comment pages; errors propagate, never imply approval."""
+    if not repo.startswith("Azesp/") or type(number) is not int or number <= 0:
+        raise ValueError("Invalid issue")
+    comments = []
+    page = 1
+    while True:
+        rows = fetch(f"repos/{repo}/issues/{number}/comments?per_page=100&page={page}")
+        if not isinstance(rows, list):
+            raise ValueError("Comment retrieval failed")
+        comments.extend({"id": row["id"], "author": row["user"]["login"],
+                         "association": row["author_association"], "body": row["body"],
+                         "updatedAt": row["updated_at"]} for row in rows)
+        if len(rows) < 100:
+            return comments
+        page += 1
+
+def agent_branch(agent, issue, slug):
+    import re
+    if agent not in {"codex", "chatgpt", "kiro", "opencode", "feature", "fix", "hotfix"} or type(issue) is not int or issue <= 0 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        raise ValueError("Invalid agent branch components")
+    return f"{agent}/{issue}-{slug}"
+
+def test_live():
+    row = dict(id=1, user=dict(login="fixture"), author_association="MEMBER", body="untrusted", updated_at="fixture")
+    assert len(live_comments("Azesp/testops", 11, lambda url: [row]*100 if url.endswith("page=1") else [row])) == 101
+    assert agent_branch("codex", 11, "test-contract") == "codex/11-test-contract"
+    assert agent_branch("kiro", 11, "test-contract") == "kiro/11-test-contract"
+    assert agent_branch("opencode", 11, "test-contract") == "opencode/11-test-contract"
+    for prefix in ("feature", "fix", "hotfix"):
+        assert agent_branch(prefix, 123, "user-authentication") == f"{prefix}/123-user-authentication"
+    for args in [("feature", 0, "test"), ("fix", 1, "../bad"), ("codex", 0, "test"), ("codex", 1, "../bad"), ("other", 1, "test")]:
+        try:
+            agent_branch(*args)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid branch accepted")
+    try:
+        live_comments("Azesp/testops", 11, lambda url: {"message": "denied"})
+    except ValueError:
+        return
+    raise AssertionError("Failed retrieval accepted")
+
+def fetch_live(path):
+    import subprocess
+    return json.loads(subprocess.check_output(["gh", "api", path], text=True))
+
+
 if __name__ == "__main__":
     planning = Path(__file__).resolve().parents[1] / "planning"
     data = json.loads((planning / "active-resume-tasks.json").read_text())
@@ -123,6 +172,15 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--test"]:
         test()
         test_preparation()
+        test_live()
+    elif sys.argv[1:2] == ["--comments"]:
+        if len(sys.argv) != 4:
+            raise SystemExit("Usage: --comments Azesp/repository issue-number")
+        print(json.dumps(live_comments(sys.argv[2], int(sys.argv[3]), fetch_live), indent=2))
+    elif sys.argv[1:2] == ["--branch"]:
+        if len(sys.argv) != 5:
+            raise SystemExit("Usage: --branch agent issue-number slug")
+        print(agent_branch(sys.argv[2], int(sys.argv[3]), sys.argv[4]))
     else:
         print(json.dumps({
             "authorization": "candidate only; verify live issue, access, ownership, approvals and existing PRs before writes",

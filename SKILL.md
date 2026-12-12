@@ -14,6 +14,10 @@ Follow approved scope, central single-writer coordination and authorization. No 
 ## Discovery
 Read [AGENTS](AGENTS.md), [context](CONTEXT.md), [architecture](ARCHITECTURE.md), [decision record](DECISIONS.md), [status and verified achievements](STATUS.md), [handover and next work](HANDOVER.md), [roadmap](ROADMAP.md), [engineering standards](standards/ENGINEERING.md) and [version suitability](standards/version-suitability.md). Reconcile these with actual GitHub issues, PRs and exact-head CI before choosing work. Do not treat historical milestones as current evidence.
 ## Continuation
-Select an approved unblocked issue, inspect source and dependencies, use isolated branches and canonical PR template, validate positive and negative cases, review exact head, merge only when applicable gates pass, update living knowledge. Legacy repositories are read-only. No secrets, unapproved releases, destructive changes or paid infrastructure.
+Select an approved unblocked issue, inspect source and dependencies, use isolated branches and canonical PR template, validate positive and negative cases, review exact head, merge only when applicable gates pass and the writer is authorized (Codex never merges), update living knowledge. Legacy repositories are read-only. No secrets, unapproved releases, destructive changes or paid infrastructure.
 ## Current rollout
 Track [repository-local project skills #90](https://github.com/Azesp/azesp-governance/issues/90). Each repository needs its own purpose, end goal, architecture, decisions, verified achievements, current blockers and executable next steps. Link canonical living documents rather than duplicating mutable status. Root skill discovery must be explicit in AGENTS.md; tool-specific adapters may point to the same source. Template and factory enforcement and cold-start tests remain outstanding.
+
+On Resume follow AGENTS.md live comment discovery and continue independent repositories after each PR. Use the agent-specific branch prefix.
+
+Kiro and OpenCode use `kiro/<local-issue-id>-<slug>` and `opencode/<local-issue-id>-<slug>` respectively. Apply the same live issue/comment discovery, independent continuation, existing branch reuse, writer coordination and validation rules. Agent prefixes do not authorize writes or merges; existing role-specific merge restrictions remain in force.
