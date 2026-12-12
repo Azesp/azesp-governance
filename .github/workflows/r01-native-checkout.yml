@@ -17,9 +17,26 @@ jobs:
           set -euo pipefail
           root=$(mktemp -d "$RUNNER_TEMP/native.XXXXXXXX")
           trap 'rm -rf -- "$root"' EXIT
-          export HOME="$root" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
-          export GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
-          sha256sum "$(command -v git)"
+          # Deliberately seed inherited configuration. Every Git process must ignore it.
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=pilot.inherited GIT_CONFIG_VALUE_0=yes
+          export GIT_CONFIG_PARAMETERS="'pilot.parameter=yes'"
+          export GIT_ASKPASS="$root/askpass" SSH_ASKPASS="$root/askpass"
+          export GH_TOKEN=synthetic GITHUB_TOKEN=synthetic
+          clean_env() {
+            env -i HOME="$root" PATH=/usr/bin:/bin LANG=C \
+              GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+              GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 "$@"
+          }
+          git() { clean_env /usr/bin/git "$@"; }
+          clean_env /bin/sh -ec '
+            test -z "${GIT_CONFIG_COUNT+x}${GIT_CONFIG_PARAMETERS+x}${GIT_ASKPASS+x}"
+            test -z "${SSH_ASKPASS+x}${GH_TOKEN+x}${GITHUB_TOKEN+x}"
+          '
+          sha256sum /usr/bin/git
+          dpkg-query -S /usr/bin/git
+          dpkg --verify git > "$root/verify"
+          if grep -Ev " /usr/share/(doc|man|lintian)/" "$root/verify"; then exit 1; fi
+          apt-cache policy git
           git version --build-options
           dpkg-query -W git
           [[ "$GITHUB_REPOSITORY" == Azesp/azesp-governance ]]
@@ -72,6 +89,8 @@ jobs:
           check_config "$root/stale"
           checkout_event "$root/valid" "$GITHUB_REF" "$GITHUB_SHA"
           check_config "$root/valid"
+          keys=$(git -C "$root/valid" config --name-only --list)
+          if grep -Eiq '^pilot\.' <<<"$keys"; then exit 1; fi
           cd "$root/valid"
           [[ "$(git rev-list --count HEAD)" == 1 ]]
           [[ -f AGENTS.md && -z "$(git tag --list)" ]]
