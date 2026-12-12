@@ -5,7 +5,6 @@ import csv
 import hashlib
 import io
 import json
-import re
 import subprocess
 import tarfile
 from pathlib import Path
@@ -49,22 +48,39 @@ def emitted(stats, lock):
     if (stats["errorsCount"] or stats["warningsCount"] or stats["children"]
             or len(stats["chunks"]) != 1 or stats["chunks"][0]["files"] != ["index.js"]):
         raise ValueError("Unexpected build diagnostics or chunk layout")
-    packages, externals = set(), set()
+    sources, externals = {}, set()
     for name in walk(stats["chunks"][0]):
         if name.startswith("external "):
             externals.add(json.loads(name.removeprefix("external ")))
         elif name.startswith("./node_modules/"):
             # The innermost node_modules path identifies the installed version.
-            prefix, suffix = name[2:].rsplit("node_modules/", 1)
-            parts = suffix.split(" + ", 1)[0].split("/")
-            key = "/".join(parts[:2] if suffix.startswith("@") else parts[:1])
-            record = lock[prefix + "node_modules/" + key]
-            packages.add(record.get("name", key) + "@" + record["version"])
+            path = name[2:].split(" + ", 1)[0].split("/")
+            if any(part in (".", "..") for part in path):
+                raise ValueError(f"Invalid module path {name}")
+            start = len(path) - path[::-1].index("node_modules")
+            parts = path[start:]
+            key = "/".join(parts[:2] if parts[0].startswith("@") else parts[:1])
+            install = "/".join(path[:start] + [key])
+            record = lock[install]
+            spec = record.get("name", key) + "@" + record["version"]
+            source = (record["resolved"], record["integrity"])
+            if not all(isinstance(value, str) and value for value in source):
+                raise ValueError(f"Missing archive source at {install}")
+            if sources.setdefault(spec, source) != source:
+                raise ValueError(f"Ambiguous lock records for {spec} at {install}")
         elif not name.startswith(("./src/", "./lib/", "webpack/")):
             raise ValueError(f"Unclassified module {name}")
-    if not packages:
+    if not sources:
         raise ValueError("No npm packages found")
-    return sorted(packages), sorted(externals)
+    if externals:
+        check = ('const {isBuiltin} = require("node:module"); '
+                 'const names = JSON.parse(require("node:fs").readFileSync(0, "utf8")); '
+                 'console.log(JSON.stringify(names.filter(n => !isBuiltin(n))))')
+        unknown = json.loads(subprocess.check_output(
+            ["node", "-e", check], input=json.dumps(sorted(externals)), text=True))
+        if unknown:
+            raise ValueError(f"Non-built-in external imports: {unknown}")
+    return sources, sorted(externals)
 
 
 def inspect(root, label, commit, entries):
@@ -88,24 +104,50 @@ def inspect(root, label, commit, entries):
         rebuilt = (build / "out" / entry / "index.js").read_bytes()
         match = comparison(original, rebuilt)
         stats = json.loads((build / (entry + ".json")).read_bytes())
-        modules, externals = emitted(stats, packages)
+        sources, externals = emitted(stats, packages)
         yield dict(action=label, commit=commit, entry=entry, comparison=match,
                    sha256=hashlib.sha256(original).hexdigest(),
                    ncc=packages["node_modules/@vercel/ncc"]["version"],
                    typescript=packages["node_modules/typescript"]["version"],
-                   packages=modules, externals=externals)
+                   packages=sorted(sources), sources=sources, externals=externals)
 
 
-def verify_archive(cache, row):
-    """Inspect only package metadata, without unpacking to the filesystem."""
-    algorithm, encoded = row["integrity"].split("-", 1)
+def parse_integrity(value):
+    algorithm, encoded = value.split("-", 1)
     if algorithm not in {"sha1", "sha512"}:
         raise ValueError("Unexpected npm integrity type")
-    digest = base64.b64decode(encoded, validate=True).hex()
+    digest = base64.b64decode(encoded, validate=True)
+    if (len(digest) != hashlib.new(algorithm).digest_size
+            or base64.b64encode(digest).decode() != encoded):
+        raise ValueError("Invalid npm digest length")
+    return algorithm, digest.hex()
+
+
+def verify_archive(cache, row, sources):
+    """Bind the inventory to Git lock records before reading any cached bytes."""
+    spec = row["package"]
+    digests = {}
+    for url, integrity in sources:
+        if url != row["archive"]:
+            raise ValueError(f"Archive URL differs from lock for {spec}")
+        algorithm, digest = parse_integrity(integrity)
+        if digests.setdefault(algorithm, digest) != digest:
+            raise ValueError(f"Conflicting locked digests for {spec}")
+    if not digests:
+        raise ValueError(f"No emitted lock record for {spec}")
+    # Older actions pin once and wrappy by SHA-1. The shared TSV records
+    # SHA-512 when available. Check the same bytes against every pinned hash.
+    algorithm = "sha512" if "sha512" in digests else "sha1"
+    digest = digests[algorithm]
+    if parse_integrity(row["integrity"]) != (algorithm, digest):
+        raise ValueError(f"Archive integrity differs from lock for {spec}")
+    if cache is None:
+        return
     path = cache / "content-v2" / algorithm / digest[:2] / digest[2:4] / digest[4:]
     data = path.read_bytes()
-    if hashlib.new(algorithm, data).hexdigest() != digest:
-        raise ValueError(f"Integrity mismatch for {row['package']}")
+    for kind, expected in digests.items():
+        if hashlib.new(kind, data).hexdigest() != expected:
+            raise ValueError(f"Integrity mismatch for {spec} ({kind})")
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
         member = archive.getmember("package/package.json")
         if not member.isfile() or member.size > 1024 * 1024:
@@ -116,6 +158,22 @@ def verify_archive(cache, row):
         raise ValueError(f"Package identity or license mismatch for {row['package']}")
 
 
+def verify_sources(results, rows, cache):
+    by_package = {}
+    by_revision = {}
+    for build in results:
+        if sorted(build["sources"]) != build["packages"]:
+            raise ValueError("Missing emitted lock records")
+        for spec, source in build["sources"].items():
+            if by_revision.setdefault((build["commit"], spec), source) != source:
+                raise ValueError(f"Ambiguous lock records for {spec} across entries")
+            by_package.setdefault(spec, set()).add(source)
+    if len(rows) != len(by_package) or {r["package"] for r in rows} != set(by_package):
+        raise ValueError("Package inventory differs")
+    for row in rows:
+        verify_archive(cache, row, by_package[row["package"]])
+
+
 def verify_snapshot(results, directory, cache=None):
     """Check all rows against fresh stats, including aliases and nested modules."""
     with (directory / "R01-entry-points.tsv").open() as source:
@@ -124,13 +182,9 @@ def verify_snapshot(results, directory, cache=None):
         packages = list(csv.DictReader(source, delimiter="\t"))
     if len(entries) != len(results) or len({e["id"] for e in entries}) != len(entries):
         raise ValueError("Missing or duplicate entry point")
-    expected = {name for r in results for name in r["packages"]}
-    if len(packages) != len(expected) or {p["package"] for p in packages} != expected:
-        raise ValueError("Package inventory differs")
+    verify_sources(results, packages, cache)
     valid = {e["id"] for e in entries}
     for package in packages:
-        if cache is not None:
-            verify_archive(cache, package)
         if not set(package["entries"].split(",")) <= valid:
             raise ValueError("Unknown entry point")
     for entry, result in zip(entries, results):

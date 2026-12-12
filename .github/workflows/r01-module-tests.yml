@@ -1,0 +1,23 @@
+name: R01 archive verification
+on:
+  pull_request:
+    paths: &inputs
+      - .github/workflows/r01-module-tests.yml
+      - scripts/r01_modules.py
+      - scripts/verify_r01_setup.py
+      - scripts/test-r01-modules.py
+      - planning/assessments/R01-*.tsv
+  push:
+    branches: [main]
+    paths: *inputs
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify archive and advisory fixtures
+        run: python3 -B scripts/test-r01-modules.py -v
