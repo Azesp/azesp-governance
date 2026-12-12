@@ -171,7 +171,7 @@ def review_candidates(snapshot):
     result = []
     for key, pr in sorted(snapshot["pullRequests"].items()):
         repo = snapshot["repositories"][key.split("#")[0]]
-        if pr["deferred"] or repo["archived"] or repo["disabled"]:
+        if pr.get("disposable") or pr["deferred"] or repo["archived"] or repo["disabled"]:
             continue
         result.append(dict(pr=key, headSha=pr["headSha"], branch=pr["branch"],
                            headRepository=pr["headRepository"],
@@ -188,6 +188,9 @@ def test_review_candidates():
     rows = review_candidates(snapshot)
     assert len(rows) == 1 and rows[0]["pr"] == repo+"#1"
     assert not rows[0]["writeAuthorized"] and not rows[0]["mergeAuthorized"]
+    snapshot["pullRequests"][repo+"#1"]["disposable"] = True
+    assert review_candidates(snapshot) == []
+    snapshot["pullRequests"][repo+"#1"]["disposable"] = False
     snapshot["repositories"][repo]["archived"] = True
     assert review_candidates(snapshot) == []
 
@@ -298,6 +301,9 @@ def live_snapshot(registry, mapping, fetch):
             source = (head["repo"] or {}).get("full_name")
             pulls[key] = dict(evidence, headSha=head["sha"], branch=head["ref"],
                               headRepository=source, deferred=False)
+            fixture = registry.get("disposablePullRequests", {}).get(key)
+            if fixture and source == repo and fixture["disposition"] == "never-merge" and (head["ref"], head["sha"]) == (fixture["branch"], fixture["headSha"]):
+                pulls[key]["disposable"] = True
             # A changed, deleted or forked source must be reconciled again.
             approval = registry.get("deferredPullRequests", {}).get(key)
             if approval and source == repo:
@@ -352,6 +358,8 @@ def reconcile(candidates, snapshot):
         for key, pr in snapshot["pullRequests"].items():
             if key.split("#")[0] != repo:
                 continue
+            if pr.get("disposable"):
+                continue
             if not pr["deferred"] or task["issue"] in pr["relatedIssues"]:
                 reasons.append(f"Check {key} scope, source and writer")
         number = task["issue"].split("#")[1]
@@ -396,6 +404,17 @@ def test_snapshot():
     assert snapshot["issues"][repo+"#42"]["state"] == "closed"
     assert snapshot["pullRequests"][repo+"#91"]["headSha"] == "abc"
     assert repo+"#91" not in snapshot["issues"] and registry["tasks"][0]["state"] == "blocked"
+    fixture_key = repo+"#91"
+    registry["disposablePullRequests"] = {fixture_key: dict(branch="codex/90-branch", headSha="abc", disposition="never-merge")}
+    assert live_snapshot(registry, dict(tasks=[]), data.__getitem__)["pullRequests"][fixture_key]["disposable"]
+    for field, value in (("sha", "changed"), ("ref", "changed"), ("repo", None)):
+        head = data[f"repos/{repo}/pulls/91"]["head"]
+        old = head[field]
+        head[field] = value
+        assert not live_snapshot(registry, dict(tasks=[]), data.__getitem__)["pullRequests"][fixture_key].get("disposable")
+        head[field] = old
+    registry["disposablePullRequests"][fixture_key]["disposition"] = "ordinary"
+    assert not live_snapshot(registry, dict(tasks=[]), data.__getitem__)["pullRequests"][fixture_key].get("disposable")
     other = "Azesp/testops"
     snapshot["repositories"][other] = dict(repository, branches={})
     snapshot["issues"][other+"#11"] = issue(11)
@@ -559,6 +578,7 @@ if __name__ == "__main__":
             candidates, conflicts = reconcile(candidates, snapshot)
             evidence = dict(live=snapshot, needsReview=conflicts,
                             reviewCandidates=review_candidates(snapshot),
+                            disposableFixtures=[dict(pr=k, **v) for k,v in snapshot["pullRequests"].items() if v.get("disposable")],
                             analysisCandidates=analysis_candidates(reviews, snapshot),
                             roadmapDispatch=roadmap_dispatch(json.loads((planning / "goodlooks-execution-dag.json").read_text()), mapping, snapshot))
         print(json.dumps({
