@@ -85,3 +85,27 @@ The candidate download action's shipped `dist/index.js` contains a `fast-xml-par
 Prioritize the adopted bundle findings alongside candidate selection. Locate a supported official action release with patched shipped versions, then repeat exact-manifest advisory, license and cross-job verification. Alternatively document an evidence-backed applicability disposition under existing policy. No code changes to third-party distributions, pin changes or exceptions are proposed here. A passing synthetic publisher test verifies the reporting path covered by that fixture and does not resolve any advisory.
 
 **Acceptance criteria:** every in-scope high/critical match has an exact patched release or a reviewed applicability determination, bundled terms are resolved, and the approved replacement matrix has independently reviewed compatibility evidence. Retain the hold while these criteria remain open.
+
+## R01-S02 — download payload applicability (Refs #42, #52)
+
+Codex, user-directed interactive work, 2026-12-12, run ID unavailable. Governance base `6e5652db4581a766c41d8c3058d7b526a4791b18`. Critical matches, proposed for independent review. Owner approval remains required for adoption.
+
+The [8.0.2 entry point](https://github.com/actions/download-artifact/blob/9000827ccba6bdab643e8b6fd33ac0654aef8333/action.yml) runs Node 24. Inspect the [shipped JavaScript](https://github.com/actions/download-artifact/blob/9000827ccba6bdab643e8b6fd33ac0654aef8333/dist/index.js) at Git blob `e5fe23803e0378f1f365aa0d6326cd288f5b660c`. Line numbers below refer to that blob only.
+
+### fast-xml-parser 5.3.4
+
+**Proposed finding:** the traced download payload does not enter the Azure XML parser. Limit this finding to the file transfer and extraction step.
+
+1. Lines 127286–127288 select the public or internal download. Both the REST redirect (126693) and signed URL (126736) go to `streamExtract`. Retries use the same helper (126572–126589).
+2. Lines 126592–126596 call `lib_HttpClient.get` and throw on non-200 status. Lines 126634–126663 stream the payload through hashing and extraction or file writing. An Azure-hosted URL alone does not select the Azure SDK response handler.
+3. Positive control: the Azure Blob pipeline registers `parseXML` at 96278. Its deserializer handles non-streamed textual responses with matching XML content types at 89782–89800. The Azure XML adapter validates the string and calls `new XMLParser(...)` and `parser.parse(str)` at 93571–93580. This code ships. The transfer above uses a different client.
+
+Review metadata lookup, listing and initialization independently before extending this finding to the whole action. Do not apply it to upload, which constructs a Blob client at 121920.
+
+### cross-spawn 7.0.6
+
+The [lockfile](https://github.com/actions/download-artifact/blob/9000827ccba6bdab643e8b6fd33ac0654aef8333/package-lock.json) includes a production dependency chain from archiver-utils through glob and foreground-child to cross-spawn. A development-only exclusion is unsupported.
+
+For reproduction, compare [upstream parse](https://github.com/moxystudio/node-cross-spawn/blob/v7.0.6/lib/parse.js), [escaping](https://github.com/moxystudio/node-cross-spawn/blob/v7.0.6/lib/util/escape.js) and [error handling](https://github.com/moxystudio/node-cross-spawn/blob/v7.0.6/lib/enoent.js) with the shipped file. Search for function declarations named detectShebang, parseNonShell, escapeCommand, escapeArgument, hookChildProcess and verifyENOENT. None matched. The executable `.spawn(` call at 79928 resolves to Node's child_process import at 79085–79086. The other literal occurrence at 79787 is a comment.
+
+**Disposition:** keep open. Renaming or bundling can hide identifiers. Request an upstream build module inventory for this blob or a patched official release before clearing the match. Retain the licensing review even if runtime applicability is narrowed. No version or policy change.
