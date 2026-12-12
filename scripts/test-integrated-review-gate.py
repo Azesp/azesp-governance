@@ -34,3 +34,19 @@ reject(lambda x,y,z:z.update(commitShas=[]))
 reject(lambda x,y,z:z.update(baseSha=h))
 reject(lambda x,y,z:x.update(pr="Azesp/other#1"))
 print("Integrated preflight fixtures passed")
+
+provenance = runpy.run_path(str(root/"run-review-gate.py"))["provenance_preflight"]
+repo = "Azesp/factory-sandbox"
+url = f"https://github.com/{repo}/actions/runs/12/job/34"
+w = dict(repository=repo,workflowId=56,path=".github/workflows/test.yml",event="pull_request",jobName="fixture",appId=123,referencedWorkflows=[])
+p["requiredWorkflows"] = [w]
+run = dict(repository=dict(full_name=repo),head_repository=dict(full_name=repo),workflow_id=56,path=w["path"],event="pull_request",head_sha=h,status="completed",conclusion="success",run_attempt=1,id=12,referenced_workflows=[])
+job = dict(head_sha=h,id=34,run_id=12,run_attempt=1,name="fixture",status="completed",conclusion="success",html_url=url)
+check = dict(id=34,head_sha=h,name="fixture",app=dict(id=123),status="completed",conclusion="success",details_url=url)
+e = [dict(run=run,job=job,check=check)]
+assert provenance(s,p,a,e)
+for bad in ([],e+e,[dict(e[0],job=dict(job,head_sha=b))]):
+    try: provenance(s,p,a,bad)
+    except ValueError: continue
+    raise AssertionError("Invalid provenance accepted")
+print("Additive provenance preflight fixtures passed")
