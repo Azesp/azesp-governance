@@ -10,8 +10,8 @@
         "technical-reviewer"
       ],
       "proposedName": "azasp-codex",
-      "appId": null,
-      "installationId": null,
+      "appId": 6184565,
+      "installationId": 192104689,
       "permissions": {
         "contents": "write",
         "pull_requests": "write",
@@ -26,8 +26,8 @@
         "technical-reviewer"
       ],
       "proposedName": "azasp-chatgpt",
-      "appId": null,
-      "installationId": null,
+      "appId": 6184570,
+      "installationId": 192104762,
       "permissions": {
         "contents": "write",
         "pull_requests": "write",
@@ -42,8 +42,8 @@
         "technical-reviewer"
       ],
       "proposedName": "azasp-kiro",
-      "appId": null,
-      "installationId": null,
+      "appId": 6184578,
+      "installationId": 192104830,
       "permissions": {
         "contents": "write",
         "pull_requests": "write",
