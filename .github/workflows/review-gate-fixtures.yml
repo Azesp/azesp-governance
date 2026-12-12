@@ -24,7 +24,7 @@ jobs:
           [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
           [[ "$REPOSITORY" == Azesp/azesp-governance ]]
           mkdir -p scripts
-          for file in validate-review-evidence.py evaluate-review-gate.py test-review-gate.py collect-review-evidence.py test-review-collector.py review-ci-policy.py review-contributor-policy.py run-review-gate.py; do
+          for file in validate-review-evidence.py evaluate-review-gate.py test-review-gate.py collect-review-evidence.py test-review-collector.py review-ci-policy.py review-contributor-policy.py run-review-gate.py test-integrated-review-gate.py; do
             curl --fail --silent --show-error --location "https://raw.githubusercontent.com/$REPOSITORY/$REVISION/scripts/$file" -o "scripts/$file"
           done
           python3 scripts/validate-review-evidence.py --test
@@ -37,3 +37,5 @@ jobs:
           python3 scripts/review-contributor-policy.py
 
           python3 -m py_compile scripts/run-review-gate.py
+
+          python3 scripts/test-integrated-review-gate.py
