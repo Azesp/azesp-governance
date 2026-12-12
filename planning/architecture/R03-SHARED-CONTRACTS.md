@@ -1,10 +1,10 @@
-# R03 decision proposal for shared .NET contracts
+# R03 shared .NET package boundaries
 
-**Proposed for review under [#141](https://github.com/Azesp/azesp-governance/issues/141).** Codex prepared this against governance main `343edf362896e955e7bf3624888a65ae54d6ac90` on 2026-12-12. [Owner assignment](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651303152) permits contract preparation. ChatGPT owns R00 source reconciliation and independent architecture review. Under the [available-agent policy](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651667286), authorized agents may analyze unstarted work. Check live writers and post a nonoverlapping claim before preparation writes. Preserve active claims and implementation gates. The [recovered R00 baseline](../assessments/R00-SOURCE-RECONCILIATION.md) is accepted under [#126](https://github.com/Azesp/azesp-governance/issues/126#issuecomment-7651769517). Historical originals are no longer a prerequisite. The artifact review, API approval and provisioning gates remain distinct. No product implementation, package reservation, repository creation or release follows from this document.
+**Package boundaries accepted under [#141](https://github.com/Azesp/azesp-governance/issues/141).** Codex prepared this against governance main `343edf362896e955e7bf3624888a65ae54d6ac90` on 2026-12-12. [Owner assignment](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651303152) permits contract preparation. ChatGPT owns R00 source reconciliation and independent architecture review. Under the [available-agent policy](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651667286), authorized agents may analyze unstarted work. Check live writers and post a nonoverlapping claim before preparation writes. Preserve active claims and implementation gates. The [recovered R00 baseline](../assessments/R00-SOURCE-RECONCILIATION.md) is accepted under [#126](https://github.com/Azesp/azesp-governance/issues/126#issuecomment-7651769517). Historical originals are no longer a prerequisite. The artifact review, API approval and provisioning gates remain distinct. No product implementation, package reservation, repository creation or release follows from this document.
 
-## Decision requested
+## Accepted scope
 
-Approve or revise the two candidate surfaces below and the placement of relational contracts in a separate Data Access assembly. Confirm the pilot evidence required before promoting each symbol. The [owner decisions D02–D04](../GOODLOOKS-OWNER-DECISIONS.md) already separate the packages, require native IDataSource and keep the identifier pilot local. These proposals narrow the older [package outline](../GOODLOOKS-PACKAGE-CONTRACTS.md).
+Keep the two shared assemblies independent. Relational contracts belong in Azesp.Data.Abstractions under Data Access. The exact relational signatures require separate review. The [owner decisions D02–D04](../GOODLOOKS-OWNER-DECISIONS.md) already separate the packages, require native IDataSource and keep the identifier pilot local. These proposals narrow the older [package outline](../GOODLOOKS-PACKAGE-CONTRACTS.md).
 
 | Repository after acceptance | Package, assembly and root namespace | Proposed public surface | Permitted references |
 | --- | --- | --- | --- |
@@ -31,6 +31,8 @@ CodeGen consumes symbols at compile time. Keep generated repository metadata and
 The verification script compiles the two blocks separately with reference-only output. Attribute bodies are placeholders for the compiler. No executable implementations are distributed.
 
 ### Azesp.Abstractions
+
+The declaration below is a deferred test fixture only. Exclude it from the R04 public surface.
 
 ```csharp
 #nullable enable
@@ -99,7 +101,7 @@ Local Linux x64 SDK 10.0.405, 2026-12-12, tiered compilation disabled. Two runs 
 Version the packages independently using SemVer. Compare against each prior supported package and its reference assembly. Treat removal, rename, signature, nullability, target, multiplicity, inheritance, alias comparison or redaction changes as breaking until proven compatible. Adding an abstract interface member breaks implementers. Use a new major for incompatible changes, document old-to-new mappings, verify side-by-side consumers in separate projects and give a retirement window before dropping the prior line. Add independent optional types in a minor only after collision and source compatibility checks. Reserve patches for compatible fixes. Version generator diagnostics, wire formats and physical routines separately. Roll back by retaining the previously accepted pair of package versions and regenerating with the corresponding supported compiler.
 
 1. Run the [contract check](../../scripts/check-r03-contracts.py) with the SDK described below. It checks the declarations, positive consumers, forbidden references, target misuse and example semantics. It does not run a generator or any candidate assembly.
-2. Using the accepted R00 baseline, obtain API and architecture disposition on #141, including the relational boundary in #88 and the [identifier pilot](../GOODLOOKS-FOUNDATION-DESIGN.md). Record any deferred symbols. Conditional isolated public provisioning requires scoped R01D, R02 and R03 acceptance for both R04 and R05. Recheck catalogue, name availability, writer ownership, public-safe contents and factory gates before creating either repository.
+2. Apply the recorded #141 disposition. Keep the [identifier pilot](../GOODLOOKS-FOUNDATION-DESIGN.md) local and track the exact relational API separately in #88. Conditional isolated public provisioning requires scoped R01D, R02 and R03 acceptance for both R04 and R05. Recheck catalogue, name availability, writer ownership, public-safe contents and factory gates before creating either repository.
 3. At R04/R05 verify packaged public API baselines, target and transitive graph, SBOM, licenses, advisories, deterministic builds and actual clean consumers. For R05 compare reflection and incremental compiler output for repeated aliases, overrides, invalid inputs and sensitive diagnostics. For R07 test the packed analyzer on supported hosts without runtime Roslyn dependencies. No adoption before independent review.
 
 ## Reproduction and tool limits
