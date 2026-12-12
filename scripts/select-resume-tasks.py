@@ -133,7 +133,7 @@ def live_comments(repo, number, fetch):
 
 def agent_branch(agent, issue, slug):
     import re
-    if agent not in {"codex", "chatgpt"} or type(issue) is not int or issue <= 0 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+    if agent not in {"codex", "chatgpt", "kiro", "opencode"} or type(issue) is not int or issue <= 0 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError("Invalid agent branch components")
     return f"{agent}/{issue}-{slug}"
 
@@ -141,6 +141,8 @@ def test_live():
     row = dict(id=1, user=dict(login="fixture"), author_association="MEMBER", body="untrusted", updated_at="fixture")
     assert len(live_comments("Azesp/testops", 11, lambda url: [row]*100 if url.endswith("page=1") else [row])) == 101
     assert agent_branch("codex", 11, "test-contract") == "codex/11-test-contract"
+    assert agent_branch("kiro", 11, "test-contract") == "kiro/11-test-contract"
+    assert agent_branch("opencode", 11, "test-contract") == "opencode/11-test-contract"
     for args in [("codex", 0, "test"), ("codex", 1, "../bad"), ("other", 1, "test")]:
         try:
             agent_branch(*args)
