@@ -1,0 +1,30 @@
+name: Review pilot observation
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Sandbox pull request number
+        required: true
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+  issues: read
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Collect sandbox evidence without publishing authorization
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          curl --fail --silent --show-error "https://raw.githubusercontent.com/Azesp/azesp-governance/$REVISION/scripts/collect-review-evidence.py" -o collector.py
+          python3 collector.py "$PR_NUMBER" > evidence.json
+          python3 -c 'import json; d=json.load(open("evidence.json")); assert d["complete"] is False; print("Observed",d["pr"],d["headSha"],"without authorization")'
