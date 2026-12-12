@@ -10,11 +10,14 @@
       "title": "Reconcile original steering and live repository inventory",
       "steps": "Read historical portfolio, decisions, source and current issues; map old names to current names; obtain owner approval for unresolved decisions Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Approved source map and conflict register; no duplicate repos",
-      "state": "unverified",
-      "owner": null,
-      "issue": null,
-      "evidence": [],
-      "approvalRequired": true
+      "state": "accepted",
+      "owner": "ChatGPT (artifact author); Codex (independent reviewer)",
+      "issue": "Azesp/azesp-governance#126",
+      "evidence": [
+        "https://github.com/Azesp/azesp-governance/issues/126#issuecomment-7653789987"
+      ],
+      "approvalRequired": true,
+      "approvalEvidence": "https://github.com/Azesp/azesp-governance/issues/126#issuecomment-7651769517"
     },
     {
       "id": "R01",
@@ -526,11 +529,16 @@
       "title": "Isolated development tooling readiness",
       "steps": "Record exact individually approved tooling, scope, compatibility, licenses, advisories and isolated validation; no artifact adoption, publishing or release. Owner decision #90 comment 7653991676.",
       "acceptance": "Independent acceptance of scoped tooling evidence and explicit owner authorization; no blanket exception",
-      "state": "unverified",
-      "owner": null,
-      "issue": null,
-      "evidence": [],
-      "approvalRequired": true
+      "state": "accepted",
+      "owner": "Codex (artifact author); ChatGPT (independent reviewer)",
+      "issue": "Azesp/azesp-governance#90",
+      "evidence": [
+        "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654255423",
+        "https://github.com/Azesp/azesp-governance/actions/runs/48990680934"
+      ],
+      "approvalRequired": true,
+      "approvalEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7653991676",
+      "scope": "Exact Linux x64 SDK 10.0.405 only, dependency-free isolated builds/tests/local packs, empty source; no external analyzers, feeds, publication, checkout, provider or other stack approval. Reassess on advisory, servicing or digest change."
     }
   ]
 }
