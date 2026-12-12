@@ -23,7 +23,41 @@ def acquire(repo, issue, sha, request=api):
         raise ValueError("Claim readback mismatch")
     return verified
 
+def release(repo, issue, sha, approved=False, run=subprocess.run):
+    """Conditional deletion using Git's expected-old-value lease.
+    Caller must independently verify acceptance or abandonment and authority.
+    """
+    if approved is not True:
+        raise ValueError("Independent release authorization required")
+    if not re.fullmatch(r"Azesp/[A-Za-z0-9_.-]+", repo) or type(issue) is not int or issue <= 0 or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError("Invalid claim identity")
+    ref = f"refs/heads/claims/{issue}"
+    run(["git", "push", "--porcelain", f"--force-with-lease={ref}:{sha}",
+         f"https://github.com/{repo}.git", f":{ref}"], check=True, timeout=30)
+
+def test_release():
+    from unittest.mock import Mock
+    run = Mock()
+    try:
+        release("Azesp/fixture", 1, "a"*40, run=run)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Unauthorized release")
+    run.assert_not_called()
+    release("Azesp/fixture", 1, "a"*40, approved=True, run=run)
+    assert "--force-with-lease=refs/heads/claims/1:" + "a"*40 in run.call_args.args[0]
+    run.side_effect = subprocess.CalledProcessError(1, "git")
+    try:
+        release("Azesp/fixture", 1, "a"*40, approved=True, run=run)
+    except subprocess.CalledProcessError:
+        pass
+    else:
+        raise AssertionError("Rejected lease treated as success")
+
 def test():
+    test_release()
+
     from concurrent.futures import ThreadPoolExecutor
     from threading import Lock
     lock = Lock()
