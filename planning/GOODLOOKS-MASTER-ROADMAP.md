@@ -48,14 +48,14 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R04 — Shared contracts MVP
 - Repository: `abstractions` (candidate until inventory/approval)
-- Prerequisites: R01, R02, R03
+- Prerequisites: R01D, R02, R03
 - Execution: Provision approved public repo through factory; implement only approved interfaces; unit and packed consumer tests
 - Acceptance: Versioned package, API baseline, CI and consumer evidence
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ### R05 — Declarative metadata MVP
 - Repository: `attributes` (candidate until inventory/approval)
-- Prerequisites: R01, R02, R03
+- Prerequisites: R01D, R02, R03
 - Execution: Provision if approved; implement approved attribute targets and validation semantics; no runtime dependencies unless justified
 - Acceptance: Versioned package, reflection/compiler tests and consumer evidence
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -111,7 +111,7 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R13 — React design system and shell
 - Repository: `goodlooks-web` (candidate until inventory/approval)
-- Prerequisites: R12, R01, R02
+- Prerequisites: R12, R01D, R02
 - Execution: Approve/provision repo; TypeScript/Vite, responsive navigation, accessible components, mocked API, storefront/admin boundaries
 - Acceptance: Component tests, responsive/accessibility evidence
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -230,14 +230,14 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 
 ### R30 — Web release acceptance
 - Repository: `goodlooks-infrastructure` (candidate until inventory/approval)
-- Prerequisites: R16, R26, R27, R31
+- Prerequisites: R16, R26, R27, R31, R01
 - Execution: Security, accessibility, load, backups/restore, observability, deployment and rollback; owner approve hosting/costs
 - Acceptance: Staging E2E, recovery evidence and explicit production authorization Owner-approved GL-02 target: actual staging product journeys; fixtures insufficient. See GOODLOOKS-DEPLOYMENT-DESIGN.md; see owner decisions.
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ### R31 — Reusable product CI integration
 - Repository: `devops` (candidate until inventory/approval)
-- Prerequisites: R09, R10
+- Prerequisites: R09, R10, R01
 - Execution: Pin verified DbOps/TestOps packages; integrate reports and negative gates without circular bootstrap dependency
 - Acceptance: Disposable DB/API CI positive/negative/recovery Owner-approved GL-02 target: owned disposable synthetic fixtures, positive/negative/recovery; no unbuilt product dependency. See GOODLOOKS-DEPLOYMENT-DESIGN.md; see owner decisions.
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
@@ -270,3 +270,8 @@ R03/R12/R13: define deterministic hierarchical semantic control IDs from stable 
 Read [GOODLOOKS-SYSTEM-DESIGN.md](GOODLOOKS-SYSTEM-DESIGN.md) before task selection. R03 evaluates pragmatic Elegant Objects and decorator composition; R12 reconciles and approves product design. Existing governance and owner-approved ADRs take precedence. Missing detailed artifacts remain blockers for affected implementation.
 
 Owner decisions: [GOODLOOKS-OWNER-DECISIONS.md](GOODLOOKS-OWNER-DECISIONS.md) supersedes conflicting proposed release and provider scope. Native release gates remain separate.
+
+
+### R01D — Isolated development tooling readiness
+- Prerequisites: none; owner authorization still required
+- Acceptance: independently accepted exact tooling scope, compatibility, security and licensing evidence. No publication or production adoption.
