@@ -17,30 +17,52 @@ internal static class ContractProbe
     private static bool Marked(PropertyInfo p) =>
         p.CustomAttributes.Any(a => a.AttributeType == typeof(SensitiveAttribute));
 
-    private static IEnumerable<string> Reflect(Type type)
+    private static List<string> Reflect(Type type)
     {
         var nullability = new NullabilityInfoContext();
         var slots = new Dictionary<string, PropertyInfo>(StringComparer.OrdinalIgnoreCase);
-        for (Type? t = type; t != null; t = t.BaseType)
+        var hierarchy = new Stack<Type>();
+        for (Type? t = type; t != null; t = t.BaseType) hierarchy.Push(t);
+        foreach (var t in hierarchy)
         {
             foreach (var p in t.GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly))
             {
-                if (slots.TryGetValue(p.Name, out var leaf))
-                {
-                    if (leaf.GetMethod!.GetBaseDefinition() != p.GetMethod!.GetBaseDefinition())
-                        yield return $"{type.Name}:{leaf.Name}:shadow";
-                    else if (Marked(p) && !Marked(leaf))
-                        yield return $"{type.Name}:{leaf.Name}:lost-marker";
+                if (p.SetMethod is not { IsPublic: true } setter || p.GetIndexParameters().Length != 0)
                     continue;
+                if (slots.TryGetValue(p.Name, out var parent))
+                {
+                    Check(parent.SetMethod!.GetBaseDefinition() == setter.GetBaseDefinition(), "R0301");
+                    Check(!Marked(parent) || Marked(p), "R0302");
                 }
-                slots.Add(p.Name, p);
-                var aliases = p.CustomAttributes.Where(a => a.AttributeType == typeof(BindingAliasAttribute))
-                    .Select(a => (string)a.ConstructorArguments[0].Value!).OrderBy(s => s, StringComparer.Ordinal);
-                bool nullable = nullability.Create(p).WriteState == NullabilityState.Nullable;
-                bool required = p.IsDefined(typeof(RequiredMemberAttribute), false);
-                yield return $"{type.Name}:{p.Name}:{string.Join(",", aliases)}:{Marked(p)}:{nullable}:{required}";
+                slots[p.Name] = p;
             }
         }
+
+        var rows = new List<string>();
+        var names = new HashSet<string>(slots.Keys, StringComparer.OrdinalIgnoreCase);
+        foreach (var p in slots.Values)
+        {
+            var aliases = p.CustomAttributes.Where(a => a.AttributeType == typeof(BindingAliasAttribute))
+                .Select(a => (string?)a.ConstructorArguments[0].Value).OrderBy(s => s, StringComparer.Ordinal).ToArray();
+            foreach (var alias in aliases)
+            {
+                if (string.IsNullOrEmpty(alias) || !char.IsAsciiLetter(alias[0]) ||
+                    alias.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-' && c != '_'))
+                    throw new InvalidOperationException("R0304");
+                Check(names.Add(alias), "R0303");
+            }
+            bool nullable = nullability.Create(p).WriteState == NullabilityState.Nullable;
+            bool required = p.IsDefined(typeof(RequiredMemberAttribute), false);
+            rows.Add($"{type.Name}:{p.Name}:{string.Join(",", aliases)}:{Marked(p)}:{nullable}:{required}");
+        }
+        return rows;
+    }
+
+    private static void Reject(Type type, string code)
+    {
+        try { Reflect(type); }
+        catch (InvalidOperationException ex) when (ex.Message == code) { return; }
+        throw new InvalidOperationException($"Accepted {type.Name}");
     }
 
     private static void VerifyMetadata()
@@ -51,14 +73,20 @@ internal static class ContractProbe
             "Profile:Label::False:True:True",
             "Profile:Timeout::False:False:False",
             "Profile:Region::False:True:False",
-            "Hidden:Endpoint::False:False:False", "Hidden:Endpoint:shadow",
-            "Hidden:Token:legacy:True:True:False",
-            "Unmarked:Token::False:True:False", "Unmarked:Token:lost-marker",
-            "Unmarked:Endpoint:host,server:False:False:False"
+            "Profile:WriteOnly::False:True:False",
+            "Profile:PrivateRead::False:False:False"
         };
+        Reject(typeof(Hidden), "R0301");
+        Reject(typeof(CaseHidden), "R0301");
+        Reject(typeof(Unmarked), "R0302");
+        Reject(typeof(Restored), "R0302");
+        Reject(typeof(CanonicalCollision), "R0303");
+        Reject(typeof(AliasCollision), "R0303");
+        Reject(typeof(DuplicateAlias), "R0303");
+        Reject(typeof(SelfCollision), "R0303");
+        Reject(typeof(InvalidAlias), "R0304");
         Array.Sort(expected, StringComparer.Ordinal);
-        var reflected = new[] { typeof(Profile), typeof(Hidden), typeof(Unmarked) }
-            .SelectMany(Reflect).OrderBy(s => s, StringComparer.Ordinal);
+        var reflected = Reflect(typeof(Profile)).OrderBy(s => s, StringComparer.Ordinal);
         Check(expected.SequenceEqual(reflected), "reflection differs from expected metadata");
         Check(expected.SequenceEqual(Probe.Metadata.Split('|')), "generated metadata mismatch");
     }

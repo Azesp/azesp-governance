@@ -9,21 +9,23 @@ internal class BaseProfile
     public virtual string? Token { get; init; }
 }
 
-internal sealed class Profile : BaseProfile
+internal class Middle : BaseProfile
+{
+    [Sensitive, BindingAlias("middle")]
+    public override string? Token { get; init; }
+}
+
+internal sealed class Profile : Middle
 {
     [Sensitive, BindingAlias("key")]
     public override string? Token { get; init; }
     public required string? Label { get; init; }
     public int Timeout { get; init; } = 30;
     public string? Region { get; init; } = "default";
-}
-
-internal sealed class Hidden : BaseProfile
-{
-    public new string Endpoint { get; init; } = "other";
-}
-
-internal sealed class Unmarked : BaseProfile
-{
-    public override string? Token { get; init; }
+    public string? WriteOnly { set { } }
+    public int PrivateRead { private get; set; }
+    public static int Global { get; set; }
+    public int ReadOnly => 0;
+    public int PrivateWrite { get; private set; }
+    public int this[int index] { get => index; set { } }
 }
