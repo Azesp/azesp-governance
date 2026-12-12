@@ -24,6 +24,24 @@ def preflight(snapshot, policy, attestation):
     validate = load("validate-review-evidence.py", "validate")
     return load("evaluate-review-gate.py", "evaluate")(candidate, validate)
 
+def provenance_preflight(snapshot, policy, attestation, evidence):
+    """Additional offline gate; does not replace the existing live preflight."""
+    if not preflight(snapshot, policy, attestation):
+        raise ValueError("Review not accepted")
+    if not load("review-workflow-provenance.py", "verify_required_workflows")(
+            evidence, policy["requiredWorkflows"], snapshot["headSha"]):
+        raise ValueError("Required workflow provenance not accepted")
+    return True
+
+def live_provenance_preflight(number, policy, attestation):
+    """Read-only candidate; trusted inputs must be supplied by protected execution."""
+    collect = load("collect-review-evidence.py", "collect")
+    snapshot = collect(number)
+    evidence = load("collect-review-evidence.py", "collect_provenance")(snapshot)
+    if collect(number) != snapshot:
+        raise ValueError("Review snapshot changed during provenance collection")
+    return provenance_preflight(snapshot, policy, attestation, evidence)
+
 if __name__ == "__main__":
     if len(sys.argv) != 4:
         raise SystemExit("Usage: run-review-gate.py PR_NUMBER TRUSTED_POLICY TRUSTED_ATTESTATION")
