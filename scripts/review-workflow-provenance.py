@@ -55,12 +55,13 @@ def verify_required_workflows(evidence, policies, head):
             return False
         seen = set()
         for policy in policies:
-            key = (policy["workflowId"], policy["path"], policy["jobName"])
+            key = (policy["workflowId"], policy["path"], policy["event"], policy["jobName"])
             if key in seen:
                 return False
             seen.add(key)
             matches = [e for e in evidence if
                        e["run"]["workflow_id"] == policy["workflowId"]
+                       and e["run"]["event"] == policy["event"]
                        and e["job"]["name"] == policy["jobName"]]
             if len(matches) != 1:
                 return False
@@ -110,3 +111,8 @@ if __name__ == "__main__":
     other["run"]["workflow_id"] = 57
     assert verify_required_workflows([evidence,other], [policy], head)
     print("Required workflow policy fixtures passed")
+
+    push = deepcopy(evidence)
+    push["run"]["event"] = "push"
+    assert verify_required_workflows([evidence,push], [policy], head)
+    assert verify_required_workflows([evidence,push], [policy,dict(policy,event="push")], head)
