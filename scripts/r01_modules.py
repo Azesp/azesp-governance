@@ -64,6 +64,14 @@ def emitted(stats, lock):
             raise ValueError(f"Unclassified module {name}")
     if not packages:
         raise ValueError("No npm packages found")
+    if externals:
+        check = ('const {isBuiltin} = require("node:module"); '
+                 'const names = JSON.parse(require("node:fs").readFileSync(0, "utf8")); '
+                 'console.log(JSON.stringify(names.filter(n => !isBuiltin(n))))')
+        unknown = json.loads(subprocess.check_output(
+            ["node", "-e", check], input=json.dumps(sorted(externals)), text=True))
+        if unknown:
+            raise ValueError(f"Non-built-in external imports: {unknown}")
     return sorted(packages), sorted(externals)
 
 

@@ -6,6 +6,9 @@ import tarfile
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from verify_r01_setup import compare, lookup
 
 from r01_modules import comparison, emitted, verify_archive, verify_snapshot
 
@@ -32,6 +35,11 @@ class ModuleTests(unittest.TestCase):
     def test_emitted_only_nested_version_and_alias(self):
         self.assertEqual(emitted(self.stats, self.lock),
                          (["@org/parent@1.0.0", "resolved@2.0.0"], ["node:fs"]))
+
+    def test_unknown_external(self):
+        self.chunk["modules"].append({"name": 'external "third-party-package"'})
+        with self.assertRaisesRegex(ValueError, "Non-built-in"):
+            emitted(self.stats, self.lock)
 
     def test_incomplete_builds(self):
         for changes in (dict(errorsCount=1), dict(warningsCount=1), dict(children=[{}]),
@@ -102,6 +110,35 @@ class ModuleTests(unittest.TestCase):
         for bad in (b"a \n", b"a\n\n", b"b\n"):
             with self.assertRaises(ValueError):
                 comparison(b"a\n", bad)
+
+
+class AdvisoryTests(unittest.TestCase):
+    def test_advisory_identity_and_severity(self):
+        rows = [dict(package="fixture@1", high="GHSA-one", medium="-", critical="-", low="-")]
+        compare(rows, lambda kind, spec: {"GHSA-one": "high"} if kind == "npm" else {})
+        for result in ({}, {"GHSA-other": "high"}, {"GHSA-one": "medium"}):
+            with self.assertRaisesRegex(ValueError, "Review advisory changes"):
+                compare(rows, lambda kind, spec: result if kind == "npm" else {})
+        with self.assertRaisesRegex(ValueError, "setup-dotnet"):
+            compare(rows, lambda kind, spec: {"GHSA-one": "high"})
+
+    @patch("verify_r01_setup.urllib.request.urlopen")
+    def test_pagination_and_withdrawals(self, request):
+        import json
+        withdrawn = {"withdrawn_at": "2026-01-01"}
+        current = dict(withdrawn_at=None, severity="low", ghsa_id="GHSA-two",
+                       vulnerabilities=[dict(package=dict(name="@org/pkg", ecosystem="npm"))])
+        request.side_effect = [io.BytesIO(json.dumps(records).encode())
+                               for records in ([withdrawn] * 100, [current])]
+        self.assertEqual(lookup("npm", "@org/pkg@1.0.0"), {"GHSA-two": "low"})
+        self.assertIn("page=2", request.call_args.args[0])
+        self.assertIn("affects=%40org%2Fpkg%401.0.0", request.call_args.args[0])
+
+    @patch("verify_r01_setup.urllib.request.urlopen")
+    def test_api_errors_do_not_clear_findings(self, request):
+        request.return_value = io.BytesIO(b'{"message":"rate limited"}')
+        with self.assertRaisesRegex(ValueError, "Unexpected GitHub response"):
+            lookup("npm", "fixture@1")
 
 
 if __name__ == "__main__":
