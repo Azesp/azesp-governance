@@ -33,12 +33,14 @@ def validate(record, head, base, expected_pr, require_accepted=False):
     require(isinstance(record["findings"], list), "Missing findings")
     ids = set()
     for finding in record["findings"]:
-        require(type(finding["blocking"]) is bool, "Invalid blocking flag")
+        require(isinstance(finding, dict), "Invalid finding")
+        require(type(finding.get("blocking")) is bool, "Invalid blocking flag")
+        require(nonempty(finding.get("id")), "Missing finding ID")
         require(finding["id"] not in ids, "Duplicate finding")
         ids.add(finding["id"])
-        require(finding["severity"] in ("critical", "high", "medium", "low"), "Invalid severity")
+        require(finding.get("severity") in ("critical", "high", "medium", "low"), "Invalid severity")
         for key in ("id", "location", "impact", "correction", "verification"):
-            require(nonempty(finding[key]), "Incomplete finding")
+            require(nonempty(finding.get(key)), "Incomplete finding")
     unresolved = any(x['status'] in ('fail', 'unverified') for x in record['checklist'].values())
     blocking = any(x['blocking'] for x in record['findings'])
     require(disposition != 'accepted' or not (unresolved or blocking), 'Unresolved acceptance evidence')
