@@ -301,8 +301,8 @@ def live_snapshot(registry, mapping, fetch):
             source = (head["repo"] or {}).get("full_name")
             pulls[key] = dict(evidence, headSha=head["sha"], branch=head["ref"],
                               headRepository=source, deferred=False)
-            fixture = {"Azesp/factory-sandbox#45": ("chatgpt/174-positive-fixture-v2", "5d92ed409a45ad189f00fc5d61a76a7dfadc28d4")}.get(key)
-            if fixture and source == repo and (head["ref"], head["sha"]) == fixture:
+            fixture = registry.get("disposablePullRequests", {}).get(key)
+            if fixture and source == repo and fixture["disposition"] == "never-merge" and (head["ref"], head["sha"]) == (fixture["branch"], fixture["headSha"]):
                 pulls[key]["disposable"] = True
             # A changed, deleted or forked source must be reconciled again.
             approval = registry.get("deferredPullRequests", {}).get(key)
@@ -567,6 +567,7 @@ if __name__ == "__main__":
             candidates, conflicts = reconcile(candidates, snapshot)
             evidence = dict(live=snapshot, needsReview=conflicts,
                             reviewCandidates=review_candidates(snapshot),
+                            disposableFixtures=[dict(pr=k, **v) for k,v in snapshot["pullRequests"].items() if v.get("disposable")],
                             analysisCandidates=analysis_candidates(reviews, snapshot),
                             roadmapDispatch=roadmap_dispatch(json.loads((planning / "goodlooks-execution-dag.json").read_text()), mapping, snapshot))
         print(json.dumps({
