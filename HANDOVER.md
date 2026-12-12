@@ -1,6 +1,11 @@
 # Current handover
 
 ## Active checkpoint — authoritative continuation
+For [#138](https://github.com/Azesp/azesp-governance/issues/138), rerun `python3 scripts/select-resume-tasks.py --live` with authenticated gh. Reconcile visible repositories with the catalogue, verify #90 decision 7645285690 and inspect open PR heads, reviews and assignments. Check [DevOps #74](https://github.com/Azesp/devops/pull/74) and [Templates #35](https://github.com/Azesp/templates/pull/35) independently. The output contains issue text and must stay private. Review flags require inspection. They do not grant or revoke writer authority.
+
+[DevOps #73](https://github.com/Azesp/devops/pull/73) merged for isolated validation only. Production adoption and other R01 actions remain gated. Governance #152 and #153 merged and the local knowledge check passed.
+
+## Historical replay checkpoint
 PR #152 review response · Codex · R01-suitability-setup-dotnet. Re-review the exact head and CI in [#152](https://github.com/Azesp/azesp-governance/pull/152). The retained [reviewer workflow](.github/workflows/r01-clean-replay.yml) and script require npm 11.19.1. Independent replay and approval remain with the reviewer and owner.
 
 For [#90](https://github.com/Azesp/azesp-governance/issues/90), use the [preparation review](planning/assessments/RESUME-PREPARATION.md) with the selector's readOnlyPreparation output. Check for changed decisions before additional work. These four local tasks remain unclaimed and gated. No product writer was assigned.
