@@ -3,6 +3,7 @@ on:
   pull_request:
     paths: &inputs
       - .github/workflows/r01-module-tests.yml
+      - scripts/replay_r01_setup.py
       - scripts/r01_modules.py
       - scripts/verify_r01_setup.py
       - scripts/test-r01-modules.py
