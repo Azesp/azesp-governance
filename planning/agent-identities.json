@@ -9,7 +9,7 @@
         "author",
         "technical-reviewer"
       ],
-      "proposedName": "azesp-codex",
+      "proposedName": "azasp-codex",
       "appId": null,
       "installationId": null,
       "permissions": {
@@ -20,12 +20,12 @@
       "nativeApprovalAuthorized": false
     },
     {
-      "agent": "kiro",
+      "agent": "chatgpt",
       "roles": [
         "author",
         "technical-reviewer"
       ],
-      "proposedName": "azesp-kiro",
+      "proposedName": "azasp-chatgpt",
       "appId": null,
       "installationId": null,
       "permissions": {
@@ -37,5 +37,6 @@
     }
   ],
   "productionAuthorized": false,
-  "mergeAuthorized": false
+  "mergeAuthorized": false,
+  "ownerPrincipal": "azasp"
 }
