@@ -13,5 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - run: python3 scripts/select-resume-tasks.py --test
+      - run: test "$(python3 scripts/select-resume-tasks.py --branch codex 90 example-task)" = codex/90-example-task
       - run: python3 scripts/select-resume-tasks.py
       - run: python3 scripts/validate-roadmap-issue-map.py --test
