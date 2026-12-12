@@ -226,6 +226,13 @@
       "issue": "Azesp/devops#71",
       "priority": "p2",
       "mappingState": "mapped"
+    },
+    {
+      "id": "R01D",
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#90",
+      "priority": "p0",
+      "mappingState": "mapped"
     }
   ]
 }
