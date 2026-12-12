@@ -97,3 +97,5 @@ The [architecture](ARCHITECTURE.md) and [decisions](DECISIONS.md) now cover the 
 
 ## Live Resume discovery (#138)
 The selector now collects open issues, related closed roadmap and registry issues, comments with attribution, and open PR heads. It separates possible conflicts from independent candidates without changing any task state. Use [the active handover](HANDOVER.md) for verification.
+
+PR #155 review fixes retain deferred PR evidence while separating unrelated candidates. Live discovery includes branch SHAs and PR head repository identity. A snapshot is advisory and requires independent writer checks before every write.

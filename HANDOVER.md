@@ -54,3 +54,6 @@ Read planning/GOODLOOKS-OWNER-DECISIONS.md before continuing. Next: reconcile #6
 
 ## Governance documentation review for [#90](https://github.com/Azesp/azesp-governance/issues/90)
 From a clean checkout, follow [README](README.md) to the [architecture](ARCHITECTURE.md), run both offline checks there and compare the [decision record](DECISIONS.md) with its sources. Verify again on merged main before recording local acceptance. Keep the active delivery checkpoint above in effect.
+
+## #155 review verification
+Inspect the private live snapshot for branch-only claims and PR source repositories. Independently confirm both against GitHub and #90 before writing. Only the two owner-deferred PR identities recorded in the registry are excluded from unrelated PR conflicts. The digest is SHA-256 of UTF-8 Python default JSON serialization of the array [PR key, source repository, branch, head SHA]. Never refresh it without verified owner disposition. Changed or inaccessible heads retain the conflict. Keep governance #52 and private acceptance #125 gated. The selector aborts on repeated pages, a full 100th page or a 30-second gh timeout. Retry or complete verified paginated reads separately.
