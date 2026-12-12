@@ -1,0 +1,22 @@
+name: R01D isolated SDK evidence
+on:
+  pull_request:
+    paths: ['scripts/check-r01d-sdk.py', '.github/workflows/r01d-sdk.yml', 'planning/assessments/R01D-SDK.md']
+permissions: {}
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Verify archive, notices and local pack
+        shell: bash
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          curl -fsS --retry 2 --max-time 30 --proto '=https' \
+            "https://raw.githubusercontent.com/Azesp/azesp-governance/$HEAD_SHA/scripts/check-r01d-sdk.py" -o check.py
+          curl -fsS --retry 2 --max-time 120 --proto '=https' \
+            https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz -o sdk.tar.gz
+          python3 -B check.py sdk.tar.gz
