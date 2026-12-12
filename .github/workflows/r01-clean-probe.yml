@@ -1,0 +1,20 @@
+name: Isolated R01 upstream replay
+on:
+  pull_request:
+    paths: ['.github/workflows/r01-clean-probe.yml', 'scripts/replay_r01_setup.py']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Rebuild setup and cache-save from public sources
+        run: |
+          node24=$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin/node' | sort -V | tail -1)
+          test -x "$node24"
+          export PATH="$(dirname "$node24"):$PATH"
+          python3 -B scripts/replay_r01_setup.py
