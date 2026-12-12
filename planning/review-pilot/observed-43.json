@@ -1,0 +1,139 @@
+{
+  "active": false,
+  "classification": "observed only; not authorized policy",
+  "runs": [
+    {
+      "id": 49009082693,
+      "workflowId": 449183374,
+      "path": ".github/workflows/security-acceptance.yml",
+      "event": "pull_request",
+      "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+      "referencedWorkflows": [
+        {
+          "path": "Azesp/devops/.github/workflows/secret-scan.yml@bed280c73dca0243533b909eddfb7c246b55b7ec",
+          "sha": "bed280c73dca0243533b909eddfb7c246b55b7ec"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/consolidated-report.yml@bed280c73dca0243533b909eddfb7c246b55b7ec",
+          "sha": "bed280c73dca0243533b909eddfb7c246b55b7ec"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/sast.yml@bed280c73dca0243533b909eddfb7c246b55b7ec",
+          "sha": "bed280c73dca0243533b909eddfb7c246b55b7ec"
+        }
+      ]
+    },
+    {
+      "id": 49009082656,
+      "workflowId": 448746577,
+      "path": ".github/workflows/sandbox-quality.yml",
+      "event": "pull_request",
+      "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+      "referencedWorkflows": [
+        {
+          "path": "Azesp/azesp-governance/.github/workflows/project-knowledge.yml@f65ed045cf723c2a12a3e31f892d94289cef93b8",
+          "sha": "f65ed045cf723c2a12a3e31f892d94289cef93b8"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/dotnet-coverage.yml@f168baa1eb4cbe196dab2c9c6fddeeb79c112d48",
+          "sha": "f168baa1eb4cbe196dab2c9c6fddeeb79c112d48"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/dotnet-sbom.yml@f168baa1eb4cbe196dab2c9c6fddeeb79c112d48",
+          "sha": "f168baa1eb4cbe196dab2c9c6fddeeb79c112d48"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/consolidated-report.yml@9985a028e175469cb470a7a9d2e557fefdd6c28c",
+          "sha": "9985a028e175469cb470a7a9d2e557fefdd6c28c"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/dotnet-quality.yml@f168baa1eb4cbe196dab2c9c6fddeeb79c112d48",
+          "sha": "f168baa1eb4cbe196dab2c9c6fddeeb79c112d48"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/dotnet-security.yml@f168baa1eb4cbe196dab2c9c6fddeeb79c112d48",
+          "sha": "f168baa1eb4cbe196dab2c9c6fddeeb79c112d48"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/dotnet-build.yml@4e62e1abbe9a12c8eb9c676b9af3225c3a4e270e",
+          "sha": "4e62e1abbe9a12c8eb9c676b9af3225c3a4e270e"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/dotnet-build-test.yml@f168baa1eb4cbe196dab2c9c6fddeeb79c112d48",
+          "sha": "f168baa1eb4cbe196dab2c9c6fddeeb79c112d48"
+        }
+      ]
+    },
+    {
+      "id": 49009082560,
+      "workflowId": 449992377,
+      "path": ".github/workflows/project-knowledge.yml",
+      "event": "pull_request",
+      "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+      "referencedWorkflows": [
+        {
+          "path": "Azesp/devops/.github/workflows/consolidated-report.yml@9985a028e175469cb470a7a9d2e557fefdd6c28c",
+          "sha": "9985a028e175469cb470a7a9d2e557fefdd6c28c"
+        },
+        {
+          "path": "Azesp/azesp-governance/.github/workflows/project-knowledge.yml@f65ed045cf723c2a12a3e31f892d94289cef93b8",
+          "sha": "f65ed045cf723c2a12a3e31f892d94289cef93b8"
+        }
+      ]
+    },
+    {
+      "id": 49009075754,
+      "workflowId": 449992377,
+      "path": ".github/workflows/project-knowledge.yml",
+      "event": "push",
+      "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+      "referencedWorkflows": [
+        {
+          "path": "Azesp/azesp-governance/.github/workflows/project-knowledge.yml@f65ed045cf723c2a12a3e31f892d94289cef93b8",
+          "sha": "f65ed045cf723c2a12a3e31f892d94289cef93b8"
+        },
+        {
+          "path": "Azesp/devops/.github/workflows/consolidated-report.yml@9985a028e175469cb470a7a9d2e557fefdd6c28c",
+          "sha": "9985a028e175469cb470a7a9d2e557fefdd6c28c"
+        }
+      ]
+    },
+    {
+      "id": 49009082569,
+      "workflowId": 447266059,
+      "path": ".github/workflows/dotnet-validation.yml",
+      "event": "pull_request",
+      "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+      "referencedWorkflows": [
+        {
+          "path": "Azesp/devops/.github/workflows/dotnet-build-test.yml@90440a98592dbc0fe36b152b6d3d9b8d51111978",
+          "sha": "90440a98592dbc0fe36b152b6d3d9b8d51111978"
+        }
+      ]
+    },
+    {
+      "id": 49009082023,
+      "workflowId": 450001024,
+      "path": ".github/workflows/factory-acceptance.yml",
+      "event": "pull_request",
+      "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+      "referencedWorkflows": []
+    },
+    {
+      "id": 49009081866,
+      "workflowId": 447743288,
+      "path": ".github/workflows/validate-negative-evidence.yml",
+      "event": "pull_request",
+      "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+      "referencedWorkflows": []
+    },
+    {
+      "id": 49009075560,
+      "workflowId": 450001024,
+      "path": ".github/workflows/factory-acceptance.yml",
+      "event": "push",
+      "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+      "referencedWorkflows": []
+    }
+  ]
+}
