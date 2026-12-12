@@ -91,3 +91,6 @@ Before any write, separately verify live branches (including claims without PRs)
 
 ## Available-agent analysis
 Read-only analysis candidates are agent-neutral. Do not wait for an inactive preferred agent. Before preparation writes, verify current #90 authority and record a nonoverlapping claim; do not take over active work. Analysis readiness is not implementation readiness. After each PR refresh live discovery and continue independent eligible work. No self approval or merge.
+
+## Isolated development readiness
+Owner decision #90 comment 7653991676 separates R01D from full R01. Individually approved tooling only; record exact scope and independent acceptance before isolated implementation. Local builds and packs are not publication. Full R01 remains mandatory for production CI adoption, package publication and releases. Preserve R02, API, provisioning and writer gates. Public disposable fork checkout permitted; disposable SQL Server/PostgreSQL integration only after provider suitability approval. Never treat an unverified gate as accepted.
