@@ -1,0 +1,33 @@
+name: Review provenance observation
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  checks: read
+  contents: read
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Azesp/azesp-governance'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Inspect fixed sandbox workflow and job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          repo=Azesp/factory-sandbox
+          gh api "repos/$repo/actions/runs/49004958139" > run.json
+          gh api "repos/$repo/actions/jobs/150730245716" > job.json
+          gh api "repos/$repo/check-runs/150730245716" > check.json
+          curl --fail --silent --show-error "https://raw.githubusercontent.com/Azesp/azesp-governance/$REVISION/scripts/review-workflow-provenance.py" -o provenance.py
+          python3 - <<'PY'
+          import json, runpy
+          run, job, check = [json.load(open(f + ".json")) for f in ("run", "job", "check")]
+          policy = dict(repository="Azesp/factory-sandbox", workflowId=448746577, path=".github/workflows/sandbox-quality.yml", event="pull_request", jobName="build / build", appId=15368)
+          print("Job fields:", sorted(job.keys()))
+          print("Referenced workflow count:", len(run.get("referenced_workflows", [])))
+          assert runpy.run_path("provenance.py")["verify"](check, run, job, policy, "467f266dbcbd82ec6234fb7b45d0fb2891ef1eb7")
+          print("Live identity correlation passed; no authorization")
+          PY
