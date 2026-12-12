@@ -3,7 +3,7 @@ Approved brand: Azesp (A to Z Enterprise Solution Provider). Organization and re
 - Organization: Azesp; repositories lowercase kebab-case without redundant brand prefix. Existing azesp-governance is retained.
 - Packages and namespaces: Azesp.<Capability>[.<Component>], PascalCase. Tool packages: Azesp.<Product>.Tool; core packages: Azesp.<Product>.Core.
 - Products: Azesp Schema (azschema), Azesp Probe (azprobe), Azesp Forge (azforge), Azesp Query (azquery).
-- Images: ghcr.io/azesp/<repository>:<version>; release tags vMAJOR.MINOR.PATCH; branches feature/<description>, fix/<description>, docs/<description>.
+- Images: ghcr.io/azesp/<repository>:<version>; release tags vMAJOR.MINOR.PATCH; new agent branches codex/<local-issue-id>-<slug> or chatgpt/<local-issue-id>-<slug>; human feature/, fix/, docs/ and dependency dependabot/ branches remain supported. Reuse existing active branches.
 - Public source repositories by default; artifact visibility is separately controlled. Cross-repository dependencies use versioned NuGet packages, not source references. Related projects within a repository may use project references.
 - Applicable CLI tools ship as .NET tools and Docker images; standalone binaries where compatible. Test actual packaged artifacts before release.
 - Do not embed source or secrets in restricted packages. Compiled assemblies can be decompiled; binary distribution is not absolute IP protection.
