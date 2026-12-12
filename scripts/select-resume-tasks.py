@@ -404,6 +404,17 @@ def test_snapshot():
     assert snapshot["issues"][repo+"#42"]["state"] == "closed"
     assert snapshot["pullRequests"][repo+"#91"]["headSha"] == "abc"
     assert repo+"#91" not in snapshot["issues"] and registry["tasks"][0]["state"] == "blocked"
+    fixture_key = repo+"#91"
+    registry["disposablePullRequests"] = {fixture_key: dict(branch="codex/90-branch", headSha="abc", disposition="never-merge")}
+    assert live_snapshot(registry, dict(tasks=[]), data.__getitem__)["pullRequests"][fixture_key]["disposable"]
+    for field, value in (("sha", "changed"), ("ref", "changed"), ("repo", None)):
+        head = data[f"repos/{repo}/pulls/91"]["head"]
+        old = head[field]
+        head[field] = value
+        assert not live_snapshot(registry, dict(tasks=[]), data.__getitem__)["pullRequests"][fixture_key].get("disposable")
+        head[field] = old
+    registry["disposablePullRequests"][fixture_key]["disposition"] = "ordinary"
+    assert not live_snapshot(registry, dict(tasks=[]), data.__getitem__)["pullRequests"][fixture_key].get("disposable")
     other = "Azesp/testops"
     snapshot["repositories"][other] = dict(repository, branches={})
     snapshot["issues"][other+"#11"] = issue(11)
