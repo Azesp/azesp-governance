@@ -3,6 +3,10 @@ Engineering foundation acceptance remains open. See MILESTONES.md for execution 
 
 Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-governance/pull/147). [R01-S02](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md#r01-s02--download-payload-applicability-refs-42-52) traces the candidate download transfer. Whole-action applicability and owner disposition remain open.
 
+## R03 synthetic validation under #141
+
+Following #158, the [pilot](scripts/r03-pilot/run.py) requires compiler and reflection rejection for nine invalid models in two alias orders. Independent review and API disposition remain open. IIdentifier stays local.
+
 ## R01 exact-bundle remediation checkpoint
 
 The [#152 replay](.github/workflows/r01-clean-replay.yml) checks npm 11.19.1 and supports reviewer dispatch. [Read-only preparation](planning/assessments/RESUME-PREPARATION.md) now appears separately from implementation candidates. Product assignments and prerequisites are unchanged.

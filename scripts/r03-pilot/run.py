@@ -37,12 +37,36 @@ def run(sdk, work):
     pair = 'BindingAlias("server"), BindingAlias("host")'
     if models.count(pair) != 1:
         raise ValueError("Expected two aliases for the reordering fixture")
+    (work / "negative").mkdir()
     for source in (models, models.replace(pair, ', '.join(reversed(pair.split(', '))))):
         (work / "Models.cs").write_text(source)
-        execute(base + ["-target:exe", "-out:Pilot.dll", "-analyzer:Generator.dll",
+        analyze = base + ["-target:library", "-analyzer:Generator.dll", "Attributes.cs", "Models.cs"]
+        rejected = subprocess.run(analyze + ["-out:Rejected.dll", "-generatedfilesout:negative",
+                                  HERE / "Rejected.cs"], cwd=work, env=env, timeout=45,
+                                  text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        expected = {
+            "Hidden": "R0301", "CaseHidden": "R0301",
+            "Unmarked": "R0302", "Restored": "R0302",
+            "CanonicalCollision": "R0303", "AliasCollision": "R0303",
+            "DuplicateAlias": "R0303", "SelfCollision": "R0303", "InvalidAlias": "R0304",
+        }
+        errors = re.findall(r"error (R03\d\d): Rejected (\w+)$", rejected.stdout, re.M)
+        if (rejected.returncode != 1 or len(rejected.stdout.splitlines()) != len(expected)
+                or sorted(errors) != sorted((code, name) for name, code in expected.items())
+                or (work / "Rejected.dll").exists() or any((work / "negative").rglob("*.cs"))):
+            raise RuntimeError("Unexpected negative compilation result\n" + rejected.stdout)
+
+        # Only the valid model may generate metadata. Include rejected types in the
+        # separate executable so reflection must independently reject them too.
+        generated = work / "positive"
+        generated.mkdir()
+        execute(analyze + ["-out:Valid.dll", "-generatedfilesout:positive"])
+        probe, = generated.rglob("Probe.g.cs")
+        execute(base + ["-target:exe", "-out:Pilot.dll", probe, HERE / "Rejected.cs",
                         "Abstract.cs", "Attributes.cs", "Models.cs",
                         HERE / "ContractProbe.cs", HERE / "IdentifierProbe.cs"])
         execute([host, work / "Pilot.dll"])
+        shutil.rmtree(generated)
 
 
 if __name__ == "__main__":
