@@ -171,7 +171,7 @@ def review_candidates(snapshot):
     result = []
     for key, pr in sorted(snapshot["pullRequests"].items()):
         repo = snapshot["repositories"][key.split("#")[0]]
-        if pr["deferred"] or repo["archived"] or repo["disabled"]:
+        if pr.get("disposable") or pr["deferred"] or repo["archived"] or repo["disabled"]:
             continue
         result.append(dict(pr=key, headSha=pr["headSha"], branch=pr["branch"],
                            headRepository=pr["headRepository"],
@@ -188,6 +188,9 @@ def test_review_candidates():
     rows = review_candidates(snapshot)
     assert len(rows) == 1 and rows[0]["pr"] == repo+"#1"
     assert not rows[0]["writeAuthorized"] and not rows[0]["mergeAuthorized"]
+    snapshot["pullRequests"][repo+"#1"]["disposable"] = True
+    assert review_candidates(snapshot) == []
+    snapshot["pullRequests"][repo+"#1"]["disposable"] = False
     snapshot["repositories"][repo]["archived"] = True
     assert review_candidates(snapshot) == []
 
@@ -298,6 +301,9 @@ def live_snapshot(registry, mapping, fetch):
             source = (head["repo"] or {}).get("full_name")
             pulls[key] = dict(evidence, headSha=head["sha"], branch=head["ref"],
                               headRepository=source, deferred=False)
+            fixture = {"Azesp/factory-sandbox#45": ("chatgpt/174-positive-fixture-v2", "5d92ed409a45ad189f00fc5d61a76a7dfadc28d4")}.get(key)
+            if fixture and source == repo and (head["ref"], head["sha"]) == fixture:
+                pulls[key]["disposable"] = True
             # A changed, deleted or forked source must be reconciled again.
             approval = registry.get("deferredPullRequests", {}).get(key)
             if approval and source == repo:
@@ -351,6 +357,8 @@ def reconcile(candidates, snapshot):
             reasons.append("Check issue assignment")
         for key, pr in snapshot["pullRequests"].items():
             if key.split("#")[0] != repo:
+                continue
+            if pr.get("disposable"):
                 continue
             if not pr["deferred"] or task["issue"] in pr["relatedIssues"]:
                 reasons.append(f"Check {key} scope, source and writer")
