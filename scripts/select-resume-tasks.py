@@ -89,6 +89,43 @@ def preparation_reviews(registry, mapping):
     return reviews
 
 
+def roadmap_dispatch(dag, mapping, snapshot):
+    """Full roadmap inventory; never infer acceptance from issue closure."""
+    rows = {row["id"]: row for row in mapping["tasks"]}
+    accepted = {t["id"] for t in dag["tasks"]
+                if t["state"] == "accepted" and t.get("evidence")}
+    result = []
+    for task in dag["tasks"]:
+        row = rows[task["id"]]
+        issue = row.get("issue")
+        missing = [dep for dep in task["dependsOn"] if dep not in accepted]
+        reasons = []
+        if row["mappingState"] != "mapped" or not issue:
+            reasons.append("Repository or issue not provisioned")
+        elif snapshot["issues"][issue]["state"] != "open":
+            reasons.append("Issue not open")
+        if missing:
+            reasons.append("Unaccepted prerequisites: " + ", ".join(missing))
+        if task["state"] != "pending":
+            reasons.append("No verified pending implementation state")
+        if task.get("approvalRequired"):
+            reasons.append("Verify explicit implementation approval")
+        result.append(dict(id=task["id"], issue=issue, reasons=reasons,
+                           readiness="needs-review" if reasons else "candidate",
+                           writeAuthorized=False))
+    return result
+
+def test_roadmap_dispatch():
+    dag = {"tasks":[dict(id="a", state="unverified", dependsOn=[], approvalRequired=True),
+                    dict(id="b", state="pending", dependsOn=["a"])]}
+    mapping = {"tasks":[dict(id="a", mappingState="mapped", issue="Azesp/x#1"),
+                        dict(id="b", mappingState="mapped", issue="Azesp/x#2")]}
+    snapshot = {"issues":{"Azesp/x#1":{"state":"closed"}, "Azesp/x#2":{"state":"open"}}}
+    rows = roadmap_dispatch(dag, mapping, snapshot)
+    assert all(row["readiness"] == "needs-review" and not row["writeAuthorized"] for row in rows)
+    dag["tasks"][0].update(state="accepted", evidence=["fixture"])
+    assert roadmap_dispatch(dag, mapping, snapshot)[1]["readiness"] == "candidate"
+
 def analysis_candidates(reviews, snapshot):
     """Read-only discovery, not a claim or permission to edit."""
     return [dict(item, readiness="analysis-ready", writeAuthorized=False)
@@ -429,6 +466,7 @@ if __name__ == "__main__":
         test()
         test_preparation()
         test_analysis_candidates()
+        test_roadmap_dispatch()
         from agent_claim import test as test_claim
         test_claim()
         test_live()
@@ -449,7 +487,8 @@ if __name__ == "__main__":
             snapshot = live_snapshot(data, mapping, fetch_live)
             candidates, conflicts = reconcile(candidates, snapshot)
             evidence = dict(live=snapshot, needsReview=conflicts,
-                            analysisCandidates=analysis_candidates(reviews, snapshot))
+                            analysisCandidates=analysis_candidates(reviews, snapshot),
+                            roadmapDispatch=roadmap_dispatch(json.loads((planning / "goodlooks-execution-dag.json").read_text()), mapping, snapshot))
         print(json.dumps({
             **evidence,
             "authorization": "candidate only; independently verify branch-only claims, PR head repository/ref/SHA, access, issue, approvals and writer before writes",
