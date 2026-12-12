@@ -13,7 +13,10 @@ def get(path):
         "Authorization": "Bearer " + os.environ["GH_TOKEN"],
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28"})
-    with urllib.request.urlopen(request, timeout=30) as response:
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            raise ValueError("Unexpected API redirect")
+    with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:
         if 'rel="next"' in response.headers.get("Link", ""):
             raise ValueError("Pagination unsupported: refusing partial evidence")
         return json.load(response)
@@ -27,7 +30,7 @@ def collect(number):
     comments = get(prefix + "/issues/" + number + "/comments?per_page=100")
     reviews = get(path + "/reviews?per_page=100")
     commits = get(path + "/commits?per_page=100")
-    checks = get(prefix + "/commits/" + pr["head"]["sha"] + "/check-runs?per_page=100")
+    checks = get(prefix + "/commits/" + pr["head"]["sha"] + "/check-runs?per_page=100&filter=all")
     records = []
     for comment in comments:
         body = comment.get("body") or ""
