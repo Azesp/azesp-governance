@@ -1,5 +1,7 @@
 # R01 action bundle suitability disposition
 
+For the current recommendation see [R01-S05](GOODLOOKS-R01-REBUILD.md). The reconstructed entry points supersede manifest-only coverage estimates below.
+
 Codex, user-directed organization-wide Resume, run ID unavailable. Reviewed [governance main `aa0419eaa4a45800146594313ddbcb1da5bf2228`](https://github.com/Azesp/azesp-governance/commit/aa0419eaa4a45800146594313ddbcb1da5bf2228) and [DevOps main `68b1c0c4b481e037238cd6eedd9645995c3da80d`](https://github.com/Azesp/devops/commit/68b1c0c4b481e037238cd6eedd9645995c3da80d) on 2026-12-11. Existing [SDK binary and action evidence](GOODLOOKS-R01-BINARY-AND-ACTION-EVIDENCE.md) applies. This disposition is proposed for owner review.
 
 ## R01-S01 — hold the assessed action candidates
@@ -108,9 +110,9 @@ The [lockfile](https://github.com/actions/download-artifact/blob/9000827ccba6bda
 
 For reproduction, compare [upstream parse](https://github.com/moxystudio/node-cross-spawn/blob/v7.0.6/lib/parse.js), [escaping](https://github.com/moxystudio/node-cross-spawn/blob/v7.0.6/lib/util/escape.js) and [error handling](https://github.com/moxystudio/node-cross-spawn/blob/v7.0.6/lib/enoent.js) with the shipped file. Search for function declarations named detectShebang, parseNonShell, escapeCommand, escapeArgument, hookChildProcess and verifyENOENT. None matched. The executable `.spawn(` call at 79928 resolves to Node's child_process import at 79085–79086. The other literal occurrence at 79787 is a comment.
 
-**Disposition:** keep open. Renaming or bundling can hide identifiers. Request an upstream build module inventory for this blob or a patched official release before clearing the match. Retain the licensing review even if runtime applicability is narrowed. No version or policy change.
+**Initial disposition before the [rebuild](GOODLOOKS-R01-REBUILD.md):** keep open. Renaming or bundling can hide identifiers. Request an upstream build module inventory for this blob or a patched official release before clearing the match. Retain the licensing review even if runtime applicability is narrowed. No version or policy change.
 
-## R01-S03 — release, runtime and notice decision for #42 and #52
+## R01-S04 — release, runtime and notice decision for #42 and #52
 
 Codex, interactive owner-directed Resume, run ID unavailable, 2026-12-12. Reviewed governance `74750d251a3f69c8f22028a3cd100d7dbcd1bf5a` following #148. Critical advisory scope. **Keep adoption blocked.** Request independent review of the scoped XML conclusion below. No exception or dependency change proposed.
 
@@ -137,7 +139,7 @@ Line references use the [R01-S02 blob](https://github.com/actions/download-artif
 
 **Proposed scope for independent review:** no identified XML parsing of artifact metadata or payload through these download paths. This static trace cannot exclude arbitrary module side effects or dynamically resolved calls. Keep the advisory open for other actions and unreviewed contexts. No runtime test or approval is inferred.
 
-**Module provenance blocker:** the download release script uses ncc. The tagged dist tree has only index.js and package.json. Neither a module map in dist nor an attached release inventory establishes whether cross-spawn from the production lockfile reached the blob. A string scan cannot resolve that question. Obtain a maintainer build inventory tied to blob e5fe2380 or reproduce that exact blob with module statistics before exclusion. Otherwise wait for a fixed official bundle. Retain the adopted findings and all other unresolved high/critical matches.
+**Initial module provenance gap (superseded by [R01-S05](GOODLOOKS-R01-REBUILD.md)):** the download release script uses ncc. The tagged dist tree has only index.js and package.json. Neither a module map in dist nor an attached release inventory establishes whether cross-spawn from the production lockfile reached the blob. A string scan cannot resolve that question. Obtain a maintainer build inventory tied to blob e5fe2380 or reproduce that exact blob with module statistics before exclusion. Otherwise wait for a fixed official bundle. Retain the adopted findings and all other unresolved high/critical matches.
 
 ### Proposed notice disposition for internal CI
 
@@ -147,10 +149,10 @@ The 24 other and six Blue Oak records were reviewed using their embedded terms. 
 | ---: | --- |
 | 20 | MIT-style grants permit commercial use with copyright and permission notices retained. Include both Node notices for readable-stream and string_decoder. Cover @actions/http-client across three actions, setup brace-expansion and balanced-match, download @isaacs/brace-expansion and @isaacs/balanced-match, fast-content-type-parse, mkdirp, traverse, color-convert, minimist and lodash. Lodash's CC0 carve-out applies to documentation examples. Vendor terms remain separate. |
 | 1 | ieee754 1.2.1 permits commercial use under BSD three-clause terms. Retain notices and disclaimer in source and binary documentation and avoid endorsement. |
-| 2 | @pkgjs/parseargs 0.11.0 and @protobuf-ts/runtime 2.11.1 carry Apache 2.0 terms. Commercial use permitted. Preserve license, attribution and applicable NOTICE material on distribution, mark changes and observe patent and trademark conditions. |
+| 2 | @pkgjs/parseargs 0.11.0 and @protobuf-ts/runtime 2.11.1 carry Apache 2.0 terms. The runtime additionally declares BSD-3-Clause. Preserve its embedded conditions and disclaimer and observe non-endorsement. Preserve license, attribution and applicable NOTICE material on distribution, mark changes and observe patent and trademark conditions. |
 | 6 | minimatch across three actions, including duplicate download records, plus path-scurry and jackspeak. [Blue Oak 1.0.0](https://blueoakcouncil.org/license/1.0.0) allows commercial use. Give every recipient the text or link for copies of any portion. Owner review required under the separate tool policy. |
-| 1 | package-json-from-dist 1.0.1 requires scope confirmation below. |
+| 1 | package-json-from-dist 1.0.1 was checked against the source tree in [R01-S05](GOODLOOKS-R01-REBUILD.md). |
 
-The [published archive](https://registry.npmjs.org/package-json-from-dist/-/package-json-from-dist-1.0.1.tgz) matched the [lockfile](https://github.com/actions/download-artifact/blob/9000827ccba6bdab643e8b6fd33ac0654aef8333/package-lock.json) SHA-512 integrity. Its package metadata states BlueOak-1.0.0. The [license](https://github.com/actions/download-artifact/blob/9000827ccba6bdab643e8b6fd33ac0654aef8333/.licenses/npm/package-json-from-dist.dep.yml) defers packages under src to their own terms. The archive has no separate src package license and its ESM source map references ../../src/index.ts. Ask the publisher or owner reviewer to confirm coverage of generated output and embedded sources before relying on the general grant.
+The [published archive](https://registry.npmjs.org/package-json-from-dist/-/package-json-from-dist-1.0.1.tgz) matched the [lockfile](https://github.com/actions/download-artifact/blob/9000827ccba6bdab643e8b6fd33ac0654aef8333/package-lock.json) SHA-512 integrity. Its package metadata states BlueOak-1.0.0. The [license](https://github.com/actions/download-artifact/blob/9000827ccba6bdab643e8b6fd33ac0654aef8333/.licenses/npm/package-json-from-dist.dep.yml) defers packages under src to their own terms. The archive has no separate src package license and its ESM source map references ../../src/index.ts. The subsequent source review and runtime exclusion are in R01-S05.
 
 **Handback:** the owner must review these proposed treatments, output isolation and outstanding terms under the [tool policy](../../standards/development-tool-licensing.md). Record reviewer and review dates only upon actual approval. Require independent review of the exact bundle, remaining advisory dispositions and compatibility evidence before adoption. Reopen investigation on new release, build evidence or license clarification.
