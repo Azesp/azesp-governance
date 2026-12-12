@@ -5,3 +5,5 @@ After independent acceptance and merge, dispatch Review pilot observation on mai
 Expected log: Observed repository/PR and exact head without authorization. Raw evidence is not uploaded or printed. Verify workflow revision and job conclusion. No status context is written. No branch rules change.
 
 Next stage: sandbox-local experimental status context, distinct from Independent Review, with trusted workflow provenance and negative tests. Production activation remains blocked on merge-time invalidation and trusted contributor attribution.
+
+Fixture: Azesp/factory-sandbox#40, draft, do not merge. Initial head 467f266dbcbd82ec6234fb7b45d0fb2891ef1eb7. Dispatch with pr_number=40 after workflow acceptance.
