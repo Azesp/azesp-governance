@@ -1,6 +1,9 @@
 # Current handover
 
 ## Active checkpoint — authoritative continuation
+R03 #141 · Codex preparation after #156. Read the [pilot and proposed rules](planning/architecture/R03-SHARED-CONTRACTS.md#review-cases-following-156) and [R00 source disposition](planning/assessments/R00-SOURCE-RECONCILIATION.md). Reproduce both steps in the [R03 workflow](.github/workflows/r03-contracts.yml). Reviewers should check rejection of lost sensitive markers, hidden properties and duplicate keys. Seek explicit disposition on deferring IIdentifier and coordinate relational placement through #88. No package or provider implementation, task acceptance or provisioning is implied.
+
+## Prior proposal checkpoint
 Codex owns R03 preparation under [#141](https://github.com/Azesp/azesp-governance/issues/141) and R01 suitability. Review the [proposed packages](planning/architecture/R03-SHARED-CONTRACTS.md) and the PR head CI. Reproduce with `python3 -B scripts/check-r03-contracts.py /path/to/verified-sdk-root` using the [isolated workflow](.github/workflows/r03-contracts.yml). ChatGPT retains R00 and independent review. Reconcile the relational package boundary with Kiro on #88 and leave the provider signatures and #61 DbOps work with Kiro. Follow [the assignment](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651303152) before any writes. No acceptance or provisioning from a green fixture.
 
 ## Prior discovery checkpoint

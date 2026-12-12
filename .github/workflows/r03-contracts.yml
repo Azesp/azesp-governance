@@ -4,6 +4,7 @@ on:
     paths: &inputs
       - 'planning/architecture/R03-SHARED-CONTRACTS.md'
       - 'scripts/check-r03-contracts.py'
+      - 'scripts/r03-pilot/**'
       - '.github/workflows/r03-contracts.yml'
   push:
     branches: [main]
@@ -18,7 +19,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Verify isolated compiler and check the proposed API
+      - name: Verify compiler, reference surfaces and synthetic consumer pilot
         shell: bash
         run: |
           set -euo pipefail
@@ -29,3 +30,4 @@ jobs:
           echo "04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af1433d569f95f3f30c88c6617c3bbc70f54eb8b4c4333a8b02bdb3ec80fb684dce54e2a37da5  $sdk/sdk.tar.gz" | sha512sum --check
           tar -xzf "$sdk/sdk.tar.gz" -C "$sdk"
           python3 -B scripts/check-r03-contracts.py "$sdk"
+          python3 -B scripts/r03-pilot/run.py "$sdk"

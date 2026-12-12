@@ -102,3 +102,6 @@ PR #155 review fixes retain deferred PR evidence while separating unrelated cand
 
 ## R03 contract preparation (#141)
 The [reference-only proposal](planning/architecture/R03-SHARED-CONTRACTS.md) tests two isolated surfaces, three synthetic consumers and five compiler rejections. R00, owner API disposition and provisioning prerequisites remain open. No product implementation or package release.
+
+## R03 pilot after #156
+The [isolated examples](planning/architecture/R03-SHARED-CONTRACTS.md#isolated-evidence) compare generated and reflected metadata, input presence and default handling, and three identifier representations. The recovered R00 baseline is accepted. Shared API disposition, packed compatibility and provisioning remain gated.
