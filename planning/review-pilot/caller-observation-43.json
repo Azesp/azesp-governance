@@ -1,0 +1,43 @@
+{
+  "head": "614cc3753562a4684fdc9da2bbc64225d396e232",
+  "base": "d036d87db712bcfc658d0cc5e23762f712893788",
+  "classification": "observed only",
+  "callers": [
+    {
+      "path": ".github/workflows/security-acceptance.yml",
+      "headBlob": "5d551901317d47260eba4b556745a299a3f36753",
+      "baseBlob": "5d551901317d47260eba4b556745a299a3f36753",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/sandbox-quality.yml",
+      "headBlob": "e64f99256ddd086107d96df3fc51e4be731d5c23",
+      "baseBlob": "e64f99256ddd086107d96df3fc51e4be731d5c23",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/project-knowledge.yml",
+      "headBlob": "a3830552ac90be198fd9161f9a98829d95a40624",
+      "baseBlob": "a3830552ac90be198fd9161f9a98829d95a40624",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/dotnet-validation.yml",
+      "headBlob": "0c900054c694d6801edcb47a6b09ed9ccc27ceeb",
+      "baseBlob": "0c900054c694d6801edcb47a6b09ed9ccc27ceeb",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/factory-acceptance.yml",
+      "headBlob": "7c64dc4d7015e2e57abecae615c012afe1182270",
+      "baseBlob": "7c64dc4d7015e2e57abecae615c012afe1182270",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/validate-negative-evidence.yml",
+      "headBlob": "4ad41dafdff8986a96c09ce76556efdd321f5b35",
+      "baseBlob": "4ad41dafdff8986a96c09ce76556efdd321f5b35",
+      "identical": true
+    }
+  ]
+}
