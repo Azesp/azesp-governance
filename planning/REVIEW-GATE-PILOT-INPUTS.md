@@ -1,0 +1,11 @@
+# Pilot inputs
+
+Use only a disposable sandbox PR. Run from independently accepted governance code, not the PR checkout.
+
+Policy JSON shape: repository (Azesp/factory-sandbox), requiredChecks (array of name and numeric appId). Obtain names and IDs from actual pilot check runs and verify workflow provenance independently. An app ID alone does not identify a particular workflow. Do not use guessed IDs.
+
+Attestation JSON shape: pr, headSha, baseSha, attestedBy (azasp), contributors, commitShas. Obtain from the owner or an independently authorized trusted ledger, never from the reviewed PR itself. Shared login does not authenticate individual agents.
+
+Run: python3 scripts/run-review-gate.py PR_NUMBER TRUSTED_POLICY TRUSTED_ATTESTATION with a read-only GH_TOKEN supplied by the execution environment. Never paste tokens into PRs or logs.
+
+Expected output is preflight acceptance or rejection only. Do not publish Independent Review success or modify rulesets on this basis. Multiple check attempts currently reject conservatively; native reviews and multiple evidence records also reject. A separate pilot status publisher must not use the production context until enforcement acceptance is complete.
