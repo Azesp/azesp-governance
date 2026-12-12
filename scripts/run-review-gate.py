@@ -42,6 +42,17 @@ def live_provenance_preflight(number, policy, attestation):
         raise ValueError("Review snapshot changed during provenance collection")
     return provenance_preflight(snapshot, policy, attestation, evidence)
 
+def protected_preflight(number, revision):
+    """Candidate only; revision must be supplied by trusted protected execution."""
+    collect = load("collect-review-evidence.py", "collect")
+    snapshot = collect(number)
+    get = load("collect-review-evidence.py", "get")
+    policy, attestation = load("review-protected-inputs.py", "load_inputs")(get, revision, snapshot)
+    evidence = load("collect-review-evidence.py", "collect_provenance")(snapshot)
+    if collect(number) != snapshot:
+        raise ValueError("Review snapshot changed")
+    return provenance_preflight(snapshot, policy, attestation, evidence)
+
 if __name__ == "__main__":
     if len(sys.argv) != 4:
         raise SystemExit("Usage: run-review-gate.py PR_NUMBER TRUSTED_POLICY TRUSTED_ATTESTATION")
