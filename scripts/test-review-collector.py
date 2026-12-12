@@ -10,7 +10,7 @@ def run(changed=False, edited=False, moved=False):
     if edited: c["updated_at"]="y"
     latest=deepcopy(pr)
     if moved: latest["head"]["sha"]="c"*40
-    responses=iter([pr,[c],[],[],{"check_runs":[]},[] if changed else [c],latest])
+    responses=iter([pr,[c],[],[],{"check_runs":[]},[],[],{"check_runs":[]},[] if changed else [c],latest])
     collect.__globals__["get"]=lambda path: next(responses)
     return collect("1")
 assert run()["complete"] is False
