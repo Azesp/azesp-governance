@@ -25,3 +25,23 @@ def load_inputs(get, revision, snapshot):
     if any(attestation.get(k) != snapshot[k] for k in ("pr","headSha","baseSha")):
         raise ValueError("Stale attestation")
     return policy, attestation
+
+if __name__ == "__main__":
+    import base64
+    h,b = "a"*40,"b"*40
+    s = dict(pr="Azesp/factory-sandbox#40",headSha=h,baseSha=b)
+    policy = dict(active=True,repository="Azesp/factory-sandbox")
+    def get(path):
+        assert path.endswith("?ref="+h)
+        value = policy if "/policy.json?" in path else s
+        return dict(type="file",encoding="base64",content=base64.b64encode(json.dumps(value).encode()).decode())
+    assert load_inputs(get,h,s)==(policy,s)
+    for revision, snapshot in [("main",s),(h,dict(s,pr="Azesp/other#40"))]:
+        try: load_inputs(get,revision,snapshot)
+        except ValueError: continue
+        raise AssertionError("Invalid input accepted")
+    policy["active"]=False
+    try: load_inputs(get,h,s)
+    except ValueError: pass
+    else: raise AssertionError("Inactive policy accepted")
+    print("Protected input fixtures passed")
