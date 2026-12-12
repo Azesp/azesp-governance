@@ -5,6 +5,8 @@ Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-gov
 
 ## R01 native Git preparation under #42
 
+The #163 follow-up isolates every Git invocation with an environment allowlist and tests inherited Git config, askpass and token exclusion. Package verification checks installed files against local metadata. It cannot establish upstream trust by itself.
+
 The isolated [checkout pilot](.github/workflows/r01-native-checkout.yml) uses anonymous HTTPS on the public base repository. Same-repository and fork PRs target the event merge ref. Branch dispatch targets its event ref. Only an exact commit match permits detached checkout. Depth one, no tags, submodule recursion, LFS downloads, persisted remotes or tokens. Invalid refs and stale SHAs must fail before checkout. The pilot never executes fetched code. It does not cover private access, history-dependent builds or artifact transfer.
 
 The 2026-12-12 upstream release check still shows checkout v7.0.1, setup-dotnet v6.1.0, upload-artifact v7.0.2 and download-artifact v8.0.2. Retain the combined rollout hold and scoped setup exception. Native Git requires separate suitability review.
