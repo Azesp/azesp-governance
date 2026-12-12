@@ -35,6 +35,21 @@
       "id": "R10",
       "governanceIssue": 60,
       "remaining": "Check for DevOps #20 decisions on muted failures, rebasing and redaction. No runner implementation."
+    },
+    {
+      "id": "R00",
+      "governanceIssue": 126,
+      "remaining": "Recover historical source map and conflict disposition; no acceptance without owner."
+    },
+    {
+      "id": "R03",
+      "governanceIssue": 141,
+      "remaining": "Review shared contracts and pilot evidence; no provisioning."
+    },
+    {
+      "id": "R11",
+      "governanceIssue": 90,
+      "remaining": "Review Forge destination preflight and collision test design; no generation."
     }
   ],
   "tasks": [
