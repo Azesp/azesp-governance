@@ -3,6 +3,12 @@ Engineering foundation acceptance remains open. See MILESTONES.md for execution 
 
 Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-governance/pull/147). [R01-S02](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md#r01-s02--download-payload-applicability-refs-42-52) traces the candidate download transfer. Whole-action applicability and owner disposition remain open.
 
+## R01 native Git preparation under #42
+
+The isolated [checkout pilot](.github/workflows/r01-native-checkout.yml) uses anonymous HTTPS on the public base repository. Same-repository and fork PRs target the event merge ref. Branch dispatch targets its event ref. Only an exact commit match permits detached checkout. Depth one, no tags, submodule recursion, LFS downloads, persisted remotes or tokens. Invalid refs and stale SHAs must fail before checkout. The pilot never executes fetched code. It does not cover private access, history-dependent builds or artifact transfer.
+
+The 2026-12-12 upstream release check still shows checkout v7.0.1, setup-dotnet v6.1.0, upload-artifact v7.0.2 and download-artifact v8.0.2. Retain the combined rollout hold and scoped setup exception. Native Git requires separate suitability review.
+
 ## R03 synthetic validation under #141
 
 Following #158, the [pilot](scripts/r03-pilot/run.py) requires compiler and reflection rejection for nine invalid models in two alias orders. Independent review and API disposition remain open. IIdentifier stays local.
