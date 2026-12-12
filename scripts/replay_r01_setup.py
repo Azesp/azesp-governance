@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from r01_modules import ACTIONS, parse_integrity
+from r01_modules import ACTIONS, inspect, parse_integrity
 
 PIN = ACTIONS["setup-dotnet"][1]
 SCRIPTS = Path(__file__).resolve().parent
@@ -23,6 +23,56 @@ def validate_lock(lock):
         if (not record["resolved"].startswith("https://registry.npmjs.org/")
                 or parse_integrity(record["integrity"])[0] != "sha512"):
             raise ValueError(f"Unexpected dependency source at {path}")
+
+
+def compare_files(package, upstream, expected_count, version_pair=None):
+    """Require every published file to match, reporting the known version drift."""
+    files = [p for p in package.rglob("*") if p.is_file()]
+    if len(files) != expected_count:
+        raise ValueError(f"Unexpected file count in {package.name}")
+    for path in files:
+        relative = path.relative_to(package)
+        source = upstream / relative
+        if path.is_symlink() or source.is_symlink() or not source.is_file():
+            raise ValueError(f"Missing or linked source: {relative}")
+        original, published = source.read_bytes(), path.read_bytes()
+        if version_pair and relative == Path("package.json"):
+            old, new = version_pair
+            marker = f'"version": "{old}"'.encode()
+            if original.count(marker) != 1 or original.replace(
+                    marker, f'"version": "{new}"'.encode()) != published:
+                raise ValueError("Package version discrepancy changed. Reassess provenance.")
+            print(f"REVIEW REQUIRED: {package.name} source {old}, npm {new}", flush=True)
+        elif original != published:
+            raise ValueError(f"Source differs for {package.name}/{relative}")
+
+
+def check_sources(root, build, run):
+    for package, project, revision, folder, count, versions in (
+        ("@nodable/entities", "nodable/val-parsers",
+         "d2070d76a8ba07e6c7fa142caeb51ffd756e47eb", "Entity", 9, ("2.2.0", "3.0.0")),
+        ("xml-naming", "NaturalIntelligence/xml-naming",
+         "c0afc395948730bed124859d7fc7cccabe0aac8a", ".", 4, None),
+    ):
+        repo = root / project.split("/")[1]
+        run("git", "init", "-q", repo)
+        run("git", "fetch", "--depth=1", f"https://github.com/{project}.git", revision, cwd=repo)
+        run("git", "checkout", "--detach", revision, cwd=repo)
+        if "Permission is hereby granted" not in (repo / "LICENSE").read_text():
+            raise ValueError(f"Unexpected license at {project}@{revision}")
+        compare_files(build / "node_modules" / package, repo / folder, count, versions)
+        print(f"Compared {count} files for {package} against {revision}", flush=True)
+
+
+def attestation_coverage(report, emitted):
+    if report["invalid"] or report["missing"] or not isinstance(report["verified"], list):
+        raise ValueError("Missing or invalid npm signature evidence")
+    verified = set()
+    for record in report["verified"]:
+        if not record["attestations"] or not record["attestationBundles"]:
+            raise ValueError("Incomplete attestation evidence")
+        verified.add(record["name"] + "@" + record["version"])
+    return sorted(verified & emitted), sorted(emitted - verified)
 
 
 def replay(root, refresh):
@@ -51,12 +101,22 @@ def replay(root, refresh):
     run("tar", "-xf", root / "source.tar", cwd=build)
     validate_lock(json.loads((build / "package-lock.json").read_bytes()))
     run("npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", cwd=build)
+    check_sources(root, build, run)
     for entry, source in (("setup", "setup-dotnet"), ("cache-save", "cache-save")):
         run("node_modules/.bin/ncc", "build", f"src/{source}.ts", "-C",
             "-o", f"out/{entry}", "--stats-out", f"{entry}.json", cwd=build)
     run(sys.executable, "-B", SCRIPTS / "verify_r01_setup.py", root, "--cache",
         root / "cache/_cacache", *(["--refresh"] if refresh else []))
-    run("npm", "audit", "signatures", cwd=build)
+    report = json.loads(subprocess.check_output(
+        ["npm", "audit", "signatures", "--json", "--include-attestations"],
+        cwd=build, env=env))
+    builds = inspect(root, "setup-dotnet", PIN, ACTIONS["setup-dotnet"][2])
+    emitted = {spec for result in builds for spec in result["packages"]}
+    covered, absent = attestation_coverage(report, emitted)
+    print("npm verified attestation records across the build:", len(report["verified"]))
+    print("Emitted versions with npm attestation records:", len(covered), covered)
+    print("Emitted versions without npm attestation records:", len(absent), absent)
+    print("Evidence only. Publisher version discrepancy requires independent review.")
 
 
 if __name__ == "__main__":
