@@ -99,3 +99,6 @@ The [architecture](ARCHITECTURE.md) and [decisions](DECISIONS.md) now cover the 
 The selector now collects open issues, related closed roadmap and registry issues, comments with attribution, and open PR heads. It separates possible conflicts from independent candidates without changing any task state. Use [the active handover](HANDOVER.md) for verification.
 
 PR #155 review fixes retain deferred PR evidence while separating unrelated candidates. Live discovery includes branch SHAs and PR head repository identity. A snapshot is advisory and requires independent writer checks before every write.
+
+## R03 contract preparation (#141)
+The [reference-only proposal](planning/architecture/R03-SHARED-CONTRACTS.md) tests two isolated surfaces, three synthetic consumers and five compiler rejections. R00, owner API disposition and provisioning prerequisites remain open. No product implementation or package release.
