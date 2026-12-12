@@ -1,5 +1,7 @@
 # Current status
 Engineering foundation acceptance remains open. See MILESTONES.md for execution order and HANDOVER.md for next actions. Historical evidence below is chronological, not an active backlog; later verified decisions supersede earlier entries.
+R01D evidence is [ready for independent review](planning/assessments/R01D-SDK.md). Full R01 and all production pins remain unchanged.
+
 
 Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-governance/pull/147). [R01-S02](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md#r01-s02--download-payload-applicability-refs-42-52) traces the candidate download transfer. Whole-action applicability and owner disposition remain open.
 

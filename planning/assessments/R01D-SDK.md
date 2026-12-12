@@ -1,0 +1,13 @@
+# R01D Linux x64 tooling decision request
+
+Codex interactive review on 2026-12-12 at governance 4afe1bb. Run ID unavailable. [Owner scope](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7653991676). Independent acceptance pending.
+
+**Requested scope.** Permit only the official .NET SDK 10.0.405 Linux x64 archive, bundled Roslyn compiler and framework 10.0.16 for isolated synthetic builds, local tests and disposable dependency-free packs. Require a fresh verified extraction and an empty local source. No package feeds, external analyzers, provider adoption, production CI, distribution, publication or release. This request excludes checkout tooling and artifact actions. Other gates still apply.
+
+**Identity and rights.** [Pinned release metadata and archive hashes](GOODLOOKS-R01-BINARY-AND-ACTION-EVIDENCE.md#sdk-binary) match the [verifier](../../scripts/check-r01d-sdk.py). The archive's MIT license allows commercial internal use. Retain copyright and permission notices. Preserve ThirdPartyNotices.txt and review component-specific terms before any redistribution. The verifier checks both files by SHA-256. No rights to other packages are inferred.
+
+**Security review.** On 2026-12-12 the [Microsoft 10.0 channel](https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json) listed active support, latest SDK 10.0.405 and release 10.0.16 dated December 8. Its security release entry lists 23 CVEs. This establishes patch currency for the channel only. The [release notes](https://github.com/dotnet/core/tree/main/release-notes/10.0) and current advisories must be reevaluated before approval and on any new advisory, servicing release or digest drift. Stop use on mismatch. No exception requested.
+
+**Replay.** With Python 3.11+ and GNU tar, run `python3 -B scripts/check-r01d-sdk.py /path/to/dotnet-sdk-10.0.405-linux-x64.tar.gz`. The local run rejected corrupt bytes, verified a fresh extraction, restored from an empty local feed and packed one net10.0 assembly with no dependency entries. The temporary working tree is removed on exit. The [workflow](../../.github/workflows/r01d-sdk.yml) downloads the script and SDK over HTTPS. The pack step uses no remote package source. Network isolation of the runner is not asserted.
+
+**Disposition.** An independent reviewer should record the reviewed head, replay outcome, approved scope and reassessment conditions on #90. Keep the gate unverified until then. The separate public fork trial requires a fork-capable identity. GitHub returned 403 to the integration on the create-fork request. Existing PR and manual checkout evidence cannot substitute for a fork event.
