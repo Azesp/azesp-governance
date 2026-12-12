@@ -48,6 +48,31 @@ def verify(check, run, job, policy, head):
     except (KeyError, TypeError):
         return False
 
+def verify_required_workflows(evidence, policies, head):
+    """Offline candidate: require exactly one verified job per trusted policy."""
+    try:
+        if not isinstance(policies, list) or not policies or not isinstance(evidence, list):
+            return False
+        seen = set()
+        for policy in policies:
+            key = (policy["workflowId"], policy["path"], policy["jobName"])
+            if key in seen:
+                return False
+            seen.add(key)
+            matches = [e for e in evidence if
+                       e["run"]["workflow_id"] == policy["workflowId"]
+                       and e["job"]["name"] == policy["jobName"]]
+            if len(matches) != 1:
+                return False
+            e = matches[0]
+            if not verify(e["check"], e["run"], e["job"], policy, head):
+                return False
+            if not trusted_references(e["run"], policy):
+                return False
+        return True
+    except (KeyError, TypeError, ValueError):
+        return False
+
 if __name__ == "__main__":
     from copy import deepcopy
     repo = "Azesp/factory-sandbox"
@@ -72,3 +97,16 @@ if __name__ == "__main__":
     assert not trusted_references({}, dict(referencedWorkflows=[]))
     assert not trusted_references(dict(referenced_workflows=[dict(ref, sha="main")]), dict(referencedWorkflows=[ref]))
     print("Offline workflow provenance and reference fixtures passed")
+
+    run["referenced_workflows"] = [ref]
+    policy["referencedWorkflows"] = [ref]
+    evidence = dict(run=run, job=job, check=check)
+    assert verify_required_workflows([evidence], [policy], head)
+    assert not verify_required_workflows([evidence,evidence], [policy], head)
+    assert not verify_required_workflows([evidence], [policy,policy], head)
+    assert not verify_required_workflows([], [policy], head)
+    assert not verify_required_workflows([evidence], [dict(policy, referencedWorkflows=[])], head)
+    other = deepcopy(evidence)
+    other["run"]["workflow_id"] = 57
+    assert verify_required_workflows([evidence,other], [policy], head)
+    print("Required workflow policy fixtures passed")
