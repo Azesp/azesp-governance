@@ -42,3 +42,6 @@ See [all eleven proposed dispositions](planning/assessments/GOODLOOKS-FINDINGS-D
 
 ## Owner decision checkpoint
 Read planning/GOODLOOKS-OWNER-DECISIONS.md before continuing. Next: reconcile #6/#42/#52/#90 and exact IDataSource contract; no provisioning or product implementation yet.
+
+## Governance documentation review for [#90](https://github.com/Azesp/azesp-governance/issues/90)
+From a clean checkout, follow [README](README.md) to the [architecture](ARCHITECTURE.md), run both offline checks there and compare the [decision record](DECISIONS.md) with its sources. Verify again on merged main before recording local acceptance. Keep the active delivery checkpoint above in effect.

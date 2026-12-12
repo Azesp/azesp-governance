@@ -87,3 +87,6 @@ Public generic baseline and protected merge gate verified; see governance #90. V
 
 ## Owner decision checkpoint
 Owner architecture direction recorded in planning/GOODLOOKS-OWNER-DECISIONS.md; final contracts, foundation evidence and combined CI pending.
+
+## Governance knowledge for [#90](https://github.com/Azesp/azesp-governance/issues/90)
+The [architecture](ARCHITECTURE.md) and [decisions](DECISIONS.md) now cover the two missing root documents. This resolves the local file gap only. Organization-wide rollout remains tracked separately in #90.
