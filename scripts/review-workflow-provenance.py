@@ -129,6 +129,10 @@ if __name__ == "__main__":
 
     push = deepcopy(evidence)
     push["run"]["event"] = "push"
+    push["run"]["id"] = 13
+    push["job"]["run_id"] = 13
+    push["job"]["id"] = push["check"]["id"] = 35
+    push["job"]["html_url"] = push["check"]["details_url"] = f"https://github.com/{repo}/actions/runs/13/job/35"
     assert verify_required_workflows([evidence,push], [policy], head)
     assert verify_required_workflows([evidence,push], [policy,dict(policy,event="push")], head)
 
