@@ -26,7 +26,8 @@ def preflight(snapshot, policy, attestation):
 
 def provenance_preflight(snapshot, policy, attestation, evidence):
     """Additional offline gate; does not replace the existing live preflight."""
-    preflight(snapshot, policy, attestation)
+    if not preflight(snapshot, policy, attestation):
+        raise ValueError("Review not accepted")
     if not load("review-workflow-provenance.py", "verify_required_workflows")(
             evidence, policy["requiredWorkflows"], snapshot["headSha"]):
         raise ValueError("Required workflow provenance not accepted")
