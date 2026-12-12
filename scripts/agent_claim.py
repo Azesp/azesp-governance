@@ -57,6 +57,7 @@ def test_release():
 
 def test():
     test_release()
+    test_git_lease()
 
     from concurrent.futures import ThreadPoolExecutor
     from threading import Lock
@@ -93,6 +94,52 @@ def test():
         assert len(calls) == 1
     else:
         raise AssertionError("Ambiguous claim accepted")
+
+
+def test_git_lease():
+    """Real disposable Git refs; REST adapter remains simulated."""
+    from tempfile import TemporaryDirectory
+    from pathlib import Path
+    from concurrent.futures import ThreadPoolExecutor
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        remote = root / "remote.git"
+        def git(*args, check=True):
+            return subprocess.run(["git", *map(str, args)], cwd=root,
+                                  check=check, capture_output=True, text=True, timeout=30)
+        git("init", "--bare", remote)
+        git("init")
+        git("config", "user.name", "Fixture")
+        git("config", "user.email", "fixture@example.invalid")
+        git("commit", "--allow-empty", "-m", "first")
+        first = git("rev-parse", "HEAD").stdout.strip()
+        git("commit", "--allow-empty", "-m", "second")
+        second = git("rev-parse", "HEAD").stdout.strip()
+        ref = "refs/heads/claims/1"
+        def attempt(sha):
+            return git("push", "--force-with-lease=" + ref + ":", remote,
+                       sha + ":" + ref, check=False).returncode == 0
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            assert sum(pool.map(attempt, [first, second])) == 1
+        def current():
+            return git("--git-dir", remote, "rev-parse", ref).stdout.strip()
+        winner = current()
+        loser = second if winner == first else first
+        def local_run(args, **kwargs):
+            assert args[-2] == "https://github.com/Azesp/fixture.git"
+            return git(*args[1:-2], remote, args[-1])
+        try:
+            release("Azesp/fixture", 1, loser, approved=True, run=local_run)
+        except subprocess.CalledProcessError:
+            pass
+        else:
+            raise AssertionError("Stale lease deleted claim")
+        assert current() == winner
+        release("Azesp/fixture", 1, winner, approved=True, run=local_run)
+        assert git("--git-dir", remote, "show-ref", "--verify", ref, check=False).returncode != 0
+        assert attempt(loser)
+        assert current() == loser
+
 
 if __name__ == "__main__":
     test()
