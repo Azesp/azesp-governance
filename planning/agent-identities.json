@@ -4,26 +4,36 @@
   "repository": "Azesp/factory-sandbox",
   "identities": [
     {
-      "role": "author",
-      "proposedName": "azesp-agent-author",
+      "agent": "codex",
+      "roles": [
+        "author",
+        "technical-reviewer"
+      ],
+      "proposedName": "azesp-codex",
       "appId": null,
       "installationId": null,
       "permissions": {
         "contents": "write",
         "pull_requests": "write",
         "metadata": "read"
-      }
+      },
+      "nativeApprovalAuthorized": false
     },
     {
-      "role": "reviewer",
-      "proposedName": "azesp-agent-reviewer",
+      "agent": "kiro",
+      "roles": [
+        "author",
+        "technical-reviewer"
+      ],
+      "proposedName": "azesp-kiro",
       "appId": null,
       "installationId": null,
       "permissions": {
-        "contents": "read",
+        "contents": "write",
         "pull_requests": "write",
         "metadata": "read"
-      }
+      },
+      "nativeApprovalAuthorized": false
     }
   ],
   "productionAuthorized": false,
