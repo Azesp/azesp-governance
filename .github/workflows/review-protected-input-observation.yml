@@ -1,0 +1,37 @@
+name: Review protected input observation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  checks: read
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Azesp/azesp-governance'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify inactive policy rejects explicitly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          for file in collect-review-evidence.py review-protected-inputs.py; do
+            curl --fail --silent --show-error "https://raw.githubusercontent.com/Azesp/azesp-governance/$REVISION/scripts/$file" -o "$file"
+          done
+          python3 - <<'PY'
+          import os, runpy
+          m = runpy.run_path("collect-review-evidence.py")
+          s = m["collect"]("40")
+          load = runpy.run_path("review-protected-inputs.py")["load_inputs"]
+          try:
+              load(m["get"], os.environ["REVISION"], s)
+          except ValueError as exc:
+              if str(exc) != "Inactive policy":
+                  raise
+              print("Protected inactive policy explicitly rejected; no authorization")
+          else:
+              raise AssertionError("Inactive policy accepted")
+          PY
