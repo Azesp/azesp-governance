@@ -1,9 +1,11 @@
 # Current status
 Engineering foundation acceptance remains open. See MILESTONES.md for execution order and HANDOVER.md for next actions. Historical evidence below is chronological, not an active backlog; later verified decisions supersede earlier entries.
 
+Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-governance/pull/147). [R01-S02](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md#r01-s02--download-payload-applicability-refs-42-52) traces the candidate download transfer. Whole-action applicability and owner disposition remain open.
+
 ## R01 exact-bundle remediation checkpoint
 
-The [suitability disposition](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md) now maps the critical advisory matches to exact candidate and adopted bundle manifests and their first fixed dependency versions. These are remediation targets for package versions; candidate pin selection, applicability review and R01 acceptance remain open. Sandbox #36 runs separately under its local tracker.
+The [suitability disposition](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md) now maps the critical advisory matches to exact candidate and adopted bundle manifests and their first fixed dependency versions. These are remediation targets for package versions; candidate pin selection, applicability review and R01 acceptance remain open.
 
 ## R01 action suitability and reporting fixture
 
