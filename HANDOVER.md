@@ -1,6 +1,10 @@
 # Current handover
 
 ## Active checkpoint — authoritative continuation
+PR #152 review response · Codex · R01-suitability-setup-dotnet. Re-review the exact head and CI in [#152](https://github.com/Azesp/azesp-governance/pull/152). The retained [reviewer workflow](.github/workflows/r01-clean-replay.yml) and script require npm 11.19.1. Independent replay and approval remain with the reviewer and owner.
+
+For [#90](https://github.com/Azesp/azesp-governance/issues/90), use the [preparation review](planning/assessments/RESUME-PREPARATION.md) with the selector's readOnlyPreparation output. Check for changed decisions before additional work. These four local tasks remain unclaimed and gated. No product writer was assigned.
+
 R01-suitability-setup-dotnet · Codex · Azesp/azesp-governance · #150 under #42 and #52. Review [PR #152](https://github.com/Azesp/azesp-governance/pull/152) and the [R01-S07 clean replay](planning/assessments/GOODLOOKS-R01-SETUP-DOTNET.md#r01-s07--clean-upstream-replay-for-150). Final head and checks are in the PR body. Two hosted builds matched. The @nodable/entities source version discrepancy still requires independent review and owner disposition. Follow the replay instructions before deciding. No adoption or approval. Keep Templates #33 gated and retain existing production pins.
 
 PR #151 merged at 52e3d4c. Post-merge [archive](https://github.com/Azesp/azesp-governance/actions/runs/48930606925), [roadmap](https://github.com/Azesp/azesp-governance/actions/runs/48930606921) and [reporting](https://github.com/Azesp/azesp-governance/actions/runs/48930606872) checks passed. The reviewer accepted verifier corrections and evidence only. Continue the open branch for actionable feedback. No self-merge.
