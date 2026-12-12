@@ -126,6 +126,46 @@ def test_roadmap_dispatch():
     dag["tasks"][0].update(state="accepted", evidence=["fixture"])
     assert roadmap_dispatch(dag, mapping, snapshot)[1]["readiness"] == "candidate"
 
+
+def test_continuation():
+    """Reconcile a fresh snapshot after each simulated PR, never authorize writes."""
+    repos = ["Azesp/devops", "Azesp/testops", "Azesp/forge"]
+    tasks = [dict(id=str(i), repository=r, issue=r+"#11", priority=i,
+                  dependsOn=[], state="pending") for i, r in enumerate(repos)]
+    snapshot = dict(repositories={r: dict(branches={}, archived=False, disabled=False) for r in repos},
+                    issues={t["issue"]: dict(state="open", assignees=[]) for t in tasks},
+                    pullRequests={})
+    for i, task in enumerate(tasks):
+        available, conflicts = reconcile(select(tasks), snapshot)
+        assert [t["id"] for t in available] == [str(j) for j in range(i, 3)]
+        assert len(conflicts) == i
+        repo = task["repository"]
+        snapshot["pullRequests"][repo+"#12"] = dict(deferred=False, relatedIssues=[task["issue"]])
+        snapshot["repositories"][repo]["branches"]["codex/11-fixture"] = "fixture"
+    assert not reconcile(select(tasks), snapshot)[0]
+    # A closed PR alone cannot accept a prerequisite or remove a branch claim.
+    snapshot["pullRequests"].pop(repos[0]+"#12")
+    assert not reconcile(select(tasks), snapshot)[0]
+    snapshot["repositories"][repos[0]]["branches"].clear()
+    snapshot["issues"][tasks[0]["issue"]]["state"] = "closed"
+    assert not reconcile(select(tasks), snapshot)[0]
+    dependent = dict(tasks[1], dependsOn=["0"])
+    assert dependent not in select([tasks[0], dependent, tasks[2]])
+
+def test_checked_in_roadmap():
+    planning = Path(__file__).resolve().parents[1] / "planning"
+    dag = json.loads((planning / "goodlooks-execution-dag.json").read_text())
+    mapping = json.loads((planning / "roadmap-issue-map.json").read_text())
+    assert len({t["id"] for t in dag["tasks"]}) == len(dag["tasks"])
+    assert {t["id"] for t in dag["tasks"]} == {t["id"] for t in mapping["tasks"]}
+    snapshot = dict(issues={t["issue"]: dict(state="open") for t in mapping["tasks"] if t["issue"]})
+    rows = roadmap_dispatch(dag, mapping, snapshot)
+    assert len(rows) == len(dag["tasks"])
+    assert all(not row["writeAuthorized"] for row in rows)
+    for row in rows:
+        if not row["issue"]:
+            assert row["readiness"] == "needs-review"
+
 def analysis_candidates(reviews, snapshot):
     """Read-only discovery, not a claim or permission to edit."""
     return [dict(item, readiness="analysis-ready", writeAuthorized=False)
@@ -467,6 +507,8 @@ if __name__ == "__main__":
         test_preparation()
         test_analysis_candidates()
         test_roadmap_dispatch()
+        test_continuation()
+        test_checked_in_roadmap()
         from agent_claim import test as test_claim
         test_claim()
         test_live()
