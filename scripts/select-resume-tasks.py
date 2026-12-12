@@ -533,6 +533,8 @@ if __name__ == "__main__":
         test_preparation()
         test_analysis_candidates()
         test_review_candidates()
+        import runpy
+        runpy.run_path(str(Path(__file__).with_name("validate-review-evidence.py")))["test"]()
         test_roadmap_dispatch()
         test_continuation()
         test_checked_in_roadmap()
