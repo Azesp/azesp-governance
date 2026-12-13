@@ -25,11 +25,21 @@ jobs:
           python3 - <<'PY'
           import runpy
           m = runpy.run_path("collect-review-evidence.py")
-          s = m["collect"]("40")
-          assert s["headSha"] == "467f266dbcbd82ec6234fb7b45d0fb2891ef1eb7"
+          s = m["collect"]("45")
+          assert s["headSha"] == "4b8d6e7711898203669f1b6958e312f20199054b"
+          assert s["baseSha"] == "5a9c591eb838e0410edb71a6144d1956a35fbcf1"
+          assert s["open"]
           e = m["collect_provenance"](s)
+          assert len(e) == 19
+          for row in e:
+              check, run, job = row["check"], row["run"], row["job"]
+              assert job["id"] == check["id"] and job["run_id"] == run["id"]
+              assert job["head_sha"] == run["head_sha"] == s["headSha"]
+              assert job["run_attempt"] == run["run_attempt"]
+              assert job["conclusion"] == run["conclusion"] == check["conclusion"] == "success"
+              print("Verified job", job["id"], "run", run["id"], "attempt", run["run_attempt"])
           assert len(e) == sum(c["app"]["id"] == 15368 for c in s["observedChecks"]["check_runs"])
-          assert e and m["collect"]("40") == s
+          assert e and m["collect"]("45") == s
           assert s["complete"] is False
           print("Stable Actions evidence collected:", len(e), "jobs; no authorization")
           PY
