@@ -99,3 +99,5 @@ Codex interactive, issue #184. Reject unsupported SLNX attributes, nested projec
 #194 registers the pending provider evidence and reconciles Sandbox #50 at b2e6582. See planning/providers/README.md. DevOps #78 may test independently. Adoption is blocked on both reviews and explicit clearance.
 
 Governance #195 tracks DevOps #79 at dc0f56a. Its policy job passed 10 provider and 3 license tests. Reconcile the governance PR tip via #90 to avoid a self-referential head SHA. No adoption before independent acceptance.
+
+#194 review follow-up separates structure and expiry and adds offline sibling verification. Record #195 acceptance only after merge and main verification via #90. Preserve #174 partition.

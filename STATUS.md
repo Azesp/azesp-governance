@@ -141,3 +141,5 @@ All eight rollout deliveries merged independently. Verified 31 successful push w
 #184 continuation requires an open, explicitly unmerged PR even with an intact branch and exact tip. Discovery rejects inconsistent snapshots. No write authorization. Sandbox #50 at 38f14c60b40a068cde11cb38f60417020e62166e adds offline provider evidence only. Both providers retained pending independent terms, security and runner review per #90.
 
 #194 registers the pending provider evidence and reconciles Sandbox #50 at b2e6582. See planning/providers/README.md. DevOps #78 may test independently. Adoption is blocked on both reviews and explicit clearance.
+
+#194 review follow-up separates structure and expiry and adds offline sibling verification. Record #195 acceptance only after merge and main verification via #90. Preserve #174 partition.

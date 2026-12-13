@@ -28,3 +28,20 @@ platform manifests, provenance and current scans including base layers, SQL
 edition and EULA, and isolated trusted runner controls before any execution.
 Update the consumer snapshot and digest together after approval. Roll back
 by reverting the snapshot change while retaining all existing SBOM denials.
+
+## Synchronized review and renewal
+
+Governance owns schema.py and registry.json. Ordinary CI validates structure
+and warns on expiry. Runtime freshness ends at the exact UTC deadline.
+Expiry never causes automatic renewal. Refresh the evidence and obtain
+review of a new immutable Governance revision before consumer adoption.
+Copy both files byte-for-byte into DevOps reporting/providers, regenerate
+source.json with the full commit and both SHA-256 values, then update the
+consumer's independent manifest pin. From a Governance checkout containing
+the commit run the following offline comparison with the reviewed SHA.
+
+    python3 -I -B scripts/validate-provider-registry.py ../devops/reporting/providers FULL_SHA
+
+Review both diffs and CI together. Roll back both files, manifest and pin
+as a unit to a previously reviewed revision. Expired evidence still denies
+use after rollback. Never reset the clock or bypass independent review.
