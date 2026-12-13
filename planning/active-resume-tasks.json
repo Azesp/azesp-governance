@@ -150,8 +150,8 @@
       "scope": "Isolated CI implementation against proposal. Adoption depends on Governance #194 acceptance.",
       "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7671737557",
       "pr": 79,
-      "headSha": "dc0f56a2fb44f1c5e7a0bf5871e20b7a714b499a",
-      "ciRun": "https://github.com/Azesp/devops/actions/runs/49109967646"
+      "headSha": "b4cedf88292607e43bcb1c048103e748ef02ea97",
+      "ciRun": "https://github.com/Azesp/devops/actions/runs/49112646133"
     },
     {
       "id": "provider-adoption",
@@ -164,6 +164,18 @@
         "provider-gate"
       ],
       "blocker": "Requires accepted Governance #194 and DevOps #78, scoped owner/licensing approval, verified servicing and runner controls. Coordinate #174. No production pins or container execution."
+    },
+    {
+      "id": "actionable-review-protocol",
+      "priority": 1,
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#196",
+      "state": "pending",
+      "dependsOn": [
+        "provider-registry"
+      ],
+      "scope": "Next Governance delivery after #195. Extend AGENTS.md and planning/AGENT-REVIEW-PROTOCOL.md with copyable findings, worked example, validation and backward-compatible discovery. After independent acceptance track .github and onboarding propagation via scoped issues and PRs. Preserve #174 and all merge gates.",
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196"
     }
   ],
   "disposablePullRequests": {

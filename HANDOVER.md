@@ -101,3 +101,5 @@ Codex interactive, issue #184. Reject unsupported SLNX attributes, nested projec
 Governance #195 tracks DevOps #79 at dc0f56a. Its policy job passed 10 provider and 3 license tests. Reconcile the governance PR tip via #90 to avoid a self-referential head SHA. No adoption before independent acceptance.
 
 #194 review follow-up separates structure and expiry and adds offline sibling verification. Record #195 acceptance only after merge and main verification via #90. Preserve #174 partition.
+
+DevOps #79 policy CI 49112646133 at b4cedf8 passed the workflow and snapshot fixtures. #196 is queued after #195 per owner direction. Reconcile #194 with independent merge evidence first, then deliver #196 separately before template propagation.
