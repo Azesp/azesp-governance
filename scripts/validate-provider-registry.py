@@ -1,4 +1,5 @@
 """Validate the closed v1 proposal. This schema cannot grant any approval."""
+import hashlib
 import json
 import re
 from datetime import datetime, timezone
@@ -60,6 +61,9 @@ def validate(data):
 
 if __name__ == "__main__":
     raw = (Path(__file__).resolve().parents[1] / "planning/providers/registry.json").read_text()
+    # Reconcile with the reviewed-scope DevOps snapshot before changing evidence.
+    require(hashlib.sha256(raw.encode()).hexdigest() ==
+            "3406a0c5850b3eccc6885257a6fa349234c294d6882b6fe7fdf79eaa50414349", "snapshot digest")
     validate(json.loads(raw, object_pairs_hook=unique))
     for old, new in [('1,', 'true,'), ('"pending"', '"approved"'), ('false', '0'),
                      ('"denied"', '"allowed"'), ('9.0.4', '*'), ('2027-', '2000-'),

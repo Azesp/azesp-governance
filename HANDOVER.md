@@ -97,3 +97,5 @@ Codex interactive, issue #184. Reject unsupported SLNX attributes, nested projec
 #184 continuation requires an open, explicitly unmerged PR even with an intact branch and exact tip. Discovery rejects inconsistent snapshots. No write authorization. Sandbox #50 at 38f14c60b40a068cde11cb38f60417020e62166e adds offline provider evidence only. Both providers retained pending independent terms, security and runner review per #90.
 
 #194 registers the pending provider evidence and reconciles Sandbox #50 at b2e6582. See planning/providers/README.md. DevOps #78 may test independently. Adoption is blocked on both reviews and explicit clearance.
+
+Governance #195 tracks DevOps #79 at dc0f56a. Its policy job passed 10 provider and 3 license tests. Reconcile the governance PR tip via #90 to avoid a self-referential head SHA. No adoption before independent acceptance.
