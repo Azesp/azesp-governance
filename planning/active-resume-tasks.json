@@ -114,7 +114,7 @@
   "disposablePullRequests": {
     "Azesp/factory-sandbox#45": {
       "branch": "chatgpt/174-positive-fixture-v2",
-      "headSha": "4b8d6e7711898203669f1b6958e312f20199054b",
+      "headSha": "8769144777f8251bb26a035b04ce46aba6f38b50",
       "purpose": "Positive review pilot #174",
       "disposition": "never-merge"
     }
