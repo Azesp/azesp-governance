@@ -95,3 +95,11 @@ The owner-directed Governance #184/#185 compatibility run reuses the existing pi
 Codex interactive, issue #184. Reject unsupported SLNX attributes, nested projects, folder nesting and configuration overrides. Retain explicit Debug and Release Any CPU mappings in SLN and SDK defaults in SLNX. Validate tar inventory, Git object IDs, entry types and executable flags before executing any repository code. Reject unexpected or missing paths and compare the materialized tree. Canonical sources live in Azesp/azesp-governance under scripts/library-solutions. Run python3 scripts/check-solution-copies.py /path/to/sibling-checkouts from governance to detect drift.
 
 #184 continuation requires an open, explicitly unmerged PR even with an intact branch and exact tip. Discovery rejects inconsistent snapshots. No write authorization. Sandbox #50 at 38f14c60b40a068cde11cb38f60417020e62166e adds offline provider evidence only. Both providers retained pending independent terms, security and runner review per #90.
+
+#194 registers the pending provider evidence and reconciles Sandbox #50 at b2e6582. See planning/providers/README.md. DevOps #78 may test independently. Adoption is blocked on both reviews and explicit clearance.
+
+Governance #195 tracks DevOps #79 at dc0f56a. Its policy job passed 10 provider and 3 license tests. Reconcile the governance PR tip via #90 to avoid a self-referential head SHA. No adoption before independent acceptance.
+
+#194 review follow-up separates structure and expiry and adds offline sibling verification. Record #195 acceptance only after merge and main verification via #90. Preserve #174 partition.
+
+DevOps #79 policy CI 49112646133 at b4cedf8 passed the workflow and snapshot fixtures. #196 is queued after #195 per owner direction. Reconcile #194 with independent merge evidence first, then deliver #196 separately before template propagation.
