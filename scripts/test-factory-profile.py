@@ -30,9 +30,16 @@ with tempfile.TemporaryDirectory() as d:
         run("profile-manifest.py", name, stdout=stream, check=True)
     run("validate-capability-drift.py", seed, "--manifest", manifest, check=True)
     assert json.loads((seed / ".azesp-profile.json").read_text()) == {"profile":"dotnet-library","version":1}
-    assert (seed / "tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj").is_file()
+    assert (seed / "tests/Azesp.ProfileFixture.Tests/Azesp.ProfileFixture.Tests.csproj").is_file()
     quality = seed / ".github/workflows/quality.yml"
     assert "expected-categories: build test code-quality coverage dependency-security sbom knowledge" in quality.read_text()
+    assert quality.read_text().count("solution: Azesp.ProfileFixture.sln") == 5
+    for extension in (".sln", ".slnx"):
+        solution = seed / ("Azesp.ProfileFixture" + extension)
+        original = solution.read_text()
+        solution.write_text(original.replace(".Tests.csproj", ".Missing.csproj"))
+        assert run("validate-capability-drift.py", seed, "--manifest", manifest).returncode != 0
+        solution.write_text(original)
     quality.unlink()
     assert run("validate-capability-drift.py", seed, "--manifest", manifest).returncode != 0
 print("Library profile positive and negative fixtures passed")

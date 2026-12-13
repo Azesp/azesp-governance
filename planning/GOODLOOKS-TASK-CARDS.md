@@ -48,6 +48,8 @@ Repository: governance. Prerequisites: R00.
 
 ## R04: Shared contracts MVP
 
+[Scoped acceptance recorded](SOLUTION-ROLLOUT.md). Assembly marker only, exact exported surface and local package consumption. No identifier or provider API.
+
 Repository: abstractions. Prerequisites: R01D, R02, R03.
 
 1. Read central AGENTS.md, SKILL.md, MILESTONES.md and the target repository AGENTS.md, SKILL.md, ARCHITECTURE.md, STATUS.md, HANDOVER.md. Verify issue and owner assignment in live GitHub. If repository missing, stop for approved factory provisioning.
@@ -58,6 +60,8 @@ Repository: abstractions. Prerequisites: R01D, R02, R03.
 6. Update target STATUS/HANDOVER and linked issue. Open one cohesive PR, stop for joint review; no auto merge. After owner-authorized merge verify main and record acceptance. If blocked record reason, missing input, owner and next action.
 
 ## R05: Declarative metadata MVP
+
+[Scoped acceptance recorded](SOLUTION-ROLLOUT.md). Metadata-only attributes, reflection and local consumer semantics. Wrong targets and duplicate use rejected with CS0592 and CS0579.
 
 Repository: attributes. Prerequisites: R01D, R02, R03.
 

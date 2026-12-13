@@ -84,11 +84,18 @@
       "title": "Shared contracts MVP",
       "steps": "Provision approved public repo through factory; implement only approved interfaces; unit and packed consumer tests Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Versioned package, API baseline, CI and consumer evidence; local packed consumer only until full R01 and publication approval.",
-      "state": "unverified",
-      "owner": null,
-      "issue": null,
-      "evidence": [],
-      "approvalRequired": true
+      "state": "accepted",
+      "owner": "ChatGPT (completed), Codex (independent reviewer)",
+      "issue": "Azesp/abstractions#1",
+      "evidence": [
+        "https://github.com/Azesp/abstractions/pull/2#issuecomment-7655392116",
+        "https://github.com/Azesp/abstractions/commit/97297c1dacb6ef9bdce92cd1e9cfe3faccf517e6",
+        "https://github.com/Azesp/abstractions/actions/runs/49068168500",
+        "https://github.com/Azesp/abstractions/issues/1#issuecomment-7666830920"
+      ],
+      "approvalRequired": true,
+      "approvalEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654415819",
+      "scope": "Assembly marker only, exact exported surface and local package consumption. No identifier or provider API. Version 0.1.0-local only. No publication or production adoption."
     },
     {
       "id": "R05",
@@ -101,11 +108,18 @@
       "title": "Declarative metadata MVP",
       "steps": "Provision if approved; implement approved attribute targets and validation semantics; no runtime dependencies unless justified Read applicable proposed designs: GOODLOOKS-SYSTEM-DESIGN.md, GOODLOOKS-FOUNDATION-DESIGN.md, GOODLOOKS-TEST-DESIGN.md. Resolve missing approved contracts before coding.",
       "acceptance": "Versioned package, reflection/compiler tests and consumer evidence; local packed consumer only until full R01 and publication approval.",
-      "state": "unverified",
-      "owner": null,
-      "issue": null,
-      "evidence": [],
-      "approvalRequired": true
+      "state": "accepted",
+      "owner": "ChatGPT (completed), Codex (independent reviewer)",
+      "issue": "Azesp/attributes#1",
+      "evidence": [
+        "https://github.com/Azesp/attributes/pull/2#issuecomment-7655393355",
+        "https://github.com/Azesp/attributes/commit/f31249f403d528f45443b819925f6e600dcfc36e",
+        "https://github.com/Azesp/attributes/actions/runs/49067883508",
+        "https://github.com/Azesp/attributes/issues/1#issuecomment-7666832677"
+      ],
+      "approvalRequired": true,
+      "approvalEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654415819",
+      "scope": "Metadata-only attributes, reflection and local consumer semantics. Wrong targets and duplicate use rejected with CS0592 and CS0579. Version 0.1.0-local only. No publication or production adoption."
     },
     {
       "id": "R06",

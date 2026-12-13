@@ -62,6 +62,8 @@ def render(root, name):
                     shutil.copytree(item, root / item.name)
                 else:
                     shutil.copy2(item, root / item.name)
+        from library_profile import apply_solutions
+        apply_solutions(root, name)
     else:
         docs.update(manifest["workflows"])
     docs[".azesp-profile.json"] = json.dumps({"profile": profile, "version": profiles[profile]["version"]}, sort_keys=True) + "\n"
