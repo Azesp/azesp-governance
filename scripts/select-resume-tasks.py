@@ -295,11 +295,13 @@ def live_snapshot(registry, mapping, fetch):
                         assignees=[user["login"] for user in row["assignees"]])
         if "pull_request" in row:
             pr = fetch(f"repos/{repo}/pulls/{number}")
-            if pr["state"] != "open" or pr["number"] != number or pr["base"]["repo"]["full_name"] != repo:
+            if (row["state"] != "open" or pr["state"] != "open" or
+                    pr.get("merged") is not False or pr.get("merged_at") is not None or
+                    pr["number"] != number or pr["base"]["repo"]["full_name"] != repo):
                 raise ValueError(f"PR changed during discovery: {key}")
             head = pr["head"]
             source = (head["repo"] or {}).get("full_name")
-            pulls[key] = dict(evidence, headSha=head["sha"], branch=head["ref"],
+            pulls[key] = dict(evidence, merged=pr["merged"], headSha=head["sha"], branch=head["ref"],
                               headRepository=source, deferred=False)
             fixture = registry.get("disposablePullRequests", {}).get(key)
             if fixture and source == repo and fixture["disposition"] == "never-merge" and (head["ref"], head["sha"]) == (fixture["branch"], fixture["headSha"]):
@@ -355,6 +357,7 @@ def continuation_status(tasks, snapshot):
         branch = task.get("branch")
         meta = snapshot["repositories"].get(repo, {})
         matches = (
+            pr.get("state") == "open" and pr.get("merged") is False and
             bool(branch) and pr.get("headRepository") == repo and
             pr.get("branch") == branch and pr.get("headSha") == task["headSha"] and
             meta.get("branches", {}).get(branch) == task["headSha"] and
@@ -371,7 +374,7 @@ def test_continuation_status():
     task = dict(id="fixture", repository="Azesp/example", issue="Azesp/example#1",
                 state="pr-raised", assignedAgent="Codex", branch="codex/1-fixture",
                 pr=2, headSha="a"*40)
-    pr = dict(headRepository=task["repository"], branch=task["branch"], headSha=task["headSha"])
+    pr = dict(state="open", merged=False, headRepository=task["repository"], branch=task["branch"], headSha=task["headSha"])
     repo = dict(archived=False, disabled=False, branches={task["branch"]: task["headSha"]})
     def check(pull, metadata=repo, state="open"):
         snapshot = dict(repositories={task["repository"]: metadata},
@@ -381,7 +384,12 @@ def test_continuation_status():
         assert not row["writeAuthorized"]
         return row["identity"]
     assert check(pr) == "matched"
-    for change in (dict(headRepository="fork/example"), dict(headSha="b"*40),
+    # PR closure and merge can leave both the issue and exact branch tip intact.
+    for field in ("state", "merged"):
+        assert check({k: v for k, v in pr.items() if k != field}) == "needs-review"
+    for change in (dict(state="closed"), dict(state="closed", merged=True),
+                   dict(merged=True), dict(merged=None), dict(merged=0),
+                   dict(headRepository="fork/example"), dict(headSha="b"*40),
                    dict(branch="other"), dict(disposable=True), dict(deferred=True)):
         assert check(pr | change) == "needs-review"
     assert check({}) == check(pr, repo | dict(branches={})) == check(pr, state="closed") == "needs-review"
@@ -438,12 +446,22 @@ def test_snapshot():
             [issue(90, comments=101), issue(91, pull_request={})],
         f"repos/{repo}/issues/90/comments?per_page=100&page=1": [comment(i) for i in range(100)],
         f"repos/{repo}/issues/90/comments?per_page=100&page=2": [comment(100)],
-        f"repos/{repo}/pulls/91": dict(number=91, state="open", base=dict(repo=repository),
+        f"repos/{repo}/pulls/91": dict(number=91, state="open", merged=False, base=dict(repo=repository),
                                        head=dict(sha="abc", ref="codex/90-branch", repo=repository)),
         f"repos/{repo}/issues/42": issue(42, state="closed"),
     }
     registry = dict(tasks=[dict(issue=repo+"#42", state="blocked")])
     snapshot = live_snapshot(registry, dict(tasks=[]), data.__getitem__)
+    assert snapshot["pullRequests"][repo+"#91"]["merged"] is False
+    endpoint = f"repos/{repo}/pulls/91"
+    for patch in (dict(state="closed"), dict(merged=True), dict(merged_at="now")):
+        changed = data | {endpoint: data[endpoint] | patch}
+        try:
+            live_snapshot(registry, dict(tasks=[]), changed.__getitem__)
+        except ValueError as error:
+            assert "PR changed during discovery" in str(error)
+        else:
+            raise AssertionError("Non-open or merged PR accepted")
     assert snapshot["issues"][repo+"#90"]["comments"][-1]["id"] == 100
     assert snapshot["issues"][repo+"#42"]["state"] == "closed"
     assert snapshot["pullRequests"][repo+"#91"]["headSha"] == "abc"
@@ -520,7 +538,7 @@ def test_deferrals():
         rows[1]["pull_request"] = {}
         data[f"repos/{repo}/issues?state=open&per_page=100&page=1"] = rows
         data[f"repos/{repo}/pulls/{n}"] = dict(
-            number=n, state="open", base=dict(repo=dict(full_name=repo)),
+            number=n, state="open", merged=False, base=dict(repo=dict(full_name=repo)),
             head=dict(sha="abc", ref="legacy", repo=dict(full_name=repo)))
         identity = json.dumps([key, repo, "legacy", "abc"]).encode()
         registry["deferredPullRequests"][key] = dict(
