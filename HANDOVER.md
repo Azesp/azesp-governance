@@ -1,5 +1,24 @@
 # Current handover
 
+## Review format and provider handover
+
+[Owner direction](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7672747200)
+confirms independent review of Governance #195 and DevOps #79. Both
+Governance checks and all 42 DevOps checks passed on their respective merge revisions.
+Acceptance covers denial-only infrastructure. The [metadata job](https://github.com/Azesp/devops/actions/runs/49113375638/job/151078044749)
+skipped on unprotected main. The DevOps administrator must establish
+reviewed branch protection before protected-main dispatch can run.
+No license, image or execution clearance. Keep Sandbox #50 gated.
+
+For #196 run `python3 -I -B scripts/check-review-format.py`. The
+[review protocol](planning/AGENT-REVIEW-PROTOCOL.md#actionable-findings)
+and discovery changes require independent acceptance. After merge and
+main verification reconcile the registry via #90. Then track the default
+template under Azesp/.github#3 and generated templates and discovery under
+Azesp/templates#16 and #31. Confirm live assignments before each PR.
+Keep #174 separate. No native enforcement is claimed.
+
+
 ## Active checkpoint — authoritative continuation
 Resume [Sandbox #50 and downstream gates](planning/SOLUTION-ROLLOUT.md). Eight other deliveries are merged. Run `python3 scripts/select-resume-tasks.py --live`, compare existingWork and continuationStatus, then check current reviews, assignments and CI. A matched identity does not grant authorization. Reconcile any changed head or branch before editing. Do not create another Sandbox PR. Preserve the separate #174 writer and never merge #45.
 

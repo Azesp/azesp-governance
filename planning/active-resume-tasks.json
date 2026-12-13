@@ -131,19 +131,23 @@
       "repository": "Azesp/azesp-governance",
       "issue": "Azesp/azesp-governance#194",
       "branch": "codex/194-provider-registry",
-      "state": "in-progress",
+      "state": "accepted",
       "priority": 1,
       "assignedAgent": "Codex",
       "dependsOn": [],
       "scope": "Central pending evidence and schema. Coordinate #174. No grants.",
-      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7671737557"
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7671737557",
+      "pr": 195,
+      "headSha": "f02f7afc8f1ed27c937b977f9b45c928c607ead5",
+      "ciRun": "https://github.com/Azesp/azesp-governance/actions/runs/49113057841",
+      "acceptanceEvidence": "Independent ChatGPT exact-head review and merge e782ba001e2bbfe341ed3fd44c2019a4c5b49e82, 2 main checks passed. Denial-only infrastructure per #90 comment 7672747200. No license, image or execution clearance."
     },
     {
       "id": "provider-gate",
       "repository": "Azesp/devops",
       "issue": "Azesp/devops#78",
       "branch": "codex/78-provider-policy",
-      "state": "pr-raised",
+      "state": "accepted",
       "priority": 1,
       "assignedAgent": "Codex",
       "dependsOn": [],
@@ -151,7 +155,8 @@
       "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7671737557",
       "pr": 79,
       "headSha": "b4cedf88292607e43bcb1c048103e748ef02ea97",
-      "ciRun": "https://github.com/Azesp/devops/actions/runs/49112646133"
+      "ciRun": "https://github.com/Azesp/devops/actions/runs/49113066969",
+      "acceptanceEvidence": "Independent ChatGPT exact-head review and merge f01bc25035fbe917f0522ed4d74c93501afb1394, 42 main checks passed. Denial-only infrastructure per #90 comment 7672747200. No license, image or execution clearance."
     },
     {
       "id": "provider-adoption",
@@ -163,18 +168,44 @@
         "provider-registry",
         "provider-gate"
       ],
-      "blocker": "Requires accepted Governance #194 and DevOps #78, scoped owner/licensing approval, verified servicing and runner controls. Coordinate #174. No production pins or container execution."
+      "blocker": "Policy infrastructure accepted only. Metadata job 151078044749 skipped because DevOps main is unprotected. Await trusted runner controls, image evidence and scoped licensing/owner signoff. No adoption or execution."
     },
     {
       "id": "actionable-review-protocol",
       "priority": 1,
       "repository": "Azesp/azesp-governance",
       "issue": "Azesp/azesp-governance#196",
-      "state": "pending",
+      "state": "in-progress",
       "dependsOn": [
         "provider-registry"
       ],
       "scope": "Next Governance delivery after #195. Extend AGENTS.md and planning/AGENT-REVIEW-PROTOCOL.md with copyable findings, worked example, validation and backward-compatible discovery. After independent acceptance track .github and onboarding propagation via scoped issues and PRs. Preserve #174 and all merge gates.",
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196",
+      "assignedAgent": "Codex",
+      "branch": "codex/196-actionable-review"
+    },
+    {
+      "id": "review-default-template",
+      "priority": 2,
+      "repository": "Azesp/.github",
+      "issue": "Azesp/.github#3",
+      "state": "pending",
+      "dependsOn": [
+        "actionable-review-protocol"
+      ],
+      "scope": "Propagate #196 canonical finding link and author response instructions to the organization default without changing existing checklist labels.",
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196"
+    },
+    {
+      "id": "review-onboarding",
+      "priority": 2,
+      "repository": "Azesp/templates",
+      "issue": "Azesp/templates#16",
+      "state": "pending",
+      "dependsOn": [
+        "actionable-review-protocol"
+      ],
+      "scope": "Propagate #196 through generated PR templates and #31 onboarding discovery. Verify fixtures and existing consumers.",
       "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196"
     }
   ],
