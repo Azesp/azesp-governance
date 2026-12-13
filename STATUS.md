@@ -139,3 +139,5 @@ Codex interactive, issue #184. Regression coverage updated. Recheck CI and obtai
 All eight rollout deliveries merged independently. Verified 31 successful push workflows against their exact main commits. [Evidence by repository](planning/SOLUTION-ROLLOUT.md). Sandbox #50 is an existing Codex delivery under #49, pending provider and license clearance and fresh independent review. The review pilot remains separate.
 
 #184 continuation requires an open, explicitly unmerged PR even with an intact branch and exact tip. Discovery rejects inconsistent snapshots. No write authorization. Sandbox #50 at 38f14c60b40a068cde11cb38f60417020e62166e adds offline provider evidence only. Both providers retained pending independent terms, security and runner review per #90.
+
+#194 registers the pending provider evidence and reconciles Sandbox #50 at b2e6582. See planning/providers/README.md. DevOps #78 may test independently. Adoption is blocked on both reviews and explicit clearance.

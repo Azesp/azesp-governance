@@ -74,10 +74,11 @@
       "repository": "Azesp/azesp-governance",
       "issue": "Azesp/azesp-governance#42",
       "dependsOn": [],
-      "state": "in-progress",
+      "state": "blocked",
       "scope": "Find supported official patched action releases or evidenced applicability for exact high/critical matches; resolve bundled notices and record actionable owner disposition; no pin adoption. Avoid assessment-only repetition.",
       "priorityLabel": "priority:p0",
-      "assignedAgent": "Codex"
+      "assignedAgent": "Codex",
+      "blocker": "Pending supported patched action bundles or verified applicability and notice disposition under #42/#52. Retain Codex ownership and existing pins."
     },
     {
       "id": "R01-integration",
@@ -116,13 +117,50 @@
       "issue": "Azesp/factory-sandbox#49",
       "pr": 50,
       "branch": "codex/49-solution-ci",
-      "headSha": "38f14c60b40a068cde11cb38f60417020e62166e",
+      "headSha": "b2e65824718c7d8aafcaa5cc4bd0866818c4935d",
       "state": "pr-raised",
       "priority": 1,
       "assignedAgent": "Codex",
       "dependsOn": [],
       "scope": "Continue #50 only. Recheck exact-head SBOM, native MTP discovery, TRX and exit propagation. Obtain scoped provider and licensing clearance before container tests. Preserve the full solution graph and coordinate with #174 before main changes. Never merge #45.",
-      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7667637806"
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7667637806",
+      "ciRun": "https://github.com/Azesp/factory-sandbox/actions/runs/49103531281"
+    },
+    {
+      "id": "provider-registry",
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#194",
+      "branch": "codex/194-provider-registry",
+      "state": "in-progress",
+      "priority": 1,
+      "assignedAgent": "Codex",
+      "dependsOn": [],
+      "scope": "Central pending evidence and schema. Coordinate #174. No grants.",
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7671737557"
+    },
+    {
+      "id": "provider-gate",
+      "repository": "Azesp/devops",
+      "issue": "Azesp/devops#78",
+      "branch": "codex/78-provider-policy",
+      "state": "in-progress",
+      "priority": 1,
+      "assignedAgent": "Codex",
+      "dependsOn": [],
+      "scope": "Isolated CI implementation against proposal. Adoption depends on Governance #194 acceptance.",
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7671737557"
+    },
+    {
+      "id": "provider-adoption",
+      "repository": "Azesp/factory-sandbox",
+      "issue": "Azesp/factory-sandbox#49",
+      "state": "blocked",
+      "priority": 2,
+      "dependsOn": [
+        "provider-registry",
+        "provider-gate"
+      ],
+      "blocker": "Requires accepted Governance #194 and DevOps #78, scoped owner/licensing approval, verified servicing and runner controls. Coordinate #174. No production pins or container execution."
     }
   ],
   "disposablePullRequests": {
