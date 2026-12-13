@@ -26,8 +26,8 @@ jobs:
           import runpy
           m = runpy.run_path("collect-review-evidence.py")
           s = m["collect"]("45")
-          assert s["headSha"] == "4b8d6e7711898203669f1b6958e312f20199054b"
-          assert s["baseSha"] == "5a9c591eb838e0410edb71a6144d1956a35fbcf1"
+          assert s["headSha"] == "8769144777f8251bb26a035b04ce46aba6f38b50"
+          assert s["baseSha"] == "9468b143c7ed344623c985454a4ad860fc359eff"
           assert s["open"]
           e = m["collect_provenance"](s)
           assert len(e) == 19
