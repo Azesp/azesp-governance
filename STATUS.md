@@ -6,17 +6,14 @@
 confirms independent review of Governance #195 and DevOps #79. Both
 Governance checks and all 42 DevOps checks passed on their respective merge revisions.
 Acceptance covers denial-only infrastructure. The [metadata job](https://github.com/Azesp/devops/actions/runs/49113375638/job/151078044749)
-skipped on unprotected main. The DevOps administrator must establish
-reviewed branch protection before protected-main dispatch can run.
-No license, image or execution clearance. Keep Sandbox #50 gated.
+skipped under the former guard. Follow [#198 execution policy](standards/EXECUTION-TRUST.md).
+DevOps #81 requires independent review, merge and verified main before
+manual dispatch. No rule changes, live execution or license grants.
 
-For #196 run `python3 -I -B scripts/check-review-format.py`. The
-[review protocol](planning/AGENT-REVIEW-PROTOCOL.md#actionable-findings)
-and discovery changes require independent acceptance. After merge and
-main verification reconcile the registry via #90. Then track the default
-template under Azesp/.github#3 and generated templates and discovery under
-Azesp/templates#16 and #31. Confirm live assignments before each PR.
-Keep #174 separate. No native enforcement is claimed.
+#197 was independently reviewed and merged at de54d3e. Three main checks
+passed. Accepted scope covers the central format and offline validation.
+Verify Azesp/.github#15 and Azesp/templates#39 independently before rollout
+acceptance. Continue Sandbox #50 only with required clearance. Preserve #174.
 
 Engineering foundation acceptance remains open. See MILESTONES.md for execution order and HANDOVER.md for next actions. Historical evidence below is chronological, not an active backlog; later verified decisions supersede earlier entries.
 R00 and [limited SDK use](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654255423) are accepted. [R02 and R03](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654415819) cover explicitly partitioned isolated work and shared package boundaries. R04/R05 [scoped acceptance](planning/SOLUTION-ROLLOUT.md) covers local packages only. Full R01 and all production pins remain unchanged.

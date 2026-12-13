@@ -168,45 +168,86 @@
         "provider-registry",
         "provider-gate"
       ],
-      "blocker": "Policy infrastructure accepted only. Metadata job 151078044749 skipped because DevOps main is unprotected. Await trusted runner controls, image evidence and scoped licensing/owner signoff. No adoption or execution."
+      "blocker": "Await reviewed DevOps #81 merge and metadata evidence, verified image and runner controls, licensing and owner signoff. No live provider execution."
     },
     {
       "id": "actionable-review-protocol",
       "priority": 1,
       "repository": "Azesp/azesp-governance",
       "issue": "Azesp/azesp-governance#196",
-      "state": "in-progress",
+      "state": "accepted",
       "dependsOn": [
         "provider-registry"
       ],
       "scope": "Next Governance delivery after #195. Extend AGENTS.md and planning/AGENT-REVIEW-PROTOCOL.md with copyable findings, worked example, validation and backward-compatible discovery. After independent acceptance track .github and onboarding propagation via scoped issues and PRs. Preserve #174 and all merge gates.",
       "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196",
       "assignedAgent": "Codex",
-      "branch": "codex/196-actionable-review"
+      "branch": "codex/196-actionable-review",
+      "pr": 197,
+      "headSha": "790b0d04f8068ba8b420af3bc23161316ef51dd7",
+      "ciRun": "https://github.com/Azesp/azesp-governance/actions/runs/49113790555",
+      "acceptanceEvidence": "Independent ChatGPT review and merge de54d3e5516d5862af9da57fc92a55fa8de46d5b. Three successful main checks. Central format and fixtures only. Downstream rollout and native enforcement excluded."
     },
     {
       "id": "review-default-template",
       "priority": 2,
       "repository": "Azesp/.github",
       "issue": "Azesp/.github#3",
-      "state": "pending",
+      "state": "pr-raised",
       "dependsOn": [
         "actionable-review-protocol"
       ],
       "scope": "Propagate #196 canonical finding link and author response instructions to the organization default without changing existing checklist labels.",
-      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196"
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196",
+      "assignedAgent": "Codex",
+      "branch": "codex/3-review-format",
+      "pr": 15,
+      "headSha": "72fa09959d1314df313f6abaa7c4a65fa6b3496d",
+      "ciRun": "https://github.com/Azesp/.github/actions/runs/49114721509"
     },
     {
       "id": "review-onboarding",
       "priority": 2,
       "repository": "Azesp/templates",
       "issue": "Azesp/templates#16",
-      "state": "pending",
+      "state": "pr-raised",
       "dependsOn": [
         "actionable-review-protocol"
       ],
       "scope": "Propagate #196 through generated PR templates and #31 onboarding discovery. Verify fixtures and existing consumers.",
-      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196"
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/196",
+      "assignedAgent": "Codex",
+      "branch": "codex/16-review-format",
+      "pr": 39,
+      "headSha": "e1b4d577bb69bf01179071e8178720d4a9c36967",
+      "ciRun": "https://github.com/Azesp/templates/actions/runs/49114721795"
+    },
+    {
+      "id": "metadata-dispatch",
+      "repository": "Azesp/devops",
+      "issue": "Azesp/devops#80",
+      "priority": 1,
+      "state": "pr-raised",
+      "assignedAgent": "Codex",
+      "branch": "codex/80-metadata-trust",
+      "dependsOn": [],
+      "scope": "Manual reviewed main only. No live provider use. Dispatch after independent merge and verified main.",
+      "authorityEvidence": "https://github.com/Azesp/devops/issues/80",
+      "pr": 81,
+      "headSha": "02fc94680eb4176d69af2713b52145e49b5cc060",
+      "ciRun": "https://github.com/Azesp/devops/actions/runs/49114602274"
+    },
+    {
+      "id": "execution-policy",
+      "repository": "Azesp/azesp-governance",
+      "issue": "Azesp/azesp-governance#198",
+      "priority": 1,
+      "state": "in-progress",
+      "assignedAgent": "Codex",
+      "branch": "codex/198-execution-policy",
+      "dependsOn": [],
+      "scope": "Separate routine CI eligibility from administrative and merge gates. No rule changes.",
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/198"
     }
   ],
   "disposablePullRequests": {

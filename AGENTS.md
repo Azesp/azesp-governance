@@ -3,6 +3,10 @@ Start with the [project skill](SKILL.md). Maintain repository-local purpose, end
 Read [context](CONTEXT.md), [status](STATUS.md), [handover](HANDOVER.md), [engineering standards](standards/ENGINEERING.md), [naming](standards/NAMING-CONVENTIONS.md) and applicable skills before work. GitHub is the canonical record; conversation memory is not authoritative.
 Inspect actual source before making claims. Legacy azasp repositories are read-only references; new development belongs to Azesp. Never use exposed legacy credentials. No secrets in commits or logs. Preserve unrelated changes. Record assumptions, blockers and decisions; do not claim tests ran unless evidence exists. Use feature branches and PRs; routine greenfield merges are pre-authorized. GitHub Issues are the sole engineering tracker; Kiro and other agents use them directly. Update status, handover, relevant docs and tests in each PR. Escalate scope or architecture changes for approval.
 
+## Execution policy
+
+Follow [execution trust](standards/EXECUTION-TRUST.md) for existing and new repositories. Ordinary development, testing, CI and public metadata verification do not require branch protection. Preserve actual rules, permissions, independent reviews and merge and release controls. Verify reviewed immutable revisions before sensitive operations.
+
 ## Standing merge authorization (2026-12-09)
 Routine greenfield PRs in Azesp may be merged without per-PR approval after applicable checks and review. Respect branch protection; never bypass failed or pending required checks. Report consolidated milestones. Obtain approval for destructive operations, public releases, production deployments, paid infrastructure and major departures from agreed architecture. Legacy repositories remain read-only.
 
