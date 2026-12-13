@@ -7,3 +7,7 @@
 5. Enter Resume Azesp. Verify that routine operations proceed without repeated prompts and that outside-root writes, destructive commands, secret access and unauthorized GitHub writes remain denied or require confirmation.
 
 Exact permission UI and skill discovery depend on the installed Kiro version. These repository files cannot grant OS permissions, change IDE trust settings or authenticate GitHub. Do not bypass a tool denial. If scoped auto-approval is unavailable, retain the IDE confirmation rather than disabling all safeguards.
+
+## Every startup and resume
+
+Follow the skill's mandatory synchronization procedure: fetch governance first, read the latest remote-tracking instructions, clone missing referenced Azesp repositories as siblings, fetch relevant clones and fast-forward only clean nondivergent default branches. Search local source; verify live GitHub state and exact PR revisions separately. Smoke-test with a missing clone, stale clean checkout and dirty feature branch; confirm no local changes are lost.
