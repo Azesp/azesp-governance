@@ -133,3 +133,7 @@ Codex review follow-up for SOL-01 and SOL-02 on #184. Recheck current CI and req
 ## SOL-05/06/07 review corrections
 
 Codex interactive, issue #184. Regression coverage updated. Recheck CI and obtain fresh independent review on the new head.
+
+## #184 post-merge verification
+
+All eight rollout deliveries merged independently. Verified 31 successful push workflows against their exact main commits. [Evidence by repository](planning/SOLUTION-ROLLOUT.md). Sandbox #50 is an existing Codex delivery under #49, pending provider and license clearance and fresh independent review. The review pilot remains separate.

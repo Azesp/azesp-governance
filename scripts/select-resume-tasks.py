@@ -343,6 +343,50 @@ def live_snapshot(registry, mapping, fetch):
     return dict(repositories=repositories, issues=issues, pullRequests=pulls)
 
 
+def continuation_status(tasks, snapshot):
+    """Reconcile an existing PR assignment without granting writer authority."""
+    rows = []
+    for task in tasks:
+        if task["state"] != "pr-raised":
+            continue
+        repo = task["repository"]
+        key = f"{repo}#{task['pr']}"
+        pr = snapshot["pullRequests"].get(key, {})
+        branch = task.get("branch")
+        meta = snapshot["repositories"].get(repo, {})
+        matches = (
+            bool(branch) and pr.get("headRepository") == repo and
+            pr.get("branch") == branch and pr.get("headSha") == task["headSha"] and
+            meta.get("branches", {}).get(branch) == task["headSha"] and
+            not meta.get("archived", True) and not meta.get("disabled", True) and
+            snapshot["issues"].get(task["issue"], {}).get("state") == "open" and
+            not pr.get("disposable") and not pr.get("deferred")
+        )
+        rows.append(dict(id=task["id"], pr=key, assignedAgent=task["assignedAgent"],
+                         identity="matched" if matches else "needs-review", writeAuthorized=False))
+    return rows
+
+
+def test_continuation_status():
+    task = dict(id="fixture", repository="Azesp/example", issue="Azesp/example#1",
+                state="pr-raised", assignedAgent="Codex", branch="codex/1-fixture",
+                pr=2, headSha="a"*40)
+    pr = dict(headRepository=task["repository"], branch=task["branch"], headSha=task["headSha"])
+    repo = dict(archived=False, disabled=False, branches={task["branch"]: task["headSha"]})
+    def check(pull, metadata=repo, state="open"):
+        snapshot = dict(repositories={task["repository"]: metadata},
+                        issues={task["issue"]: dict(state=state)},
+                        pullRequests={"Azesp/example#2": pull})
+        row, = continuation_status([task], snapshot)
+        assert not row["writeAuthorized"]
+        return row["identity"]
+    assert check(pr) == "matched"
+    for change in (dict(headRepository="fork/example"), dict(headSha="b"*40),
+                   dict(branch="other"), dict(disposable=True), dict(deferred=True)):
+        assert check(pr | change) == "needs-review"
+    assert check({}) == check(pr, repo | dict(branches={})) == check(pr, state="closed") == "needs-review"
+
+
 def reconcile(candidates, snapshot):
     """Surface possible conflicts for human reconciliation without transferring ownership."""
     available, review = [], []
@@ -556,6 +600,7 @@ if __name__ == "__main__":
         runpy.run_path(str(Path(__file__).with_name("validate-review-evidence.py")))["test"]()
         test_roadmap_dispatch()
         test_continuation()
+        test_continuation_status()
         test_checked_in_roadmap()
         from agent_claim import test as test_claim
         test_claim()
@@ -577,6 +622,7 @@ if __name__ == "__main__":
             snapshot = live_snapshot(data, mapping, fetch_live)
             candidates, conflicts = reconcile(candidates, snapshot)
             evidence = dict(live=snapshot, needsReview=conflicts,
+                            continuationStatus=continuation_status(tasks, snapshot),
                             reviewCandidates=review_candidates(snapshot),
                             disposableFixtures=[dict(pr=k, **v) for k,v in snapshot["pullRequests"].items() if v.get("disposable")],
                             analysisCandidates=analysis_candidates(reviews, snapshot),

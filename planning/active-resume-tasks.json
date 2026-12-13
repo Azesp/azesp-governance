@@ -109,6 +109,20 @@
       "state": "pending",
       "scope": "Adopt only explicitly accepted suitable workflow pins",
       "priorityLabel": "priority:p1"
+    },
+    {
+      "id": "sandbox-49-native-mtp",
+      "repository": "Azesp/factory-sandbox",
+      "issue": "Azesp/factory-sandbox#49",
+      "pr": 50,
+      "branch": "codex/49-solution-ci",
+      "headSha": "83a937319fe1e780d5838e5eabc077975ae6ebae",
+      "state": "pr-raised",
+      "priority": 1,
+      "assignedAgent": "Codex",
+      "dependsOn": [],
+      "scope": "Continue #50 only. Recheck exact-head SBOM, native MTP discovery, TRX and exit propagation. Obtain scoped provider and licensing clearance before container tests. Preserve the full solution graph and coordinate with #174 before main changes. Never merge #45.",
+      "authorityEvidence": "https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7667637806"
     }
   ],
   "disposablePullRequests": {

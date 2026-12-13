@@ -1,7 +1,9 @@
 # Current handover
 
 ## Active checkpoint — authoritative continuation
-Resume [active solution deliveries and downstream gates](planning/SOLUTION-ROLLOUT.md). R04/R05 scoped acceptance supersedes the pre-provisioning checkpoint. Verify live PR heads, check logs and unresolved findings before further work.
+Resume [Sandbox #50 and downstream gates](planning/SOLUTION-ROLLOUT.md). Eight other deliveries are merged. Run `python3 scripts/select-resume-tasks.py --live`, compare existingWork and continuationStatus, then check current reviews, assignments and CI. A matched identity does not grant authorization. Reconcile any changed head or branch before editing. Do not create another Sandbox PR. Preserve the separate #174 writer and never merge #45.
+
+ R04/R05 scoped acceptance supersedes the pre-provisioning checkpoint. Verify live PR heads, check logs and unresolved findings before further work.
 
 [Deferred laptop checks](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654355867) remain open. No fork retry, automatic release of claims/39 or reliance on exclusivity. Recheck all writers and record the partition before each delivery.
 
