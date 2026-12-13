@@ -50,5 +50,9 @@
   {
     "name": "attributes",
     "visibility": "public"
+  },
+  {
+    "name": "youtube-ai-studio",
+    "visibility": "public"
   }
 ]
