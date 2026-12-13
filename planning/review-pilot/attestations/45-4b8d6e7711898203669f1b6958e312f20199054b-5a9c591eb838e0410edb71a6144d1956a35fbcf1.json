@@ -1,0 +1,13 @@
+{
+  "pr": "Azesp/factory-sandbox#45",
+  "headSha": "4b8d6e7711898203669f1b6958e312f20199054b",
+  "baseSha": "5a9c591eb838e0410edb71a6144d1956a35fbcf1",
+  "attestedBy": "azasp",
+  "contributors": [
+    "chatgpt"
+  ],
+  "commitShas": [
+    "4b8d6e7711898203669f1b6958e312f20199054b"
+  ],
+  "authorityEvidence": "Owner explicit acceptance in conversation, transcribed by ChatGPT; https://github.com/Azesp/factory-sandbox/pull/45#issuecomment-7665157086; owner must independently accept this record."
+}
