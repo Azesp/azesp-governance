@@ -67,5 +67,11 @@
     "visibility": "public",
     "profile": "generic",
     "description": "Azesp.Attributes metadata-only declarations for binding aliases and sensitive properties."
+  },
+  {
+    "name": "youtube-ai-studio",
+    "visibility": "public",
+    "profile": "generic",
+    "description": "Cloud-only YouTube content planning, approval and publishing studio"
   }
 ]
