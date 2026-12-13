@@ -129,3 +129,7 @@ Review evidence preflight: `python3 scripts/validate-review-evidence.py RECORD.j
 Codex interactive, owner-directed via Azesp/azesp-governance#184 and #90 comment 7666668245. Record scoped R04/R05 acceptance and enforce paired solutions in the library factory without moving its template pin. Persist continuation rules and rollout tracking. Verify exact-head CI, both formats and configuration parity before independent acceptance. IDE verification remains pending. No publication or production pin change.
 
 Codex review follow-up for SOL-01 and SOL-02 on #184. Recheck current CI and request independent review of the corrected head. See HANDOVER.md.
+
+## SOL-05/06/07 review corrections
+
+Codex interactive, issue #184. Regression coverage updated. Recheck CI and obtain fresh independent review on the new head.
