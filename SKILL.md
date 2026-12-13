@@ -23,3 +23,6 @@ Track [repository-local project skills #90](https://github.com/Azesp/azesp-gover
 On Resume run `python3 scripts/select-resume-tasks.py --live` following AGENTS.md live comment discovery and continue independent repositories after each PR. Use the agent-specific branch prefix.
 
 Kiro and OpenCode use `kiro/<local-issue-id>-<slug>` and `opencode/<local-issue-id>-<slug>` respectively. Apply the same live issue/comment discovery, independent continuation, existing branch reuse, writer coordination and validation rules. Agent prefixes do not authorize writes or merges; existing role-specific merge restrictions remain in force.
+
+## Single-task execution
+Follow the mandatory [single-task focus and incremental delivery](AGENTS.md#single-task-focus-and-incremental-delivery-owner-directive-2026-12-13) rule on every resume. Deliver sequentially per agent; switch at genuine waits or blockers with safe committed/pushed checkpoints. Parallelism is across coordinated agents, not unrelated unfinished implementations within one agent.
