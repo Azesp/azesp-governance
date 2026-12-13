@@ -47,18 +47,18 @@ Single agent: choose lowest numbered eligible task, finish acceptance or record 
 - State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
 
 ### R04 — Shared contracts MVP
-- Repository: `abstractions` (candidate until inventory/approval)
+- Repository: `abstractions`
 - Prerequisites: R01D, R02, R03
 - Execution: Provision approved public repo through factory; implement only approved interfaces; unit and packed consumer tests
 - Acceptance: Versioned package, API baseline, CI and consumer evidence
-- State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
+- State: ACCEPTED for [isolated package scope](SOLUTION-ROLLOUT.md) only. Assembly marker only, exact exported surface and local package consumption. No identifier or provider API.
 
 ### R05 — Declarative metadata MVP
-- Repository: `attributes` (candidate until inventory/approval)
+- Repository: `attributes`
 - Prerequisites: R01D, R02, R03
 - Execution: Provision if approved; implement approved attribute targets and validation semantics; no runtime dependencies unless justified
 - Acceptance: Versioned package, reflection/compiler tests and consumer evidence
-- State: UNVERIFIED; link approved issue, owner and exact evidence before execution.
+- State: ACCEPTED for [isolated package scope](SOLUTION-ROLLOUT.md) only. Metadata-only attributes, reflection and local consumer semantics. Wrong targets and duplicate use rejected with CS0592 and CS0579.
 
 ### R06 — Native relational connectivity
 - Repository: `data-access` (candidate until inventory/approval)

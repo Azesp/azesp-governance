@@ -1,7 +1,7 @@
 # Current handover
 
 ## Active checkpoint — authoritative continuation
-R02/R03 · [Owner decision](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654415819) permits explicitly partitioned isolated work. Verify the factory run on main after independent merge. Check public visibility, project knowledge, protection, labels, workflow results and current writers in both new repositories. Reconcile R04/R05 issues and mappings before implementation. If a target fails, inspect the failure and retry only that approved name through the factory. Keep Abstractions free of invented interfaces. Use only scoped R01D tooling. No publication.
+Resume [active solution deliveries and downstream gates](planning/SOLUTION-ROLLOUT.md). R04/R05 scoped acceptance supersedes the pre-provisioning checkpoint. Verify live PR heads, check logs and unresolved findings before further work.
 
 [Deferred laptop checks](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654355867) remain open. No fork retry, automatic release of claims/39 or reliance on exclusivity. Recheck all writers and record the partition before each delivery.
 
@@ -76,3 +76,18 @@ Inspect the private live snapshot for branch-only claims and PR source repositor
 See [review protocol](planning/AGENT-REVIEW-PROTOCOL.md). Run selector --test and --live; reviewCandidates is advisory. Independent acceptance of this governance change and live authority verification are required before adopting the review protocol; existing merge policy remains unchanged. Structural validation is not branch protection.
 
 Review evidence preflight: `python3 scripts/validate-review-evidence.py RECORD.json LIVE_HEAD LIVE_BASE Azesp/repository#PR` validates current technical review records, including changes-required and blocked dispositions with actionable findings. Passing structural validation is not technical acceptance. Verify identity, actual logs and authority separately. CI runs synthetic regression tests, not live review enforcement.
+
+## Solution rollout (#184)
+Codex interactive, owner-directed via Azesp/azesp-governance#184 and #90 comment 7666668245. Record scoped R04/R05 acceptance and enforce paired solutions in the library factory without moving its template pin. Persist continuation rules and rollout tracking. Verify exact-head CI, both formats and configuration parity before independent acceptance. IDE verification remains pending. No publication or production pin change.
+
+## Independent review follow-up (SOL-01 and SOL-02)
+
+Inventory every C#, F# and VB project below the solution root, including generated source trees. Only .git, bin and obj directories are ignored. A nested project missing from both files must fail validation. Symlinks are unsupported.
+
+Public same-repository PRs and main pushes only. Fork, unavailable head, private source, incomplete tree, submodule and mismatched archive inputs fail closed. The contents-read token is used only to request the immutable Git tree. The job checks each public archive file against its Git blob ID before running repository code. No privileged target event or fallback to a different revision.
+
+The owner-directed Governance #184/#185 compatibility run reuses the existing pinned DevOps build-test workflow and its existing dependency graph for SLNX. The quality workflow retains canonical SLN restore, build and test. R01D authorizes only isolated dependency-free probes. It does not authorize external package adoption. No separate SDK download or external-feed restore is performed by the inventory job. Keep existing audit, SBOM, provider, licensing and independent review gates. Separate suitability approval remains mandatory for new dependencies or production adoption. IDE compatibility is unverified.
+
+## SOL-05/06/07 review corrections
+
+Codex interactive, issue #184. Reject unsupported SLNX attributes, nested projects, folder nesting and configuration overrides. Retain explicit Debug and Release Any CPU mappings in SLN and SDK defaults in SLNX. Validate tar inventory, Git object IDs, entry types and executable flags before executing any repository code. Reject unexpected or missing paths and compare the materialized tree. Canonical sources live in Azesp/azesp-governance under scripts/library-solutions. Run python3 scripts/check-solution-copies.py /path/to/sibling-checkouts from governance to detect drift.

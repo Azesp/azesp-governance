@@ -1,6 +1,6 @@
 # Current status
 Engineering foundation acceptance remains open. See MILESTONES.md for execution order and HANDOVER.md for next actions. Historical evidence below is chronological, not an active backlog; later verified decisions supersede earlier entries.
-R00 and [limited SDK use](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654255423) are accepted. [R02 and R03](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654415819) cover explicitly partitioned isolated work and shared package boundaries. Public factory creation of abstractions and attributes awaits verified main execution. Full R01 and all production pins remain unchanged.
+R00 and [limited SDK use](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654255423) are accepted. [R02 and R03](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7654415819) cover explicitly partitioned isolated work and shared package boundaries. R04/R05 [scoped acceptance](planning/SOLUTION-ROLLOUT.md) covers local packages only. Full R01 and all production pins remain unchanged.
 
 
 Sandbox live reporting was accepted in [#147](https://github.com/Azesp/azesp-governance/pull/147). [R01-S02](planning/assessments/GOODLOOKS-R01-ACTION-BUNDLE-DISPOSITION.md#r01-s02--download-payload-applicability-refs-42-52) traces the candidate download transfer. Whole-action applicability and owner disposition remain open.
@@ -124,3 +124,12 @@ The [isolated examples](planning/architecture/R03-SHARED-CONTRACTS.md#isolated-e
 See [review protocol](planning/AGENT-REVIEW-PROTOCOL.md). Run selector --test and --live; reviewCandidates is advisory. Independent acceptance of this governance change and live authority verification are required before adopting the review protocol; existing merge policy remains unchanged. Structural validation is not branch protection.
 
 Review evidence preflight: `python3 scripts/validate-review-evidence.py RECORD.json LIVE_HEAD LIVE_BASE Azesp/repository#PR` validates current technical review records, including changes-required and blocked dispositions with actionable findings. Passing structural validation is not technical acceptance. Verify identity, actual logs and authority separately. CI runs synthetic regression tests, not live review enforcement.
+
+## Solution rollout (#184)
+Codex interactive, owner-directed via Azesp/azesp-governance#184 and #90 comment 7666668245. Record scoped R04/R05 acceptance and enforce paired solutions in the library factory without moving its template pin. Persist continuation rules and rollout tracking. Verify exact-head CI, both formats and configuration parity before independent acceptance. IDE verification remains pending. No publication or production pin change.
+
+Codex review follow-up for SOL-01 and SOL-02 on #184. Recheck current CI and request independent review of the corrected head. See HANDOVER.md.
+
+## SOL-05/06/07 review corrections
+
+Codex interactive, issue #184. Regression coverage updated. Recheck CI and obtain fresh independent review on the new head.

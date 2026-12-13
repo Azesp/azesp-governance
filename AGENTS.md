@@ -97,3 +97,9 @@ Owner decision #90 comment 7653991676 separates R01D from full R01. Individually
 
 ## Cross-agent technical review dispatch
 Read [Agent PR review protocol](planning/AGENT-REVIEW-PROTOCOL.md) before technical review. On Resume inspect `reviewCandidates` from the live selector and reconcile actual contributors and authority. Review other agents' eligible PRs, challenge assumptions and identify mistakes with actionable evidence, then continue independent implementation. Technical review comments do not grant native approval, merge authority or writer ownership. Existing role-specific merge restrictions remain unchanged. Apply through central discovery to newly onboarded repositories.
+
+## Resume Azesp across repositories
+
+On “Resume Azesp”, refresh governance, roadmap, handovers, the live selector, organization inventory, branches, issue decisions and review threads. Reconcile [solution rollout and scoped acceptance](planning/SOLUTION-ROLLOUT.md). Check all current and newly discovered buildable .NET repositories against the [mandatory solution standard](standards/CODING-STANDARDS.md). Register missing authorized work locally before coding. Keep project-free repositories free of empty solutions.
+
+Prioritize independent Data Access and CodeGen work, then DbOps, TestOps and Forge when eligible. Keep review-gate work separate. Respect writer partitions, never write another agent's implementation branch and batch related changes into one PR per repository. Resolve findings on your own branches and request independent review of updated heads. Refresh after each PR and continue until eligible work is exhausted or a genuine blocker or execution limit intervenes. Persist exact evidence, blockers, responsible parties and next actions. Codex never approves or merges. Never merge Azesp/factory-sandbox#45. Preserve mandatory protections, licensing, security, provider suitability, production pins and publication gates.
