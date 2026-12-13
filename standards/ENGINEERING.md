@@ -13,3 +13,9 @@ Internal numeric PK/FK (BIGINT default, INT for bounded tables), unique UUIDv7 p
 Acceptance criteria, code review, tests and evidence, security checks, documentation, status/handover, dependency and migration impact, GitHub issue traceability, PR and validated merge under standing authorization.
 
 Read standards/CODING-STANDARDS.md for canonical coding conventions and legacy comparison.
+
+## Execution eligibility
+
+Follow [execution trust](EXECUTION-TRUST.md). Branch protection is not
+a prerequisite for ordinary development, tests, CI or metadata verification.
+Configured rules, privileged operations and merge and release controls remain binding.

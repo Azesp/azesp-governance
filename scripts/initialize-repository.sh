@@ -11,7 +11,7 @@ prs=$(gh api --method GET "/repos/$repo/pulls" -f state=open -f head="Azesp:$bra
 count=$(jq -er 'if type == "array" then length else error("Expected PR array") end' <<< "$prs")
 if (( count > 0 )); then
   jq -er '.[].html_url' <<< "$prs"
-  echo "Initialization PR already open for $repo; readiness pending owner review; branch protection not applicable on Free tier"
+  echo "Initialization PR already open for $repo; readiness pending owner review; CI eligibility is independent of branch protection; retain configured rules"
   exit 0
 fi
 declare -A files
@@ -65,7 +65,7 @@ for path in "${!files[@]}"; do
   fi
 done
 if (( ${#missing[@]} == 0 )); then
-  echo "Initialization files present for $repo; CI acceptance still required; branch protection not applicable on Free tier"
+  echo "Initialization files present for $repo; CI acceptance still required; CI eligibility is independent of branch protection; retain configured rules"
   exit 0
 fi
 sha=$(gh api "/repos/$repo/git/ref/heads/$base" --jq .object.sha)

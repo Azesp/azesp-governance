@@ -28,7 +28,7 @@ PR validates manifest and regression tests without app secrets. Merge to main tr
 - [ ] Dedicated app installed and permissions approved, secrets configured securely.
 - [ ] Validate manifest, test authentication and one pilot, verify private repo.
 - [ ] Test automatic creation and initialization, rerun idempotently, test failure paths.
-- [ ] Establish template variants, CI, branch protections where supported, private package access.
+- [ ] Establish template variants, CI and private package access. Audit configured branch rules separately under [execution trust](../standards/EXECUTION-TRUST.md).
 - [ ] Record evidence, update status/handover, document outstanding issues.
 Keep this playbook current when setup, permissions, workflow behavior or troubleshooting changes. Kiro owns Jira; do not invent ticket IDs.
 
