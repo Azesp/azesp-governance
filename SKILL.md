@@ -13,6 +13,8 @@ Coordinate approved architecture, repository provisioning, engineering standards
 Follow approved scope, central single-writer coordination and authorization. No legacy writes, secrets, unapproved releases or destructive changes.
 ## Discovery
 Read [AGENTS](AGENTS.md), [context](CONTEXT.md), [architecture](ARCHITECTURE.md), [decision record](DECISIONS.md), [status and verified achievements](STATUS.md), [handover and next work](HANDOVER.md), [roadmap](ROADMAP.md), [engineering standards](standards/ENGINEERING.md) and [version suitability](standards/version-suitability.md). Reconcile these with actual GitHub issues, PRs and exact-head CI before choosing work. Do not treat historical milestones as current evidence.
+All human and automated reviewers must use the [mandatory finding format](planning/AGENT-REVIEW-PROTOCOL.md#actionable-findings) for every actionable finding in existing and newly onboarded repositories. Authors map each ID to fixes and evidence. Independent reviewers resolve or reopen each ID at the new head. Existing authority and merge gates remain unchanged.
+
 ## Continuation
 Select an approved unblocked issue, inspect source and dependencies, use isolated branches and canonical PR template, validate positive and negative cases, review exact head, merge only when applicable gates pass and the writer is authorized (Codex never merges), update living knowledge. Legacy repositories are read-only. No secrets, unapproved releases, destructive changes or paid infrastructure.
 ## Current rollout

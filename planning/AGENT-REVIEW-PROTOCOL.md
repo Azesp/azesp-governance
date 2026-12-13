@@ -18,8 +18,93 @@ For each item record pass, fail, or not-applicable with evidence and rationale:
 - Documentation, STATUS, HANDOVER, rollback, attribution, scope and mandatory gates.
 
 ## Findings and disposition
-Critical: security exposure, data loss or gate bypass. High: incorrect behavior, incompatible contract or missing mandatory evidence. Medium: material maintainability or test risk; block when acceptance affected. Low: optional improvement. Severity does not waive acceptance. Each finding records ID, severity, file/line or evidence reference, impact, correction, verification and blocking status.
+Critical: security exposure, data loss or gate bypass. High: incorrect behavior, incompatible contract or missing mandatory evidence. Medium: material maintainability or test risk; block when acceptance affected. Low: optional improvement. Severity does not waive acceptance. Use the mandatory [actionable findings](#actionable-findings) format below.
 Use accepted, changes-required, blocked or stale. Record nonblocking findings and linked follow-up where appropriate. Missing evidence is not a pass. Send actionable findings to active writer; continue independent work. Re-review changed heads, changed relevant base or changed gate evidence.
+
+## Actionable findings
+
+Every human reviewer, ChatGPT, Codex, Kiro, OpenCode, scheduled agent and
+automation must use this format for each actionable finding across existing
+and newly onboarded Azesp repositories. Post one block per finding in a
+review or comment. Use a stable ID unique within the PR and retain it across
+revisions. Copy the live full head SHA. Record the base and applicable CI
+in the surrounding review. Never invent identities, evidence or results.
+
+Classify a reproduced or directly demonstrated failure as a verified defect.
+Label an unconfirmed risk as a hypothesis and specify how to verify it.
+Label an optional suggestion nonblocking. A hypothesis alone is not proof
+of failure. Missing mandatory evidence can itself be a verified gap.
+List proposed tests separately from observed results. Use `N/A - reason` with a specific
+reason for any inapplicable test. Name the next actor within existing scope.
+
+### Copyable finding
+
+```text
+Finding ID: <stable ID>
+Classification: <verified defect | hypothesis | optional suggestion>
+Severity: <critical | high | medium | low>
+Status: <blocking | nonblocking>
+Reviewer and context: <identity, role and execution context>
+Reviewed head: <full 40-character commit SHA>
+Objective: <required outcome>
+Problem and evidence: <observed behavior and file/line or evidence link>
+Impact: <affected behavior or risk>
+Resolution: <specific correction or acceptable alternatives>
+Acceptance criteria: <measurable pass conditions>
+Positive test: <input and expected success>
+Negative test: <rejected input and expected failure>
+Regression test: <previous failure and expected behavior>
+Scope and restrictions: <boundaries and gates>
+Next action: <continuation step>
+Responsible party: <authorized actor>
+```
+
+### Worked example
+
+Synthetic example only. The revision and file below are fixtures, not
+evidence from an Azesp PR.
+
+```text
+Finding ID: EXPIRY-01
+Classification: verified defect
+Severity: high
+Status: blocking
+Reviewer and context: Example reviewer, independent offline fixture review
+Reviewed head: 0123456789abcdef0123456789abcdef01234567
+Objective: Deny evidence beginning at its UTC expiry instant.
+Problem and evidence: fixture.py:12 uses now <= expiry and returns true at equality.
+Impact: The runtime accepts stale evidence at the deadline.
+Resolution: Compare now < expiry using an explicit UTC clock.
+Acceptance criteria: Only the pre-expiry case returns true in the three boundary tests.
+Positive test: One microsecond before expiry returns true.
+Negative test: One microsecond after expiry returns false.
+Regression test: The exact deadline returns false on every run.
+Scope and restrictions: Do not extend deadlines or change any approval state.
+Next action: Correct the predicate and attach the boundary test results.
+Responsible party: Assigned fixture implementation writer
+```
+
+### Response and re-review
+
+The author maps each ID to the full fix commit, tests and results, evidence
+links and remaining blockers. If unresolved, state why and who acts next
+instead of inventing a fix. The independent reviewer checks the new head
+and base, reruns relevant checks and explicitly **resolves** or **reopens**
+each ID with the new full head SHA and evidence. An author reply does not
+resolve a review. Preserve finding history and never self-approve.
+
+```text
+Author response: <ID> | <fix SHA or unresolved reason> | <tests and results> | <evidence> | <blockers and next actor>
+Reviewer disposition: <ID> | <resolved or reopened> | <new full head SHA> | <verification evidence and next actor>
+```
+
+Retain historical reviews and existing structured submissions unchanged.
+For older open findings, supply missing context in a linked follow-up on
+the next review. New findings use this block alongside any required machine
+record. Do not replace the #174 submission schema or infer a pass from an
+empty finding list. CI checks the published format and examples only.
+This is a reviewer requirement, not native GitHub enforcement. Existing
+authority, writer boundaries, stale-review rules and merge gates still apply.
 
 ## Evidence and existing merge gates
 Record exact head/base SHA, PR/issue, actual reviewer/context/run ID (or unavailable), contributors, authority evidence, checklist, findings, disposition and CI links. Use review-evidence validator as structural preflight only; it cannot authenticate identity, evidence or permission. Independently inspect actual logs and report unresolved findings. Only an already-authorized merger may verify required checks/reviews, compliant PR description, ready state and mergeability. An already-authorized merger must re-fetch head and base immediately before regular merge with expected head SHA. Never bypass protection, self-merge, squash or rewrite history. Verify merged main and applicable post-merge checks before recording scoped roadmap acceptance. Do not infer acceptance from issue closure.
