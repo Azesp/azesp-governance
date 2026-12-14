@@ -27,3 +27,5 @@ Kiro and OpenCode use `kiro/<local-issue-id>-<slug>` and `opencode/<local-issue-
 
 ## Single-task execution
 Follow the mandatory [single-task focus and incremental delivery](AGENTS.md#single-task-focus-and-incremental-delivery-owner-directive-2026-12-13) rule on every resume. Deliver sequentially per agent; switch at genuine waits or blockers with safe committed/pushed checkpoints. Parallelism is across coordinated agents, not unrelated unfinished implementations within one agent.
+
+See [first-party source in isolated test fixtures](standards/dependency-management.md#first-party-source-in-isolated-test-fixtures) before compiling source from another repository.

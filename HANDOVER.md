@@ -1,5 +1,8 @@
 # Current handover
 
+## #216 test source rights
+Codex recorded the scope of the owner decision and the first CodeGen application. Check the exact evidence and blob hashes using standards/dependency-management.md. Recheck ownership separately. No package or production rights are implied.
+
 ## Review format and provider handover
 
 [Owner direction](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7672747200)
