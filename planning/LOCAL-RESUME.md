@@ -1,0 +1,9 @@
+# Local resume bootstrap
+
+One-time setup: clone Azesp/azesp-governance to a trusted local directory and install .kiro/steering/bootstrap.md into the Kiro workspace (or user steering location supported by the installed Kiro version). Preserve existing user files. Set AZESP_GOVERNANCE to the absolute clone path. Authenticate git and gh separately. Never embed credentials.
+
+Before every Resume/Continue, run scripts/resume.ps1 on Windows or scripts/resume.sh on Linux/WSL from that clone. The scripts fetch origin/main and display the immutable current AGENTS.md and review protocol without modifying the checkout. Read both before acting. Fetch the managed manifest at the same revision. Read centrally managed instructions directly from that revision rather than overwriting local steering. Local custom instructions cannot override central safety and scope rules.
+
+Discover repositories with paginated gh api orgs/Azesp/repos; reconcile with approved inventory, live issues, PRs, branches, claims and permissions. Clone missing approved repositories only into an explicitly selected workspace after verifying destination is absent. Fetch existing repositories without resetting, stashing, merging or switching dirty branches. Reconcile local work and remote heads before any write. Run the current live selector from a clean checkout of the fetched revision, not stale local scripts. Stop affected writes if fetch, authentication, provenance or reconciliation fails; report exact blocker. Never treat discovery as authorization.
+
+The bootstrap scripts are read-only with respect to working-tree files; git fetch updates remote refs. They do not automatically clone repositories or install steering. The agent performs those steps under existing authorization. Do not execute arbitrary remote scripts without inspecting them. Record fetched governance SHA and review evidence in handover.
