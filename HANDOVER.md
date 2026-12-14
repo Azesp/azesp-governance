@@ -1,5 +1,8 @@
 # Current handover
 
+## #216 test source rights
+Codex recorded the scope of the owner decision and the first CodeGen application. Check the exact evidence and blob hashes using standards/dependency-management.md. Recheck ownership separately. No package or production rights are implied.
+
 ## Review format and provider handover
 
 [Owner direction](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7672747200)
@@ -123,6 +126,3 @@ DevOps #79 policy CI 49112646133 at b4cedf8 passed the workflow and snapshot fix
 
 ## Reference-first steering (#207)
 Owner-approved documentation clarification: shared AGENTS guidance links standards/REFERENCE-FIRST.md. GoodLooks is an authorized read-only reference; actual access and reuse rights must be verified. Next: independent review and applicable CI, then authorized regular merge. No product task or gate changes.
-
-## #216 test source rights
-Codex recorded the scope of the owner decision and the first CodeGen application. Check the exact evidence and blob hashes using standards/dependency-management.md. Recheck ownership separately. No package or production rights are implied.
