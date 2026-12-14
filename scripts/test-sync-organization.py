@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import subprocess
@@ -44,6 +45,24 @@ class Tests(unittest.TestCase):
             g.assert_called_once()
             self.assertFalse((Path(d) / "sample").exists())
 
+    def test_paginated_discovery(self):
+        rows = [repo, dict(repo, name="other", description="two\nlines")]
+        payload = "\n".join(json.dumps(row) for row in rows) + "\n"
+        with patch.object(sync.shutil, "which", return_value="gh"), \
+                patch.object(sync.subprocess, "check_output", return_value=payload) as gh:
+            self.assertEqual(sync.discover(), rows)
+            command = gh.call_args.args[0]
+            self.assertIn("--paginate", command)
+            self.assertIn("--jq", command)
+            self.assertNotIn("--slurp", command)
+            for suffix in ("[", "{}", "null", json.dumps(repo), json.dumps(dict(repo, name="../unsafe"))):
+                gh.return_value = payload + suffix
+                with self.assertRaises(ValueError):
+                    sync.discover()
+            gh.side_effect = subprocess.CalledProcessError(1, "gh")
+            with self.assertRaises(subprocess.CalledProcessError):
+                sync.discover()
+
     def test_wrapper(self):
         base = Path(__file__).resolve().parent
         wrapper = (["pwsh", "-NoProfile", "-File", str(base / "sync-organization.ps1"), "-Workspace"]
@@ -51,7 +70,7 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="sync test ") as d:
             # A disposable executable shim supplies only an empty discovery response.
             gh = Path(d) / ("gh.cmd" if os.name == "nt" else "gh")
-            gh.write_text("@echo [[]]\n" if os.name == "nt" else "#!/bin/sh\necho '[[]]'\n")
+            gh.write_text("@exit /b 0\n" if os.name == "nt" else "#!/bin/sh\nexit 0\n")
             gh.chmod(0o700)
             env = dict(os.environ, PATH=d + os.pathsep + os.environ["PATH"])
             good = subprocess.run(wrapper + [d], env=env, capture_output=True, timeout=30)

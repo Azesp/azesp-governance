@@ -18,3 +18,9 @@ Check both an absent destination and an existing customized one. A missing
 leaf can still have a linked parent. Exercise the Windows junction and Linux
 link cases and verify the target remains empty. A failed clone may leave
 a reserved directory. Preserve it for manual reconciliation (#211 B01–B04).
+
+For #212 discovery on GitHub CLI 2.46, use paginated API output with
+`--jq '.[] | @json'`. That version rejects `--slurp`. Parse the full
+result before touching repositories. Test a malformed final record and
+an unsuccessful CLI exit. Verify every checkout HEAD before and after
+an authorized fetch-only run. A missing checkout grants no clone permission.
