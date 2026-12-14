@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "source": "Azesp/azesp-governance",
+  "ref": "refs/heads/main",
+  "mode": "read-at-fetched-sha",
+  "files": [
+    "AGENTS.md",
+    "planning/AGENT-REVIEW-PROTOCOL.md",
+    "planning/LOCAL-RESUME.md",
+    ".kiro/steering/bootstrap.md"
+  ],
+  "preserveLocalCustomizations": true
+}

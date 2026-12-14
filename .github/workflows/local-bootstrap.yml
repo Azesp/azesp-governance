@@ -1,0 +1,29 @@
+name: Local bootstrap validation
+on:
+  pull_request:
+    paths:
+      - 'scripts/*bootstrap*'
+      - 'scripts/resume.*'
+      - '.kiro/steering/**'
+      - 'planning/LOCAL-RESUME.md'
+      - '.github/workflows/local-bootstrap.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/test-local-bootstrap.py
+      - if: runner.os == 'Linux'
+        run: bash -n scripts/resume.sh
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'scripts/resume.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
