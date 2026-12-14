@@ -9,4 +9,43 @@ Discover repositories with paginated gh api orgs/Azesp/repos; reconcile with app
 The bootstrap scripts are read-only with respect to working-tree files; git fetch updates remote refs. They do not automatically clone repositories or install steering. The agent performs those steps under existing authorization. Do not execute arbitrary remote scripts without inspecting them. Record fetched governance SHA and review evidence in handover.
 
 ## Organization-wide refresh
-After fetching current governance, inspect the current sync scripts and run them from a clean current governance checkout. Windows: `powershell -File scripts/sync-organization.ps1 -Workspace C:\\Azesp -CloneMissing`. WSL: `bash scripts/sync-organization.sh ~/Azesp --clone-missing`. Requires Python 3, Git and authenticated gh with repository visibility. Choose an existing workspace; omit clone flag for fetch-only discovery of missing repositories. The sync command fetches existing repositories and fast-forwards only clean default branches with no local-only commits; preserves active branches and dirty files. Archived/disabled repositories are skipped. Missing inaccessible repositories cannot be enumerated; reconcile approved inventory separately. Do not infer write authority from clone access. Record failures and reconcile live claims before implementation. Existing bootstrap users read this current document even if their local adapter is stale.
+
+Inspect the scripts at the fetched revision and run from a clean governance
+checkout with authenticated Git and gh, Python 3 and an existing workspace.
+
+- Windows PowerShell: `./scripts/sync-organization.ps1 -Workspace C:\Azesp`
+- Linux or WSL: `bash scripts/sync-organization.sh ~/Azesp`
+
+Existing checkouts are fetch-only. The script fetches the explicit default
+branch to its remote tracking ref. It never advances or switches local
+branches. A clean status can hide ignored files that a fast-forward would
+overwrite. A RECONCILE result includes the fetched commit and exits nonzero.
+Inspect local work and use a separate clean checkout for that commit.
+Preserve dirty and active branches. Stop writes to any unresolved checkout.
+Never rely on stale tracking refs after a fetch failure.
+
+For missing repositories, explicitly name approved clones with
+`-CloneMissing codegen,templates` or `--clone-missing codegen templates`.
+Names must be visible, active and listed in planning/approved-repositories.json.
+An old bare clone flag fails. Inspect failed destinations manually before
+retrying. Reconcile missing and inaccessible inventory separately.
+Discovery grants no implementation authority.
+
+## Setup safety and recovery
+
+Run the reviewed wrappers with Python 3.10+ in a trusted workspace with
+exclusive write access during setup. The shared read-only preflight prints
+the fetched manifest and every required Markdown entry from one commit.
+If the governance checkout is stale or dirty, reconcile it separately.
+Never reset, stash or advance it automatically.
+
+For one-time setup, inspect the workspace and use
+`python -I -B scripts/local-bootstrap.py --workspace PATH --install-steering`.
+Optional `--clone-approved NAME ...` requires explicit approved, active names
+and absent destinations. The installer rejects linked steering parents,
+junctions, dangling files and changed customizations. It validates the
+selection before cloning and installs steering only after successful clones.
+A multi-repository setup is not atomic. If a clone fails, inspect all existing
+destinations and preserve them. Verify any completed clones through fetch-only
+refresh. Retry with only still-missing names. Never delete a failed destination
+without confirming ownership and its contents first.
