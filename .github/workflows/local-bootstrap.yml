@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/*bootstrap*'
       - 'scripts/resume.*'
+      - 'scripts/*sync-organization*'
+      - 'skills/**'
       - '.kiro/steering/**'
       - 'planning/LOCAL-RESUME.md'
       - '.github/workflows/local-bootstrap.yml'
@@ -18,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/test-local-bootstrap.py
+      - run: python scripts/test-sync-organization.py
+      - if: runner.os == 'Linux'
+        run: bash -n scripts/sync-organization.sh
       - if: runner.os == 'Linux'
         run: bash -n scripts/resume.sh
       - if: runner.os == 'Windows'
