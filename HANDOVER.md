@@ -119,3 +119,7 @@ Governance #195 tracks DevOps #79 at dc0f56a. Its policy job passed 10 provider 
 #194 review follow-up separates structure and expiry and adds offline sibling verification. Record #195 acceptance only after merge and main verification via #90. Preserve #174 partition.
 
 DevOps #79 policy CI 49112646133 at b4cedf8 passed the workflow and snapshot fixtures. #196 is queued after #195 per owner direction. Reconcile #194 with independent merge evidence first, then deliver #196 separately before template propagation.
+
+
+## Reference-first steering (#207)
+Owner-approved documentation clarification: shared AGENTS guidance links standards/REFERENCE-FIRST.md. GoodLooks is an authorized read-only reference; actual access and reuse rights must be verified. Next: independent review and applicable CI, then authorized regular merge. No product task or gate changes.
