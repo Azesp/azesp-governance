@@ -12,3 +12,9 @@ tracks paths ignored by a clean local clone. Require identical local HEAD and
 bytes, including a directory/file collision, and the exact incoming commit
 even with a narrow fetch refspec. A clean porcelain result cannot demonstrate
 that ignored data is safe. No workspace refresh is needed for this test.
+
+For installer changes also run `python -I -B scripts/test-local-bootstrap.py`.
+Check both an absent destination and an existing customized one. A missing
+leaf can still have a linked parent. Exercise the Windows junction and Linux
+link cases and verify the target remains empty. A failed clone may leave
+a reserved directory. Preserve it for manual reconciliation (#211 B01–B04).

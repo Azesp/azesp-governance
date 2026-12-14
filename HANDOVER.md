@@ -126,3 +126,8 @@ Owner-approved documentation clarification: shared AGENTS guidance links standar
 
 ## #212 local refresh
 Automatic advancement removed. Use planning/LOCAL-RESUME.md from reviewed main after acceptance. Preserve the suspension on older copies. Recheck wrapper and real-Git tests on both operating systems before rollout.
+
+#212 follow-up for #211 B01–B04. Both resume wrappers use a single reader
+for the complete fetched manifest. Preserve old checkouts, ignored paths,
+linked destinations and custom steering. Reproduce with the two bootstrap
+workflow test suites. Run setup only in a trusted exclusive workspace.

@@ -9,7 +9,7 @@ import subprocess
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], text=True, stderr=subprocess.PIPE).strip()
+    return subprocess.check_output(["git", *args], encoding="utf-8", stderr=subprocess.PIPE).strip()
 
 
 def is_link(path):
@@ -76,12 +76,7 @@ def refresh(root, repo, clone=False):
 def synchronize(root, repos, requested):
     approved = json.loads((Path(__file__).resolve().parents[1] /
                            "planning/approved-repositories.json").read_text(encoding="utf-8"))
-    names = {row["name"] for row in approved}
-    available = {row["name"] for row in repos if eligible(row)}
-    for name in requested:
-        validate_name(name)
-        if name not in names or name not in available:
-            raise ValueError("Unapproved or unavailable clone")
+    validate_selection(repos, requested, approved)
     failures = []
     for repo in sorted(repos, key=lambda r: r["name"]):
         try:
@@ -96,6 +91,17 @@ def synchronize(root, repos, requested):
         raise SystemExit("Refresh incomplete: " + ", ".join(failures))
 
 
+def validate_selection(repos, requested, approved):
+    if len(set(requested)) != len(requested):
+        raise ValueError("Repeated clone name")
+    names = {row["name"] for row in approved}
+    available = {row["name"] for row in repos if eligible(row)}
+    for name in requested:
+        validate_name(name)
+        if name not in names or name not in available:
+            raise ValueError("Unapproved or unavailable clone")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("workspace", type=Path)
@@ -104,13 +110,17 @@ def main():
     root = a.workspace.resolve(strict=True)
     if not root.is_dir():
         p.error("Workspace must be a directory")
+    synchronize(root, discover(), a.clone_missing)
+
+
+def discover():
     gh = shutil.which("gh")
     if not gh:
-        p.error("GitHub CLI unavailable")
+        raise ValueError("GitHub CLI unavailable")
     pages = json.loads(subprocess.check_output(
         [gh, "api", "--paginate", "--slurp", "orgs/Azesp/repos?per_page=100"],
         text=True, stderr=subprocess.PIPE))
-    synchronize(root, [repo for page in pages for repo in page], a.clone_missing)
+    return [repo for page in pages for repo in page]
 
 
 if __name__ == "__main__":

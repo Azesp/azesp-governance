@@ -30,3 +30,22 @@ Names must be visible, active and listed in planning/approved-repositories.json.
 An old bare clone flag fails. Inspect failed destinations manually before
 retrying. Reconcile missing and inaccessible inventory separately.
 Discovery grants no implementation authority.
+
+## Setup safety and recovery
+
+Run the reviewed wrappers with Python 3.10+ in a trusted workspace with
+exclusive write access during setup. The shared read-only preflight prints
+the fetched manifest and every required Markdown entry from one commit.
+If the governance checkout is stale or dirty, reconcile it separately.
+Never reset, stash or advance it automatically.
+
+For one-time setup, inspect the workspace and use
+`python -I -B scripts/local-bootstrap.py --workspace PATH --install-steering`.
+Optional `--clone-approved NAME ...` requires explicit approved, active names
+and absent destinations. The installer rejects linked steering parents,
+junctions, dangling files and changed customizations. It validates the
+selection before cloning and installs steering only after successful clones.
+A multi-repository setup is not atomic. If a clone fails, inspect all existing
+destinations and preserve them. Verify any completed clones through fetch-only
+refresh. Retry with only still-missing names. Never delete a failed destination
+without confirming ownership and its contents first.
