@@ -125,3 +125,6 @@ Prioritize independent Data Access and CodeGen work, then DbOps, TestOps and For
 
 ## Local agent bootstrap (owner direction 2026-12-14)
 Before every Resume or Continue, local agents must run the managed bootstrap preflight, fetch current central main, read its instructions and reconcile live repository/issue/PR/CI state. See [local resume bootstrap](planning/LOCAL-RESUME.md). Shared owner login is not itself a review blocker; follow the single-owner rule and review protocol. Never reset, stash, overwrite or discard local work automatically. Failed synchronization blocks affected writes; do not silently use stale governance.
+
+## Shared skills and organization refresh
+All agents consult skills/README.md and skills/shared-knowledge/SKILL.md before work and capture reusable learning at checkpoints through reviewed governance PRs. Local agents run organization refresh before task selection using the Windows or WSL wrapper documented in planning/LOCAL-RESUME.md. Clone opt-in covers accessible active Azesp repositories, not implementation authorization. Preserve dirty and active branches; report failures and block affected writes. Newly onboarded repositories inherit these central rules.
