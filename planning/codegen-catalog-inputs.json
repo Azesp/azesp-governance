@@ -1,0 +1,16 @@
+{
+  "authorization": "https://github.com/Azesp/codegen/pull/17#issuecomment-7686856164",
+  "owner": "Azesp",
+  "repository": "Azesp/data-access",
+  "commit": "735699577ac3cc34c5230dafde912741b7cdac70",
+  "consumer": "Azesp/codegen/tests/Azesp.CodeGen.Smoke/Azesp.CodeGen.Smoke.csproj",
+  "purpose": "Good Looks catalog isolated local and CI tests",
+  "packable": false,
+  "publish": false,
+  "redistribute": false,
+  "production": false,
+  "files": {
+    "src/Azesp.DataAccess/Query.cs": "dccef64c6076ec0aa0e37f7048656e74a2ff5de687e42d80937028456cd234ae",
+    "src/Azesp.DataAccess/SingleResult.cs": "24ec66be52080a725905b4cb2bc1073e83539ce8b70ffa19ae78fcbc7a00f3ff"
+  }
+}
