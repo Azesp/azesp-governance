@@ -123,3 +123,6 @@ DevOps #79 policy CI 49112646133 at b4cedf8 passed the workflow and snapshot fix
 
 ## Reference-first steering (#207)
 Owner-approved documentation clarification: shared AGENTS guidance links standards/REFERENCE-FIRST.md. GoodLooks is an authorized read-only reference; actual access and reuse rights must be verified. Next: independent review and applicable CI, then authorized regular merge. No product task or gate changes.
+
+## #212 local refresh
+Automatic advancement removed. Use planning/LOCAL-RESUME.md from reviewed main after acceptance. Preserve the suspension on older copies. Recheck wrapper and real-Git tests on both operating systems before rollout.
