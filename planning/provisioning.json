@@ -73,5 +73,11 @@
     "visibility": "public",
     "profile": "generic",
     "description": "Cloud-only YouTube content planning, approval and publishing studio"
+  },
+  {
+    "name": "magic-snake-designer",
+    "visibility": "public",
+    "profile": "generic",
+    "description": "Mobile-friendly 72-piece Magic Snake 3D designer and folding guide"
   }
 ]
