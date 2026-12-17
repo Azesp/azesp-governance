@@ -62,5 +62,21 @@
   {
     "name": "cube-puzzle-studio",
     "visibility": "public"
+  },
+  {
+    "name": "chess",
+    "visibility": "public"
+  },
+  {
+    "name": "ludo",
+    "visibility": "public"
+  },
+  {
+    "name": "snake-and-ladder",
+    "visibility": "public"
+  },
+  {
+    "name": "sudoku",
+    "visibility": "public"
   }
 ]
