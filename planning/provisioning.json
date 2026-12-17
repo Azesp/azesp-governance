@@ -85,5 +85,29 @@
     "visibility": "public",
     "profile": "generic",
     "description": "Original mobile-friendly 3D cube puzzle designer and animated solving guide"
+  },
+  {
+    "name": "chess",
+    "visibility": "public",
+    "profile": "generic",
+    "description": "Chess game and learning studio"
+  },
+  {
+    "name": "ludo",
+    "visibility": "public",
+    "profile": "generic",
+    "description": "Ludo board game"
+  },
+  {
+    "name": "snake-and-ladder",
+    "visibility": "public",
+    "profile": "generic",
+    "description": "Snakes and ladders board game"
+  },
+  {
+    "name": "sudoku",
+    "visibility": "public",
+    "profile": "generic",
+    "description": "Sudoku puzzle and learning studio"
   }
 ]
