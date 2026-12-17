@@ -134,3 +134,6 @@ Automatic advancement removed. Use planning/LOCAL-RESUME.md from reviewed main a
 for the complete fetched manifest. Preserve old checkouts, ignored paths,
 linked destinations and custom steering. Reproduce with the two bootstrap
 workflow test suites. Run setup only in a trusted exclusive workspace.
+
+## #212 portable discovery
+Codex tested paginated discovery with GitHub CLI 2.46.0. All 17 visible repositories were enumerated. The 12 matching checkout names retained their HEADs and five missing names were left alone. Re-run both bootstrap test suites on Windows and Linux before adoption.

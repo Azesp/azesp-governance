@@ -117,10 +117,30 @@ def discover():
     gh = shutil.which("gh")
     if not gh:
         raise ValueError("GitHub CLI unavailable")
-    pages = json.loads(subprocess.check_output(
-        [gh, "api", "--paginate", "--slurp", "orgs/Azesp/repos?per_page=100"],
-        text=True, stderr=subprocess.PIPE))
-    return [repo for page in pages for repo in page]
+    # gh 2.46 supports per-page jq filtering but not --slurp. Finish every
+    # page and validate all records before the first repository operation.
+    raw = subprocess.check_output(
+        [gh, "api", "--paginate", "orgs/Azesp/repos?per_page=100", "--jq", ".[] | @json"],
+        encoding="utf-8", stderr=subprocess.PIPE)
+    repos = []
+    names = set()
+    for line in raw.split("\n"):
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if (not isinstance(row, dict) or not isinstance(row.get("name"), str)
+                or not isinstance(row.get("owner"), dict)
+                or not isinstance(row["owner"].get("login"), str)
+                or not isinstance(row.get("default_branch"), str)
+                or type(row.get("archived")) is not bool or type(row.get("disabled")) is not bool):
+            raise ValueError("Invalid repository metadata")
+        validate_name(row["name"])
+        name = row["name"].casefold()
+        if name in names:
+            raise ValueError("Duplicate repository")
+        names.add(name)
+        repos.append(row)
+    return repos
 
 
 if __name__ == "__main__":
