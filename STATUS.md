@@ -164,3 +164,6 @@ DevOps #79 policy CI 49112646133 at b4cedf8 passed the workflow and snapshot fix
 
 ## Magic Snake designer provisioning (#219)
 Owner authorized the public generic repository and GitHub Pages target. Factory catalogue/manifest registration is proposed; repository creation, baseline readiness, product CI and Pages deployment are not yet verified. The independent browser-local prototype is a checkpoint only, not a release. See #219 for scope, local geometry test evidence and outstanding browser/physical calibration checks.
+
+## Cube puzzle studio provisioning (#221)
+Owner directed a separate factory registration PR for future cube-puzzle work. Repository lookup returned 404; registration proposed only, no product or deployment. Magic Snake #6 main deployment verified; #8 awaits review with both hosted workflows passing. No changes to existing factory pins or profiles.
