@@ -54,5 +54,9 @@
   {
     "name": "youtube-ai-studio",
     "visibility": "public"
+  },
+  {
+    "name": "magic-snake-designer",
+    "visibility": "public"
   }
 ]

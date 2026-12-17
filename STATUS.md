@@ -161,3 +161,6 @@ All eight rollout deliveries merged independently. Verified 31 successful push w
 #194 review follow-up separates structure and expiry and adds offline sibling verification. Record #195 acceptance only after merge and main verification via #90. Preserve #174 partition.
 
 DevOps #79 policy CI 49112646133 at b4cedf8 passed the workflow and snapshot fixtures. #196 is queued after #195 per owner direction. Reconcile #194 with independent merge evidence first, then deliver #196 separately before template propagation.
+
+## Magic Snake designer provisioning (#219)
+Owner authorized the public generic repository and GitHub Pages target. Factory catalogue/manifest registration is proposed; repository creation, baseline readiness, product CI and Pages deployment are not yet verified. The independent browser-local prototype is a checkpoint only, not a release. See #219 for scope, local geometry test evidence and outstanding browser/physical calibration checks.

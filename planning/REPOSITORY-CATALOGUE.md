@@ -52,3 +52,6 @@ Owner-approved #82: provision public Azesp/data-access through factory. Prioriti
 
 ## Owner decision checkpoint
 Canonical candidate API repository goodlooks-platform-api; provisioning still gated.
+
+## Approved Magic Snake designer (#219)
+Owner approved public `Azesp/magic-snake-designer` through the existing generic factory profile. Scope: standalone browser-local 72-piece puzzle editor and folding guide on free GitHub Pages; no login, backend, paid infrastructure or third-party source without verified reuse rights. Product and Pages deployment require repository-local issue, reviewed implementation, compatible CI and independent acceptance. Existing repository visibility and factory profiles remain unchanged.

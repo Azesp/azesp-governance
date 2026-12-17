@@ -137,3 +137,6 @@ workflow test suites. Run setup only in a trusted exclusive workspace.
 
 ## #212 portable discovery
 Codex tested paginated discovery with GitHub CLI 2.46.0. All 17 visible repositories were enumerated. The 12 matching checkout names retained their HEADs and five missing names were left alone. Re-run both bootstrap test suites on Windows and Linux before adoption.
+
+## Magic Snake designer (#219)
+Vikas + ChatGPT, interactive owner-directed factory-only registration (run ID unavailable). After independent review and exact-head CI, regular merge of the registration triggers the existing main-only factory. Verify provision job success, direct repository public visibility and required knowledge files; do not assume discovery grants write access. Then create the owning repository issue, import the approved independent source checkpoint, validate exact workflow/action versions and browser usability, and submit a separate product PR. Deploy to GitHub Pages only after applicable review and CI. No third-party Workbench source without verified reuse rights; no personal data, secrets or paid infrastructure. #219 records checkpoint and outstanding evidence.
