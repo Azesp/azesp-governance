@@ -79,5 +79,11 @@
     "visibility": "public",
     "profile": "generic",
     "description": "Mobile-friendly 72-piece Magic Snake 3D designer and folding guide"
+  },
+  {
+    "name": "cube-puzzle-studio",
+    "visibility": "public",
+    "profile": "generic",
+    "description": "Original mobile-friendly 3D cube puzzle designer and animated solving guide"
   }
 ]

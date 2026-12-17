@@ -55,3 +55,6 @@ Canonical candidate API repository goodlooks-platform-api; provisioning still ga
 
 ## Approved Magic Snake designer (#219)
 Owner approved public `Azesp/magic-snake-designer` through the existing generic factory profile. Scope: standalone browser-local 72-piece puzzle editor and folding guide on free GitHub Pages; no login, backend, paid infrastructure or third-party source without verified reuse rights. Product and Pages deployment require repository-local issue, reviewed implementation, compatible CI and independent acceptance. Existing repository visibility and factory profiles remain unchanged.
+
+## Approved cube puzzle studio (#221)
+Owner-directed public `Azesp/cube-puzzle-studio` through existing generic factory profile. Future original mobile-friendly cube-puzzle simulator, scramble, manual turns, solve guidance and browser-local states. Repository provisioning only; no product implementation or release, backend, paid infrastructure, or third-party copied interface/assets. Feature scope and dependencies reviewed independently later.

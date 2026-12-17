@@ -140,3 +140,6 @@ Codex tested paginated discovery with GitHub CLI 2.46.0. All 17 visible reposito
 
 ## Magic Snake designer (#219)
 Vikas + ChatGPT, interactive owner-directed factory-only registration (run ID unavailable). After independent review and exact-head CI, regular merge of the registration triggers the existing main-only factory. Verify provision job success, direct repository public visibility and required knowledge files; do not assume discovery grants write access. Then create the owning repository issue, import the approved independent source checkpoint, validate exact workflow/action versions and browser usability, and submit a separate product PR. Deploy to GitHub Pages only after applicable review and CI. No third-party Workbench source without verified reuse rights; no personal data, secrets or paid infrastructure. #219 records checkpoint and outstanding evidence.
+
+## Cube puzzle studio (#221)
+Vikas + ChatGPT interactive owner-directed (run ID unavailable). Review exact-head catalogue-only PR and applicable CI; regular merge triggers the main-only factory. Verify factory output, public visibility and seeded knowledge; later create owning-repository issue for original twisty-cube simulator and solving guide. Do not deploy or start paid services; keep current product work separate.
