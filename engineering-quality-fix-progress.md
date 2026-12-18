@@ -1,7 +1,7 @@
 # Engineering Quality Fix - Progress Report
 
 ## Summary
-Fixed engineering quality reporting defect across 7 affected Azesp repositories.
+Fixed engineering quality reporting defect across 6 affected Azesp C# repositories. Forge is correctly excluded as a non-.NET orchestration repository.
 
 ## Root Cause
 Affected repositories were running only the `project-knowledge` workflow job (knowledge validation only) instead of the full `quality` workflow that includes:
@@ -17,22 +17,25 @@ This caused the consolidated quality report to show green status based on knowle
 
 ## Affected Repositories
 
-| Repository | Status | PR/Branch |
-|---|---|---|
-| dbops | ✅ Fixed | kiro/12-disconnected-migrations |
-| testops | ✅ Fixed | kiro/12-loopback-api-assertions |
-| data-access | ✅ Fixed | kiro/12-quality-fixes |
-| codegen | ✅ Fixed | kiro/12-quality-fixes |
-| forge | ✅ Fixed | kiro/12-quality-fixes |
-| abstractions | ✅ Fixed | kiro/12-quality-fixes |
-| attributes | ✅ Fixed | kiro/12-quality-fixes |
+| Repository | Type | Status | PR/Branch |
+|---|---|---|---|
+| dbops | .NET | ✅ Fixed | kiro/12-disconnected-migrations |
+| testops | .NET | ✅ Fixed | kiro/12-loopback-api-assertions |
+| data-access | .NET | ✅ Fixed | kiro/12-quality-fixes |
+| codegen | .NET | ✅ Fixed | kiro/12-quality-fixes |
+| abstractions | .NET | ✅ Fixed | kiro/12-quality-fixes |
+| attributes | .NET | ✅ Fixed | kiro/12-quality-fixes |
+| forge | Orchestration | ✅ Correct | knowledge-only (no .NET code) |
 
 ## Changes Made
 
-### Workflow Updates (All 7 Repositories)
+### Workflow Updates (6 .NET Repositories)
 1. **Removed** `.github/workflows/project-knowledge.yml`
 2. **Created** `.github/workflows/quality.yml` with full quality pipeline
 3. **Updated** `.github/workflows/publish-quality.yml` with correct categories
+
+### Forge Configuration (Correct - No Changes Needed)
+Forge uses knowledge-only pipeline since it has no .NET source code or test projects.
 
 ### Factory Configuration Updates (azesp-governance)
 1. Updated `planning/factory-profiles.json`:
@@ -41,8 +44,8 @@ This caused the consolidated quality report to show green status based on knowle
    - Added `categories` and `requiredCheck` to generic profile
 
 2. Updated `planning/provisioning.json`:
-   - Applied `dotnet-library` profile to: dbops, testops, codegen, forge, data-access
-   - Applied `generic` profile with quality baseline to: abstractions, attributes
+   - Applied `dotnet-library` profile to: dbops, testops, codegen, data-access, abstractions, attributes
+   - **Removed** `dotnet-library` profile from forge (orchestration repo, no .NET code)
 
 ## Verification Evidence
 
@@ -94,15 +97,16 @@ This caused the consolidated quality report to show green status based on knowle
   - Missing required field detection
 
 ## Repository Factory Fix
-The repository factory now correctly applies the `quality` baseline to new repositories, preventing recurrence of this defect.
+The repository factory now correctly applies the `quality` baseline to .NET repositories, preventing recurrence of this defect. Non-.NET repositories (like Forge) correctly use knowledge-only pipeline.
 
 ## Governance Updates
 - Updated `planning/factory-profiles.json`
 - Updated `planning/provisioning.json`
 - Added documentation: `engineering-quality-fix-progress.md`
+- Fixed fix-engineering-quality.ps1: removed Forge (no .NET code)
 
 ## Next Steps
-1. Review and mergeDbOps #13
+1. Review and merge DbOps #13
 2. Review and merge TestOps #13
 3. Continue with remaining governance tasks (M06, M07 milestones)
 4. Monitor CI execution on all fixed repositories
