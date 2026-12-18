@@ -17,27 +17,32 @@
   {
     "name": "dbops",
     "description": "Azesp database lifecycle automation",
-    "visibility": "public"
+    "visibility": "public",
+    "profile": "dotnet-library"
   },
   {
     "name": "testops",
     "description": "Azesp testing lifecycle automation",
-    "visibility": "public"
+    "visibility": "public",
+    "profile": "dotnet-library"
   },
   {
     "name": "codegen",
     "description": "Azesp reusable compile-time attributes, generators and analyzers",
-    "visibility": "public"
+    "visibility": "public",
+    "profile": "dotnet-library"
   },
   {
     "name": "forge",
     "description": "Azesp scaffolding and external code generation orchestration",
-    "visibility": "public"
+    "visibility": "public",
+    "profile": "dotnet-library"
   },
   {
     "name": "data-access",
     "description": "Azesp shared SQL Server and PostgreSQL data access foundation",
-    "visibility": "public"
+    "visibility": "public",
+    "profile": "dotnet-library"
   },
   {
     "name": "factory-protected-test",
