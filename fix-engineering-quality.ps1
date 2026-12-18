@@ -2,12 +2,13 @@
 # Fix engineering quality workflows for affected repositories
 # This creates the full quality pipeline (build, test, quality, coverage, dependency-security, sbom, knowledge)
 
+# Note: Forge is NOT a .NET repository (no solution or test projects) - it uses knowledge-only pipeline
+
 $repositories = @(
     @{Name="dbops"; Solution="Azesp.DbOps.sln"; TestProject="tests/Azesp.DbOps.Tests/Azesp.DbOps.Tests.csproj"},
     @{Name="testops"; Solution="Azesp.TestOps.sln"; TestProject="tests/Azesp.TestOps.Tests/Azesp.TestOps.Tests.csproj"},
     @{Name="data-access"; Solution="Azesp.Data.sln"; TestProject="tests/Azesp.Data.Tests/Azesp.Data.Tests.csproj"},
     @{Name="codegen"; Solution="Azesp.CodeGen.sln"; TestProject="tests/Azesp.CodeGen.Tests/Azesp.CodeGen.Tests.csproj"},
-    @{Name="forge"; Solution="Azesp.Forge.sln"; TestProject="tests/Azesp.Forge.Tests/Azesp.Forge.Tests.csproj"},
     @{Name="abstractions"; Solution="Azesp.Abstractions.sln"; TestProject="tests/Azesp.Abstractions.Tests/Azesp.Abstractions.Tests.csproj"},
     @{Name="attributes"; Solution="Azesp.Attributes.sln"; TestProject="tests/Azesp.Attributes.Tests/Azesp.Attributes.Tests.csproj"}
 )
