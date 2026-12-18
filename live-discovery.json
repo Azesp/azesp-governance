@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "D:\repos\Azesp\repos\governance\scripts\select-resume-tasks.py", line 640, in <module>
+    snapshot = live_snapshot(data, mapping, fetch_live)
+  File "D:\repos\Azesp\repos\governance\scripts\select-resume-tasks.py", line 321, in live_snapshot
+    for repository in pages("orgs/Azesp/repos?type=all", fetch):
+  File "D:\repos\Azesp\repos\governance\scripts\select-resume-tasks.py", line 265, in pages
+    rows = fetch(f"{path}{separator}per_page=100&page={page}")
+  File "D:\repos\Azesp\repos\governance\scripts\select-resume-tasks.py", line 599, in fetch_live
+    result = subprocess.check_output(["gh", "api", path], text=True, timeout=GH_TIMEOUT)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.10_3.10.3056.0_x64__qbz5n2kfra8p0\lib\subprocess.py", line 421, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.10_3.10.3056.0_x64__qbz5n2kfra8p0\lib\subprocess.py", line 503, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.10_3.10.3056.0_x64__qbz5n2kfra8p0\lib\subprocess.py", line 971, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.10_3.10.3056.0_x64__qbz5n2kfra8p0\lib\subprocess.py", line 1456, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+FileNotFoundError: [WinError 2] The system cannot find the file specified
