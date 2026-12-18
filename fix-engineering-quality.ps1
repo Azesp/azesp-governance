@@ -15,7 +15,8 @@ $repositories = @(
 $baseDir = "d:\repos\Azesp\repos"
 
 foreach ($repo in $repositories) {
-    Write-Host "`n=== Processing $($repo.Name) ==="
+    Write-Host ""
+    Write-Host "=== Processing $($repo.Name) ==="
     
     $repoPath = Join-Path $baseDir $repo.Name
     $workflowsPath = Join-Path $repoPath ".github\workflows"
@@ -25,7 +26,7 @@ foreach ($repo in $repositories) {
     }
     
     # Create quality.yml
-    $qualityYaml = @"name: Engineering quality
+    $qualityYaml = "name: Engineering quality
 on:
   pull_request:
   push:
@@ -66,15 +67,14 @@ jobs:
     needs: [build, test, quality, coverage, dependency-security, sbom, knowledge]
     uses: Azesp/devops/.github/workflows/consolidated-report.yml@9985a028e175469cb470a7a9d2e557fefdd6c28c
     with:
-      expected-categories: build test code-quality coverage dependency-security sbom knowledge
-"@
+      expected-categories: build test code-quality coverage dependency-security sbom knowledge"
     
     $qualityPath = Join-Path $workflowsPath "quality.yml"
-    $qualityYaml | Set-Content -Path $qualityPath -Encoding utf8
+    Set-Content -Path $qualityPath -Value $qualityYaml -Encoding utf8 -NoNewline
     Write-Host "Created quality.yml"
     
     # Update publish-quality.yml
-    $publishYaml = @"name: Publish engineering quality
+    $publishYaml = "name: Publish engineering quality
 on:
   workflow_run:
     workflows: [Engineering quality]
@@ -89,11 +89,10 @@ jobs:
     with:
       source-workflow: Engineering quality
       source-workflow-path: .github/workflows/quality.yml
-      expected-categories: build test code-quality coverage dependency-security sbom knowledge
-"@
+      expected-categories: build test code-quality coverage dependency-security sbom knowledge"
     
     $publishPath = Join-Path $workflowsPath "publish-quality.yml"
-    $publishYaml | Set-Content -Path $publishPath -Encoding utf8
+    Set-Content -Path $publishPath -Value $publishYaml -Encoding utf8 -NoNewline
     Write-Host "Updated publish-quality.yml"
     
     # Remove old project-knowledge.yml
@@ -106,4 +105,5 @@ jobs:
     Write-Host "Done processing $($repo.Name)"
 }
 
-Write-Host "`n=== All repositories updated ==="
+Write-Host ""
+Write-Host "=== All repositories updated ==="
