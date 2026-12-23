@@ -143,3 +143,7 @@ Vikas + ChatGPT, interactive owner-directed factory-only registration (run ID un
 
 ## Cube puzzle studio (#221)
 Vikas + ChatGPT interactive owner-directed (run ID unavailable). Review exact-head catalogue-only PR and applicable CI; regular merge triggers the main-only factory. Verify factory output, public visibility and seeded knowledge; later create owning-repository issue for original twisty-cube simulator and solving guide. Do not deploy or start paid services; keep current product work separate.
+
+## Reporting #37
+
+Codex interactive. Checked Git diff and local skill references. Sandbox verification pending. Verify exact-head CI and downloads before acceptance. Independent review required. Order Governance, DevOps, Sandbox, Templates, then consumer pins.

@@ -167,3 +167,7 @@ Owner authorized the public generic repository and GitHub Pages target. Factory 
 
 ## Cube puzzle studio provisioning (#221)
 Owner directed a separate factory registration PR for future cube-puzzle work. Repository lookup returned 404; registration proposed only, no product or deployment. Magic Snake #6 main deployment verified; #8 awaits review with both hosted workflows passing. No changes to existing factory pins or profiles.
+
+## Reporting #37
+
+Shared policy, Kiro steering and reporting skill cover native evidence, disclosure and staged rollout.

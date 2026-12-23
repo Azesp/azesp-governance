@@ -1,6 +1,6 @@
 # Engineering quality reporting
 
-Status: proposed; enforcement requires factory-sandbox acceptance.
+Mandatory delivery standard on approval. Roll out enforcement only after Factory Sandbox acceptance.
 
 All new repositories must adopt centrally maintained, reviewed and SHA-pinned reusable workflows from Azesp/devops. Do not copy scanner implementations into product repositories.
 
@@ -22,3 +22,23 @@ Required reports must be validated, and missing or invalid evidence must fail th
 Validate positive and negative cases, manual entry points and cross-repository access in factory-sandbox before adopting the foundation in new product repositories. DbDeploy and API Tester creation remains gated on foundation acceptance.
 
 Kiro steering and repository templates must reference this policy and the approved reusable workflow versions. PRs must link an issue and provide execution evidence. Consolidated PR publication must not grant untrusted pull request code write access.
+
+## Minimum evidence for every stack
+
+DevOps owns execution adapters, collection, parsing, validation, rendering and publication. Keep each independently testable. Consumers select approved immutable workflows through Templates. Retain report.json v1 and add linked sidecars. Breaking changes require dual readers, a new schema version and migration instructions before producer rollout.
+
+Bind fresh output to repository, ref, tested SHA, PR head, run and attempt. Record OS, architecture, tool versions, sanitized commands, configuration, UTC bounds, monotonic elapsed time and exit codes per phase. Record restore separately. Never sum parallel durations. Publish each applicable category's summary and details JSON, offline HTML, Markdown, sanitized complete logs and permitted originals even on failure. Identify withheld evidence and unavailable fields. Required missing, malformed, stale, duplicate, contradictory or unsupported results fail closed. Separate optional and approved inapplicable checks. Propagate upstream failures even if parsers or uploaders succeed.
+
+- Build records must identify projects, paths, targets, outcomes including skips, measured timings where available, and diagnostics by project, code, severity, message and file position. Use MSBuild events for .NET, including SDK, runtime and MSBuild versions.
+- Keep every parameterized execution distinct. Include identifiers, project, assembly, namespace, type, method, display and qualified names, description, traits, category, timestamps, duration, outcome, skip reason, failure, exception type, trace and sanitized output where available. Reconcile native counters and emit failed cases as findings. Reject zero mandatory discovery.
+- Coverage must verify production modules, covered and missed lines and branches, counts and rates through assembly, namespace, class and method where supported, exclusions with reasons and configured threshold violations. Preserve Cobertura for Coverlet.MTP.
+- Include analyzer SARIF where supported, rule, severity, location, project, message and fix. Audit direct and transitive package versions, advisory IDs, severity, affected and fixed ranges where known and remediation. Preserve approved SPDX or CycloneDX with version, source, relationship and license. List evaluated knowledge rules, missing documentation or skills, convention breaches and fixes.
+- React and TypeScript use approved native package, compiler, lint, test and coverage evidence mapped to equivalent module, suite, function and source metrics. Other technologies use their native equivalents. Document differences.
+
+## Publication and rollout
+
+Bundle category metrics and durations, failure summaries, missing evidence, gate and validated relative detail links. Require accessible responsive tables, search, filters, sorting, grouping, expandable details and slowest ten tests and measured projects. Update one managed PR comment with commit, run, status table, failed projects, errors, failed tests, slow tests, threshold breaches, critical advisories and verified artifact downloads. Check run ownership, expiry and access. Never infer approval.
+
+Treat all evidence as untrusted. Isolate writers from execution. Escape HTML and Markdown, prevent mentions and withhold unsafe diagnostics. Remove credentials, tokens, headers, connection strings, environment values, sensitive URLs, personal data and exception payloads before upload. No public hosting. Withhold raw TRX and binary logs unless an approved restricted destination and retention are verified. Publish safe projections and state omissions.
+
+Require independent review in order Governance, DevOps, Sandbox acceptance, Templates, consumers. Inventory active callers and generated variants first. Validate CodeGen and Data Access, coordinate TestOps, DbOps and Forge with their writers, check Attributes and Abstractions for buildable scope, then remaining libraries, factory fixtures and other stacks. Record prior SHA, replay from clean checkout, inspect downloads, compare gates and revert the pin on regression.
