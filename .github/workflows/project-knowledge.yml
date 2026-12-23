@@ -8,42 +8,324 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        id: source
         with:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        id: validator
         with:
           repository: Azesp/azesp-governance
           ref: fec8303fa77b1083440b300e3a828627bc8f77b2
           path: .knowledge-validator
           persist-credentials: false
+      - name: Start monotonic knowledge timer
+        run: |
+          python3 -I - <<'START'
+          import datetime, json, os, pathlib, time
+          start = dict(ticks=time.monotonic_ns(), utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "knowledge-start").write_text(json.dumps(start))
+          START
+          cat > "$RUNNER_TEMP/knowledge-phase.py" <<'PHASE'
+          """Run only a named pinned validation phase. Never echo validator output."""
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import time
+          from datetime import datetime, timezone
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          phase = sys.argv[1]
+          argument = {"fixtures": "--test", "repository": "."}[phase]
+          command = [sys.executable, "-I", ".knowledge-validator/scripts/validate-project-knowledge.py", argument]
+          log = "knowledge-validation" if phase == "repository" else "knowledge-fixtures"
+          with (temp / log).open("wb") as stream:
+              start = time.monotonic_ns()
+              utc = datetime.now(timezone.utc).isoformat()
+              result = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT)
+              end = time.monotonic_ns()
+          record = dict(phase=phase, start=start, end=end, startedUtc=utc,
+                        endedUtc=datetime.now(timezone.utc).isoformat(), exitCode=result.returncode,
+                        runId=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                        sha=os.environ["GITHUB_SHA"])
+          (temp / (phase + ".json")).write_text(json.dumps(record))
+          sys.exit(result.returncode)
+          PHASE
       - name: Verify validator fixtures
         id: fixtures
-        run: python3 .knowledge-validator/scripts/validate-project-knowledge.py --test
+        run: python3 -I "$RUNNER_TEMP/knowledge-phase.py" fixtures
       - name: Validate repository knowledge
         id: repository
         if: always()
-        run: python3 .knowledge-validator/scripts/validate-project-knowledge.py .
+        run: python3 -I "$RUNNER_TEMP/knowledge-phase.py" repository
       - name: Produce knowledge report
         if: always()
         env:
+          EXPECTED_REPO: ${{ github.repository }}
+          EXPECTED_EVENT: ${{ github.event_name }}
+          EXPECTED_REF: ${{ github.ref }}
+          EXPECTED_RUN: ${{ github.run_id }}
+          EXPECTED_ATTEMPT: ${{ github.run_attempt }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          CHECKOUT_SHA: ${{ steps.source.outputs.commit }}
+          VALIDATOR_SHA: ${{ steps.validator.outputs.commit }}
           FIXTURES: ${{ steps.fixtures.outcome }}
           REPOSITORY: ${{ steps.repository.outcome }}
         run: |
-          python3 - <<'PY'
-          import json, os, pathlib
-          checks = {"fixtures": os.environ["FIXTURES"], "repository": os.environ["REPOSITORY"]}
-          passed = sum(v == "success" for v in checks.values())
-          skipped = sum(v == "skipped" for v in checks.values())
-          failed = len(checks) - passed - skipped
-          ok = passed == len(checks)
-          report = {"schemaVersion":"1.0","tool":{"name":"project-knowledge","version":"1"},"runId":os.environ["GITHUB_RUN_ID"],"category":"knowledge","status":"passed" if ok else "failed","durationMs":0,"summary":{"total":len(checks),"passed":passed,"failed":failed,"skipped":skipped,"warnings":0},"findings":[{"code":k,"severity":"high","message":"Knowledge check did not pass"} for k,v in checks.items() if v != "success"],"artifacts":[],"qualityGate":{"passed":ok}}
-          out = pathlib.Path("knowledge-report")
-          out.mkdir(exist_ok=True)
-          (out / "report.json").write_text(json.dumps(report))
+          python3 -I - <<'PY'
+          """Validate local project knowledge; no network or external dependencies."""
+          import argparse
+          import pathlib
+          import re
+          import tempfile
+          from urllib.parse import unquote, urlsplit
+
+          REQUIRED = ("SKILL.md", "AGENTS.md", "README.md", "ARCHITECTURE.md",
+                      "DECISIONS.md", "STATUS.md", "HANDOVER.md", "ROADMAP.md")
+
+
+          SECTIONS = ("Purpose", "End goal", "Capabilities", "Boundaries", "Discovery", "Continuation")
+
+          DIRECTORY_INDEXES = ("skills/README.md", "docs/README.md")
+
+
+          def validate(root, results=None):
+              def record(rule, passed):
+                  if results is not None:
+                      results[rule] = passed
+
+              errors = []
+              for name in REQUIRED + DIRECTORY_INDEXES:
+                  path = root / name
+                  present = path.is_file() and bool(path.read_text(encoding="utf-8").strip())
+                  record("document." + name, present)
+                  if not present:
+                      errors.append(f"Missing or empty: {name}")
+              agents = root / "AGENTS.md"
+              if agents.is_file():
+                  linked = bool(re.search(r"\]\((?:\./)?SKILL\.md\)", agents.read_text(encoding="utf-8")))
+                  record("agents.discovery", linked)
+              else:
+                  linked = None
+              if linked is False:
+                  errors.append("AGENTS.md must link local SKILL.md")
+              skill = root / "SKILL.md"
+              if skill.is_file():
+                  headings = set()
+                  fence = None
+                  for line in skill.read_text(encoding="utf-8").splitlines():
+                      marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+                      if marker:
+                          token = marker.group(1)
+                          if fence is None:
+                              fence = token
+                          elif token[0] == fence[0] and len(token) >= len(fence):
+                              fence = None
+                          continue
+                      if fence is None:
+                          match = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", line)
+                          if match:
+                              headings.add(match.group(1).casefold())
+                  for section in SECTIONS:
+                      record("skill." + section, section.casefold() in headings)
+                      if section.casefold() not in headings:
+                          errors.append("Missing SKILL section: " + section)
+              # Inline relative links in required documents; external URLs and
+              # fragment-only references are deliberately outside this offline check.
+              for name in REQUIRED + DIRECTORY_INDEXES:
+                  path = root / name
+                  if not path.is_file():
+                      continue
+                  valid_links = True
+                  fenced = False
+                  for line in path.read_text(encoding="utf-8").splitlines():
+                      if re.match(r"^\s*(?:\x60{3,}|~{3,})", line):
+                          fenced = not fenced
+                          continue
+                      if fenced:
+                          continue
+                      for match in re.finditer(r"\]\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)", line):
+                          target = match.group(1).strip("<>")
+                          try:
+                              url = urlsplit(target)
+                          except ValueError:
+                              valid_links = False
+                              errors.append(f"Invalid link in {name}: {target}")
+                              continue
+                          if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
+                              continue
+                          destination = (path.parent / unquote(url.path)).resolve()
+                          if root.resolve() not in (destination, *destination.parents) or not destination.exists():
+                              valid_links = False
+                              errors.append(f"Broken local link in {name}: {target}")
+                  record("links." + name, valid_links)
+              return errors
+
+
+          """Embed alongside the structured validator so callers never supply executable code."""
+          import json
+          import os
+          import time
+          from datetime import datetime, timezone
+
+
+          import platform
+          import re
+
+          PIN = "fec8303fa77b1083440b300e3a828627bc8f77b2"
+
+
+          def provenance(env, omissions):
+              fields = {}
+              def field(key, source, pattern, expected):
+                  value = env.get(source, "")
+                  if not re.fullmatch(pattern, value) or value != expected:
+                      omissions[key] = "Unavailable or inconsistent with workflow context"
+                      value = None
+                  fields[key] = value
+
+              sha = r"(?!0{40}$)[0-9a-f]{40}"
+              field("repository", "GITHUB_REPOSITORY", r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", env.get("EXPECTED_REPO"))
+              field("sha", "GITHUB_SHA", sha, env.get("CHECKOUT_SHA"))
+              field("runId", "GITHUB_RUN_ID", r"[1-9][0-9]{0,19}", env.get("EXPECTED_RUN"))
+              field("attempt", "GITHUB_RUN_ATTEMPT", r"[1-9][0-9]{0,9}", env.get("EXPECTED_ATTEMPT"))
+              field("event", "GITHUB_EVENT_NAME", r"pull_request|push|workflow_dispatch|schedule|merge_group", env.get("EXPECTED_EVENT"))
+              field("runnerOS", "RUNNER_OS", "Linux", "Linux")
+              field("architecture", "RUNNER_ARCH", "X64|ARM64", {"x86_64": "X64", "aarch64": "ARM64"}.get(platform.machine()))
+              field("validatorRevision", "VALIDATOR_SHA", sha, PIN)
+              fields["python"] = platform.python_version()
+              pr = fields["event"] == "pull_request"
+              if pr:
+                  field("prHeadSha", "PR_HEAD", sha, env.get("PAYLOAD_HEAD"))
+              elif fields["event"] and not env.get("PR_HEAD") and not env.get("PAYLOAD_HEAD"):
+                  omissions["prHeadSha"] = "Not applicable for " + fields["event"]
+              else:
+                  fields["prHeadSha"] = None
+                  omissions["prHeadSha"] = "Contradictory or unavailable event identity"
+              pattern = r"refs/pull/[1-9][0-9]*/merge" if pr else r"refs/(heads|tags)/[A-Za-z0-9_.+/-]+"
+              field("ref", "GITHUB_REF", pattern, env.get("EXPECTED_REF"))
+              return fields
+
+
+          def phase_evidence(temp, name, status, identity, lower, upper):
+              try:
+                  row = json.loads((temp / (name + ".json")).read_text())
+                  if row["phase"] != name or any(row[k] != identity[k] for k in ("sha", "runId", "attempt")):
+                      return None
+                  start, end, code = row["start"], row["end"], row["exitCode"]
+                  if not all(type(x) is int for x in (start, end, code)) or not lower <= start <= end <= upper:
+                      return None
+                  if not -127 <= code <= 255 or status != ("success" if code == 0 else "failure"):
+                      return None
+                  stamps = [datetime.fromisoformat(row[k]) for k in ("startedUtc", "endedUtc")]
+                  if any(t.utcoffset() != timezone.utc.utcoffset(None) for t in stamps):
+                      return None
+                  arg = "--test" if name == "fixtures" else "."
+                  return dict(startedUtc=stamps[0].isoformat(), endedUtc=stamps[1].isoformat(),
+                              durationMs=(end-start)//1_000_000, outcome=status, exitCode=code,
+                              command=["python3", "-I", ".knowledge-validator/scripts/validate-project-knowledge.py", arg],
+                              configuration="isolated-offline"), end
+              except (OSError, KeyError, ValueError, TypeError, OverflowError):
+                  return None
+
+
+          def produce(root, temp, out, env):
+              end = time.monotonic_ns()
+              utc = datetime.now(timezone.utc).isoformat()
+              start_utc = duration = None
+              try:
+                  start = json.loads((temp / "knowledge-start").read_text())
+                  ticks = start["ticks"]
+                  stamp = datetime.fromisoformat(start["utc"])
+                  if type(ticks) is int and 0 < ticks <= end and stamp.utcoffset() == timezone.utc.utcoffset(None):
+                      duration = (end - ticks) // 1_000_000
+                      start_utc = stamp.isoformat()
+              except (OSError, ValueError, TypeError, KeyError, OverflowError):
+                  pass
+
+              rules = []
+              def add(code, result, remedy):
+                  state = "passed" if result is True else "failed" if result is False else "unavailable"
+                  rules.append(dict(id=code, outcome=state, remediation=None if result is True else remedy))
+
+              add("execution.timing", duration is not None, "Restore monotonic start and UTC metadata")
+              omissions = {"validatorOutput": "Withheld because diagnostics may contain untrusted repository content",
+                           "restore": "Not applicable to standard-library offline validation"}
+              identity = provenance(env, omissions)
+              add("execution.identity", all(identity.values()), "Verify checkout, event, runner and workflow identity")
+              if duration is None:
+                  omissions["durationMs"] = "Missing or invalid monotonic start"
+              lower = ticks if duration is not None else None
+              phases = {}
+              checks = {}
+              for phase in ("fixtures", "repository"):
+                  status = env.get(phase.upper())
+                  checks[phase] = status if status in ("success", "failure", "skipped", "cancelled") else "unavailable"
+                  evidence = phase_evidence(temp, phase, checks[phase], identity, lower, end)
+                  if evidence:
+                      phases[phase], lower = evidence
+                  else:
+                      phases[phase] = None
+                      omissions[phase] = "Phase metadata missing, stale or inconsistent with step result"
+                  add("execution." + phase, bool(evidence) and checks[phase] == "success",
+                      "Verify pinned " + phase + " outcome, timing and exit code")
+              try:
+                  log = (temp / "knowledge-validation").read_bytes()
+                  usable = bool(log.strip()) and (checks["repository"] != "success" or
+                                                  log.strip() == b"Project knowledge structure passed")
+              except OSError:
+                  usable = False
+              add("execution.log", usable, "Restore the pinned validation log and check its exit status")
+              expected = {"agents.discovery": "Link SKILL.md from AGENTS.md"}
+              for doc in REQUIRED + DIRECTORY_INDEXES:
+                  expected["document." + doc] = "Restore nonempty " + doc
+                  expected["links." + doc] = "Repair local links in " + doc
+              for section in SECTIONS:
+                  expected["skill." + section] = "Restore SKILL.md heading " + section
+              results = {}
+              try:
+                  errors = validate(root, results)
+                  complete = set(results) == set(expected) and all(type(v) is bool for v in results.values())
+                  consistent = complete and (not errors) == all(results.values()) == (checks["repository"] == "success")
+              except Exception:
+                  # Repository paths and exception messages are untrusted.
+                  consistent = False
+              add("execution.reconcile", consistent, "Reconcile structured rules with pinned validation")
+              for code, remedy in expected.items():
+                  add(code, results.get(code), remedy)
+              findings = [dict(code=r["id"], severity="high", message=r["remediation"])
+                          for r in rules if r["outcome"] != "passed"]
+              ok = not findings
+              summary = dict(total=len(rules), passed=len(rules)-len(findings), failed=len(findings), skipped=0, warnings=0)
+              report = dict(schemaVersion="1.0", tool=dict(name="project-knowledge", version="1"),
+                            runId=identity["runId"] or "unavailable", category="knowledge", status="passed" if ok else "failed",
+                            durationMs=duration, summary=summary, findings=findings,
+                            artifacts=[dict(type="json", path="knowledge-details.json")], qualityGate=dict(passed=ok))
+              details = dict(checks=checks, rules=rules, startedUtc=start_utc, endedUtc=utc,
+                             durationMs=duration, remediation=[f["message"] for f in findings],
+                             phases=phases, omissions=omissions, **identity)
+              out.mkdir()
+              for name, data in (("knowledge-details", details), ("report", report)):
+                  (out / (name + ".json")).write_text(json.dumps(data, indent=2))
+              return ok
+
+
+          if __name__ == "__main__":
+              try:
+                  event = json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+                  os.environ["PAYLOAD_HEAD"] = event.get("pull_request", {}).get("head", {}).get("sha", "")
+              except (OSError, ValueError, KeyError, AttributeError, TypeError):
+                  os.environ["PAYLOAD_HEAD"] = "invalid"
+              raise SystemExit(0 if produce(pathlib.Path.cwd(), pathlib.Path(os.environ["RUNNER_TEMP"]),
+                                            pathlib.Path(os.environ["RUNNER_TEMP"]) / "knowledge-report", os.environ) else 1)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: quality-report-knowledge-${{ github.run_attempt }}
-          path: knowledge-report/
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/knowledge-report/knowledge-details.json
+            ${{ runner.temp }}/knowledge-report/report.json
           if-no-files-found: error

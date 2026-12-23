@@ -1,5 +1,9 @@
 # Current handover
 
+## Single active implementation PR
+
+Resume from Governance #90 and the live selector. At this checkpoint only Governance #227 is active. For GOV-227-05 compare the downloaded knowledge sidecar to the exact PR head, tested merge, workflow run and attempt. Verify phase timings and exits, v1 schema and withheld output. See [independent dispositions](https://github.com/Azesp/azesp-governance/pull/227#issuecomment-7993022882). Check exact-head evidence on #227, request independent re-review and preserve all parked branches. After authorized merge verify main and refresh DevOps before #84. Follow AGENTS.md for documented blockers and safe return. This snapshot yields to newer verified #90 records.
+
 ## #216 test source rights
 Codex recorded the scope of the owner decision and the first CodeGen application. Check the exact evidence and blob hashes using standards/dependency-management.md. Recheck ownership separately. No package or production rights are implied.
 
@@ -33,7 +37,7 @@ R01 #42 · Review clean-environment and package verification in the #163 follow-
 R03 #141 · Codex preparation after #158. Verify all nine negative fixtures fail in both paths before binding, in both alias orders. Read the [pilot and proposed rules](planning/architecture/R03-SHARED-CONTRACTS.md#review-cases-following-156) and [R00 source disposition](planning/assessments/R00-SOURCE-RECONCILIATION.md). Reproduce both steps in the [R03 workflow](.github/workflows/r03-contracts.yml). Reviewers should check rejection of lost sensitive markers, hidden properties and duplicate keys. Owner decision #141 (7653176396) defers public IIdentifier and places relational contracts in Data Access. Reconcile signatures through #88. No package or provider implementation, task acceptance or provisioning is implied.
 
 ## Prior proposal checkpoint
-Codex owns R03 preparation under [#141](https://github.com/Azesp/azesp-governance/issues/141) and R01 suitability. Review the [proposed packages](planning/architecture/R03-SHARED-CONTRACTS.md) and the PR head CI. Reproduce with `python3 -B scripts/check-r03-contracts.py /path/to/verified-sdk-root` using the [isolated workflow](.github/workflows/r03-contracts.yml). ChatGPT retains R00 and independent review. Coordinate #88 and #61 with Kiro and any active writers. Under the [available-agent policy](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651667286), authorized agents may analyze unstarted work. Check live writers and post a nonoverlapping claim before preparation writes. Preserve active claims and implementation gates. No acceptance or provisioning from a green fixture.
+Codex owns R03 preparation under [#141](https://github.com/Azesp/azesp-governance/issues/141) and R01 suitability. Review the [proposed packages](planning/architecture/R03-SHARED-CONTRACTS.md) and the PR head CI. Reproduce with `python3 -B scripts/check-r03-contracts.py /path/to/verified-sdk-root` using the [isolated workflow](.github/workflows/r03-contracts.yml). ChatGPT retains R00 and independent review. Coordinate #88 and #61 with Codex and any active writers. Under the [available-agent policy](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7651667286), authorized agents may analyze unstarted work. Check live writers and post a nonoverlapping claim before preparation writes. Preserve active claims and implementation gates. No acceptance or provisioning from a green fixture.
 
 ## Prior discovery checkpoint
 For [#138](https://github.com/Azesp/azesp-governance/issues/138), rerun `python3 scripts/select-resume-tasks.py --live` with authenticated gh. Reconcile visible repositories with the catalogue, verify #90 decision 7645285690 and inspect open PR heads, reviews and assignments. Check [DevOps #74](https://github.com/Azesp/devops/pull/74) and [Templates #35](https://github.com/Azesp/templates/pull/35) independently. The output contains issue text and must stay private. Review flags require inspection. They do not grant or revoke writer authority.
@@ -143,3 +147,11 @@ Vikas + ChatGPT, interactive owner-directed factory-only registration (run ID un
 
 ## Cube puzzle studio (#221)
 Vikas + ChatGPT interactive owner-directed (run ID unavailable). Review exact-head catalogue-only PR and applicable CI; regular merge triggers the main-only factory. Verify factory output, public visibility and seeded knowledge; later create owning-repository issue for original twisty-cube simulator and solving guide. Do not deploy or start paid services; keep current product work separate.
+
+## Reporting #37
+
+Codex interactive. Checked Git diff and local skill references. Sandbox verification pending. Verify exact-head CI and downloads before acceptance. Independent review required. Order Governance, DevOps, Sandbox, Templates, then consumer pins.
+
+## Owner-directed implementation transfer
+
+Codex interactive now owns the remaining Kiro implementation queue. Retain Kiro attribution on TestOps kiro/12-loopback-api-assertions, DbOps kiro/12-disconnected-migrations and the two kiro/12-quality-fixes branches in Attributes and Abstractions. No wait for Kiro. Preserve existing PRs and enforce the original offline package proofs. Recheck #90 and active heads before handback. Product fixes need independent review and reviewed reporting pins before adoption. Never substitute synthetic provider results for live acceptance.

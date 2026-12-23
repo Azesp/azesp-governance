@@ -1,5 +1,9 @@
 # Current status
 
+## Single active implementation PR
+
+Codex interactive, owner-directed, run ID unavailable. Governance #227 implements monotonic knowledge timing, structured rules and diagnostic failure tests. Independent review resolved GOV-227-01 through GOV-227-04 at e2e9fbcbae5209411ff04a18c438dd24fe311d07. GOV-227-05 adds run identity and measured phase evidence. Fourteen producer tests passed locally. Independent approval and authorized merge remain required. The ordered registry starts with Governance #227, DevOps #84, Factory Sandbox #51, Templates #41, TestOps #13, DbOps #13, Attributes #6 and Abstractions #6. Apply one active implementation PR across repositories. Older priority lists are historical.
+
 ## Review format and provider handover
 
 [Owner direction](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7672747200)
@@ -167,3 +171,11 @@ Owner authorized the public generic repository and GitHub Pages target. Factory 
 
 ## Cube puzzle studio provisioning (#221)
 Owner directed a separate factory registration PR for future cube-puzzle work. Repository lookup returned 404; registration proposed only, no product or deployment. Magic Snake #6 main deployment verified; #8 awaits review with both hosted workflows passing. No changes to existing factory pins or profiles.
+
+## Reporting #37
+
+Shared policy, Kiro steering and reporting skill cover native evidence, disclosure and staged rollout.
+
+## Owner-directed implementation transfer
+
+Codex interactive now owns the remaining Kiro implementation queue. Retain Kiro attribution on TestOps kiro/12-loopback-api-assertions, DbOps kiro/12-disconnected-migrations and the two kiro/12-quality-fixes branches in Attributes and Abstractions. No wait for Kiro. Preserve existing PRs and enforce the original offline package proofs. Recheck #90 and active heads before handback. Product fixes need independent review and reviewed reporting pins before adoption. Never substitute synthetic provider results for live acceptance.

@@ -14,14 +14,25 @@ SECTIONS = ("Purpose", "End goal", "Capabilities", "Boundaries", "Discovery", "C
 DIRECTORY_INDEXES = ("skills/README.md", "docs/README.md")
 
 
-def validate(root):
+def validate(root, results=None):
+    def record(rule, passed):
+        if results is not None:
+            results[rule] = passed
+
     errors = []
     for name in REQUIRED + DIRECTORY_INDEXES:
         path = root / name
-        if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+        present = path.is_file() and bool(path.read_text(encoding="utf-8").strip())
+        record("document." + name, present)
+        if not present:
             errors.append(f"Missing or empty: {name}")
     agents = root / "AGENTS.md"
-    if agents.is_file() and not re.search(r"\]\((?:\./)?SKILL\.md\)", agents.read_text(encoding="utf-8")):
+    if agents.is_file():
+        linked = bool(re.search(r"\]\((?:\./)?SKILL\.md\)", agents.read_text(encoding="utf-8")))
+        record("agents.discovery", linked)
+    else:
+        linked = None
+    if linked is False:
         errors.append("AGENTS.md must link local SKILL.md")
     skill = root / "SKILL.md"
     if skill.is_file():
@@ -41,6 +52,7 @@ def validate(root):
                 if match:
                     headings.add(match.group(1).casefold())
         for section in SECTIONS:
+            record("skill." + section, section.casefold() in headings)
             if section.casefold() not in headings:
                 errors.append("Missing SKILL section: " + section)
     # Inline relative links in required documents; external URLs and
@@ -49,6 +61,7 @@ def validate(root):
         path = root / name
         if not path.is_file():
             continue
+        valid_links = True
         fenced = False
         for line in path.read_text(encoding="utf-8").splitlines():
             if re.match(r"^\s*(?:\x60{3,}|~{3,})", line):
@@ -61,13 +74,16 @@ def validate(root):
                 try:
                     url = urlsplit(target)
                 except ValueError:
+                    valid_links = False
                     errors.append(f"Invalid link in {name}: {target}")
                     continue
                 if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
                     continue
                 destination = (path.parent / unquote(url.path)).resolve()
                 if root.resolve() not in (destination, *destination.parents) or not destination.exists():
+                    valid_links = False
                     errors.append(f"Broken local link in {name}: {target}")
+        record("links." + name, valid_links)
     return errors
 
 

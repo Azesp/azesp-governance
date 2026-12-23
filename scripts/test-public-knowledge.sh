@@ -24,8 +24,12 @@ if PRIVATE=true bash scripts/initialize-public-knowledge.sh data-access; then ex
 if bash scripts/initialize-public-knowledge.sh unapproved; then exit 1; fi
 test -z "$(git --git-dir="$REMOTE" for-each-ref)"
 bash scripts/initialize-public-knowledge.sh data-access
-test "$(git --git-dir="$REMOTE" ls-tree -r --name-only main | wc -l)" -eq 13
-for path in skills/README.md docs/README.md .github/workflows/project-knowledge.yml .github/workflows/publish-quality.yml; do
+# Data Access uses the pinned library profile. Check every expected path.
+python3 scripts/profile-manifest.py data-access | jq -r '.requiredFiles[]' | LC_ALL=C sort > "$tmp/expected"
+git --git-dir="$REMOTE" ls-tree -r --name-only main | LC_ALL=C sort > "$tmp/actual"
+diff -u "$tmp/expected" "$tmp/actual"
+git --git-dir="$REMOTE" show main:AGENTS.md | grep -q 'single active implementation PR'
+for path in skills/README.md docs/README.md .github/workflows/quality.yml .github/workflows/solutions.yml .github/workflows/publish-quality.yml; do
   git --git-dir="$REMOTE" show "main:$path" >/dev/null
 done
 before=$(git --git-dir="$REMOTE" rev-parse main)
@@ -41,6 +45,8 @@ printf '%s\n' '[{"name":"future-product","visibility":"public"}]' > "$tmp/fixtur
 python3 "$tmp/fixture/scripts/render-public-knowledge.py" future-product "$tmp/generated"
 python3 scripts/validate-project-knowledge.py "$tmp/generated"
 python3 scripts/validate-capability-drift.py "$tmp/generated" --manifest planning/public-product-capabilities.json
+test "$(find "$tmp/generated" -type f | wc -l)" -eq 13
+grep -q 'single active implementation PR' "$tmp/generated/AGENTS.md"
 grep -q 'Approved future product' "$tmp/generated/README.md"
 mkdir "$tmp/rejected"
 if python3 "$tmp/fixture/scripts/render-public-knowledge.py" unapproved "$tmp/rejected"; then exit 1; fi

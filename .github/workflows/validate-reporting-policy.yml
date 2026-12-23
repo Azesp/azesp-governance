@@ -12,13 +12,18 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - run: |
+          python3 -I -B scripts/embed-knowledge.py --check
+          python3 -I -B scripts/test-knowledge-report.py -v
+          python3 -I -B scripts/validate-project-knowledge.py --test
           python3 - <<'PY'
           from pathlib import Path
           policy = Path("standards/engineering-quality-reporting.md").read_text()
           steering = Path(".kiro/steering/engineering-quality-reporting.md").read_text()
-          for term in ("TRX", "Cobertura", "SARIF", "CycloneDX", "SPDX", "Container security", "DbDeploy", "API Tester", "factory-sandbox", "SHA-pinned", "missing or invalid"):
+          for term in ("TRX", "Cobertura", "SARIF", "CycloneDX", "SPDX", "Container security", "DbOps", "TestOps", "factory-sandbox", "SHA-pinned", "missing or invalid"):
               assert term in policy, term
           assert steering.startswith("---\ninclusion: always\n---")
           assert "standards/engineering-quality-reporting.md" in steering
           assert "foundation acceptance" in steering
           PY
+  knowledge:
+    uses: ./.github/workflows/project-knowledge.yml
