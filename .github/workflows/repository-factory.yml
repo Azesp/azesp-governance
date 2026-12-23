@@ -50,7 +50,13 @@ jobs:
             dir=$(mktemp -d)
             python3 scripts/render-public-knowledge.py "$name" "$dir"
             python3 scripts/validate-project-knowledge.py "$dir"
-            python3 scripts/validate-capability-drift.py "$dir" --manifest planning/public-product-capabilities.json
+            manifest=planning/public-product-capabilities.json
+            if jq -e --arg name "$name" 'any(.[]; .name == $name and .profile == "dotnet-library")' planning/provisioning.json >/dev/null; then
+              manifest="$RUNNER_TEMP/$name-library.json"
+              python3 scripts/profile-manifest.py "$name" > "$manifest"
+            fi
+            python3 scripts/validate-capability-drift.py "$dir" --manifest "$manifest"
+            grep -q 'single active implementation PR' "$dir/AGENTS.md"
             if python3 scripts/render-public-knowledge.py "$name" "$dir"; then exit 1; fi
             rm -r "$dir"
           done
