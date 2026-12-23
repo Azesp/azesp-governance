@@ -171,3 +171,7 @@ Owner directed a separate factory registration PR for future cube-puzzle work. R
 ## Reporting #37
 
 Shared policy, Kiro steering and reporting skill cover native evidence, disclosure and staged rollout.
+
+## Owner-directed implementation transfer
+
+Codex interactive now owns the remaining Kiro implementation queue. Retain Kiro attribution on TestOps kiro/12-loopback-api-assertions, DbOps kiro/12-disconnected-migrations and the two kiro/12-quality-fixes branches in Attributes and Abstractions. No wait for Kiro. Preserve existing PRs and enforce the original offline package proofs. Recheck #90 and active heads before handback. Product fixes need independent review and reviewed reporting pins before adoption. Never substitute synthetic provider results for live acceptance.
