@@ -1,5 +1,9 @@
 # Current status
 
+## Single active implementation PR
+
+Codex interactive, owner-directed, run ID unavailable. Governance #227 implements monotonic knowledge timing, structured rules and diagnostic failure tests. Nine producer tests passed locally. Independent approval and authorized merge remain required. The ordered registry starts with Governance #227, DevOps #84, Factory Sandbox #51, Templates #41, TestOps #13, DbOps #13, Attributes #6 and Abstractions #6. Apply one active implementation PR across repositories. Older priority lists are historical.
+
 ## Review format and provider handover
 
 [Owner direction](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7672747200)

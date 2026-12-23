@@ -1,5 +1,15 @@
 {
   "schemaVersion": 1,
+  "implementationOrder": [
+    "Azesp/azesp-governance#227",
+    "Azesp/devops#84",
+    "Azesp/factory-sandbox#51",
+    "Azesp/templates#41",
+    "Azesp/testops#13",
+    "Azesp/dbops#13",
+    "Azesp/attributes#6",
+    "Azesp/abstractions#6"
+  ],
   "mode": "candidate dispatch only; live authorization and ownership required",
   "deferredPullRequests": {
     "Azesp/azesp-governance#57": {

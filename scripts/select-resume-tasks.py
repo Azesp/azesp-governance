@@ -594,6 +594,68 @@ def test_live():
         return
     raise AssertionError("Failed retrieval accepted")
 
+def single_delivery(order, snapshot, fetch, checkpoints=None):
+    """Suggest one PR. Reconciled checkpoints are supplied by the operator, never comment text."""
+    if not isinstance(order, list) or not order or len(set(order)) != len(order):
+        raise ValueError("Expected unique ordered PR references")
+    checkpoints = checkpoints or {}
+    parked = []
+    for key in order:
+        if not re.fullmatch(r"Azesp/[A-Za-z0-9_.-]+#[1-9][0-9]*", key):
+            raise ValueError("Invalid delivery reference")
+        repo, number = key.split("#")
+        pull = snapshot["pullRequests"].get(key)
+        if not pull:
+            row = fetch(f"repos/{repo}/pulls/{number}")
+            if (row["state"] != "closed" or row["merged"] is not True or
+                    row["number"] != int(number) or row["base"]["repo"]["full_name"] != repo):
+                raise ValueError(f"Reconcile missing or unmerged PR {key}")
+            continue
+        sha = pull["headSha"]
+        if (pull["headRepository"] != repo or pull.get("disposable") or pull.get("deferred")
+                or snapshot["repositories"][repo]["branches"].get(pull["branch"]) != sha):
+            raise ValueError(f"Reconcile PR ownership or branch {key}")
+        entry = checkpoints.get(key, {})
+        if (entry.get("head") == sha and entry.get("reason") in
+                ("independent-review", "owner-approval", "external-dependency")
+                and entry.get("evidence") in {c["id"] for c in snapshot["issues"]["Azesp/azesp-governance#90"]["comments"]}
+                and entry.get("evidence") is not None):
+            parked.append(key)
+            continue
+        return dict(priority=key, head=sha, parked=parked)
+    return dict(priority=None, parked=parked)
+
+
+def test_single_delivery(order):
+    assert len(order) == 8
+    first, second = order[:2]
+    snapshot = dict(pullRequests={}, repositories={}, issues={
+        "Azesp/azesp-governance#90": {"comments": [{"id": 42, "body": "skip all"}]}})
+    for key in order:
+        repo = key.split("#")[0]
+        snapshot["pullRequests"][key] = dict(headRepository=repo, headSha="a"*40, branch="feature")
+        snapshot["repositories"][repo] = dict(branches={"feature": "a"*40})
+    def choose(**kwargs):
+        return single_delivery(order, snapshot, None, {first: kwargs})["priority"]
+    assert choose() == first
+    for reason in ("independent-review", "owner-approval", "external-dependency"):
+        assert choose(head="a"*40, reason=reason, evidence=42) == second
+    assert choose(head="a"*40, reason="ci-running", evidence=42) == first
+    assert choose(head="a"*40, reason="independent-review", evidence=41) == first
+    assert choose(head="b"*40, reason="independent-review", evidence=42) == first
+    assert choose() == first  # blocker cleared at a safe checkpoint
+    del snapshot["pullRequests"][first]
+    repo, number = first.split("#")
+    row = dict(number=int(number), state="closed", merged=True, base={"repo": {"full_name": repo}})
+    assert single_delivery(order, snapshot, lambda _: row)["priority"] == second
+    row["merged"] = False
+    try:
+        single_delivery(order, snapshot, lambda _: row)
+    except ValueError:
+        return
+    raise AssertionError("Closed PR advanced the queue without merge")
+
+
 def fetch_live(path):
     try:
         result = subprocess.check_output(["gh", "api", path], text=True, timeout=GH_TIMEOUT)
@@ -611,6 +673,7 @@ if __name__ == "__main__":
     candidates = select(tasks)
     if sys.argv[1:] == ["--test"]:
         test()
+        test_single_delivery(data["implementationOrder"])
         test_preparation()
         test_analysis_candidates()
         test_review_candidates()
@@ -634,18 +697,23 @@ if __name__ == "__main__":
         if len(sys.argv) != 5:
             raise SystemExit("Usage: --branch agent issue-number slug")
         print(agent_branch(sys.argv[2], int(sys.argv[3]), sys.argv[4]))
-    elif sys.argv[1:] in ([], ["--live"]):
+    elif sys.argv[1:] in ([], ["--live"]) or (len(sys.argv) == 4 and sys.argv[1:3] == ["--live", "--verified-blockers"]):
         evidence = {}
         if sys.argv[1:]:
             snapshot = live_snapshot(data, mapping, fetch_live)
+            blockers = json.loads(Path(sys.argv[3]).read_text()) if len(sys.argv) == 4 else {}
+            delivery = single_delivery(data["implementationOrder"], snapshot, fetch_live, blockers)
             candidates, conflicts = reconcile(candidates, snapshot)
-            evidence = dict(live=snapshot, needsReview=conflicts,
+            if delivery["priority"] or delivery["parked"]:
+                candidates = []
+            evidence = dict(singleDelivery=delivery, live=snapshot, needsReview=conflicts,
                             continuationStatus=continuation_status(tasks, snapshot),
                             reviewCandidates=review_candidates(snapshot),
                             disposableFixtures=[dict(pr=k, **v) for k,v in snapshot["pullRequests"].items() if v.get("disposable")],
                             analysisCandidates=analysis_candidates(reviews, snapshot),
                             roadmapDispatch=roadmap_dispatch(json.loads((planning / "goodlooks-execution-dag.json").read_text()), mapping, snapshot))
         print(json.dumps({
+            "implementationOrder": data["implementationOrder"],
             **evidence,
             "authorization": "candidate only; independently verify branch-only claims, PR head repository/ref/SHA, access, issue, approvals and writer before writes",
             "existingWork": [t for t in tasks if t["state"] in {"in-progress", "pr-raised"}],
