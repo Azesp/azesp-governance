@@ -19,3 +19,7 @@ Use for workflow, metadata, parser, dashboard and adoption changes. Read [minimu
 5. Validate each envelope against reporting/schemas/report-v1.schema.json and run consolidation. Open offline HTML and verify drill-down, escaping, links and timing against native evidence. Replay missing, malformed, stale, injection and upstream failure cases in Sandbox. Require failed gates with safe diagnostics and one updated PR comment on rerun. Record exact SHA, artifact IDs, expiry and independent review before pinning through Templates.
 
 Source: Governance #37 and DevOps #60. A green job alone cannot establish acceptance.
+
+## Native reporter verification
+
+DevOps #84 at ce78ae873fa0160406d382c1a1adf3477c3d523a, [run 51277000659](https://github.com/Azesp/devops/actions/runs/51277000659), verified xunit.v3 4.0.4 and Microsoft.Testing.Extensions.TrxReport 2.5.3 on SDK 10.0.405. The downloaded test-details.json retained the Description property and Unit category for ReportTests.PassingTest. Use [Trait("Description", "Adding two and two returns four.")] above the method alongside a Category and Scenario trait. Recheck property transport when versions change. Coverage project references may use different package and assembly names. Verify the project's AssemblyName or project filename against Cobertura, never just its package ID.

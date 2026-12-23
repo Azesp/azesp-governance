@@ -16,13 +16,14 @@ jobs:
           ref: fec8303fa77b1083440b300e3a828627bc8f77b2
           path: .knowledge-validator
           persist-credentials: false
+      - run: date +%s%3N > "$RUNNER_TEMP/knowledge-start"
       - name: Verify validator fixtures
         id: fixtures
         run: python3 .knowledge-validator/scripts/validate-project-knowledge.py --test
       - name: Validate repository knowledge
         id: repository
         if: always()
-        run: python3 .knowledge-validator/scripts/validate-project-knowledge.py .
+        run: python3 -I .knowledge-validator/scripts/validate-project-knowledge.py . > "$RUNNER_TEMP/knowledge-validation" 2>&1
       - name: Produce knowledge report
         if: always()
         env:
@@ -30,15 +31,35 @@ jobs:
           REPOSITORY: ${{ steps.repository.outcome }}
         run: |
           python3 - <<'PY'
-          import json, os, pathlib
+          import json, os, pathlib, time
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          start = temp / "knowledge-start"
+          duration = max(0,time.time_ns()//1000000-int(start.read_text())) if start.exists() else 0
+          log = temp / "knowledge-validation"
+          files = {"SKILL.md","README.md","AGENTS.md","ARCHITECTURE.md","DECISIONS.md","STATUS.md",
+                   "HANDOVER.md","ROADMAP.md","skills/README.md","docs/README.md"}
+          issues = []
+          if log.is_file():
+              for line in log.read_text(errors="replace").splitlines():
+                  if line.startswith("Missing or empty: ") and line[18:] in files:
+                      issues.append("Add substantive content to "+line[18:])
+                  elif line.startswith("Missing SKILL section: "):
+                      issues.append("Restore all required project SKILL.md headings")
+                  elif line.startswith("AGENTS.md"):
+                      issues.append("Link SKILL.md from AGENTS.md")
+                  elif line.startswith(("Invalid link","Broken local link")):
+                      issues.append("Fix broken relative documentation links using the offline validator")
           checks = {"fixtures": os.environ["FIXTURES"], "repository": os.environ["REPOSITORY"]}
           passed = sum(v == "success" for v in checks.values())
           skipped = sum(v == "skipped" for v in checks.values())
           failed = len(checks) - passed - skipped
           ok = passed == len(checks)
-          report = {"schemaVersion":"1.0","tool":{"name":"project-knowledge","version":"1"},"runId":os.environ["GITHUB_RUN_ID"],"category":"knowledge","status":"passed" if ok else "failed","durationMs":0,"summary":{"total":len(checks),"passed":passed,"failed":failed,"skipped":skipped,"warnings":0},"findings":[{"code":k,"severity":"high","message":"Knowledge check did not pass"} for k,v in checks.items() if v != "success"],"artifacts":[],"qualityGate":{"passed":ok}}
+          report = {"schemaVersion":"1.0","tool":{"name":"project-knowledge","version":"1"},"runId":os.environ["GITHUB_RUN_ID"],"category":"knowledge","status":"passed" if ok else "failed","durationMs":duration,"summary":{"total":len(checks),"passed":passed,"failed":failed,"skipped":skipped,"warnings":0},"findings":[{"code":k,"severity":"high","message":"Run the pinned knowledge validator and inspect knowledge-details.json"} for k,v in checks.items() if v != "success"],"artifacts":[{"type":"json","path":"knowledge-details.json"}],"qualityGate":{"passed":ok}}
           out = pathlib.Path("knowledge-report")
           out.mkdir(exist_ok=True)
+          details = dict(checks=checks, durationMs=duration, remediation=issues,
+                         sha=os.environ["GITHUB_SHA"], attempt=os.environ["GITHUB_RUN_ATTEMPT"])
+          (out / "knowledge-details.json").write_text(json.dumps(details,indent=2))
           (out / "report.json").write_text(json.dumps(report))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

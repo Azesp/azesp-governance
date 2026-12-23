@@ -22,3 +22,5 @@ jobs:
           assert "standards/engineering-quality-reporting.md" in steering
           assert "foundation acceptance" in steering
           PY
+  knowledge:
+    uses: ./.github/workflows/project-knowledge.yml
