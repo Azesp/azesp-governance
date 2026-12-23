@@ -8,9 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        id: source
         with:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        id: validator
         with:
           repository: Azesp/azesp-governance
           ref: fec8303fa77b1083440b300e3a828627bc8f77b2
@@ -23,16 +25,51 @@ jobs:
           start = dict(ticks=time.monotonic_ns(), utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
           (pathlib.Path(os.environ["RUNNER_TEMP"]) / "knowledge-start").write_text(json.dumps(start))
           START
+          cat > "$RUNNER_TEMP/knowledge-phase.py" <<'PHASE'
+          """Run only a named pinned validation phase. Never echo validator output."""
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import time
+          from datetime import datetime, timezone
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          phase = sys.argv[1]
+          argument = {"fixtures": "--test", "repository": "."}[phase]
+          command = [sys.executable, "-I", ".knowledge-validator/scripts/validate-project-knowledge.py", argument]
+          log = "knowledge-validation" if phase == "repository" else "knowledge-fixtures"
+          with (temp / log).open("wb") as stream:
+              start = time.monotonic_ns()
+              utc = datetime.now(timezone.utc).isoformat()
+              result = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT)
+              end = time.monotonic_ns()
+          record = dict(phase=phase, start=start, end=end, startedUtc=utc,
+                        endedUtc=datetime.now(timezone.utc).isoformat(), exitCode=result.returncode,
+                        runId=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                        sha=os.environ["GITHUB_SHA"])
+          (temp / (phase + ".json")).write_text(json.dumps(record))
+          sys.exit(result.returncode)
+          PHASE
       - name: Verify validator fixtures
         id: fixtures
-        run: python3 .knowledge-validator/scripts/validate-project-knowledge.py --test
+        run: python3 -I "$RUNNER_TEMP/knowledge-phase.py" fixtures
       - name: Validate repository knowledge
         id: repository
         if: always()
-        run: python3 -I .knowledge-validator/scripts/validate-project-knowledge.py . > "$RUNNER_TEMP/knowledge-validation" 2>&1
+        run: python3 -I "$RUNNER_TEMP/knowledge-phase.py" repository
       - name: Produce knowledge report
         if: always()
         env:
+          EXPECTED_REPO: ${{ github.repository }}
+          EXPECTED_EVENT: ${{ github.event_name }}
+          EXPECTED_REF: ${{ github.ref }}
+          EXPECTED_RUN: ${{ github.run_id }}
+          EXPECTED_ATTEMPT: ${{ github.run_attempt }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          CHECKOUT_SHA: ${{ steps.source.outputs.commit }}
+          VALIDATOR_SHA: ${{ steps.validator.outputs.commit }}
           FIXTURES: ${{ steps.fixtures.outcome }}
           REPOSITORY: ${{ steps.repository.outcome }}
         run: |
@@ -133,6 +170,66 @@ jobs:
           from datetime import datetime, timezone
 
 
+          import platform
+          import re
+
+          PIN = "fec8303fa77b1083440b300e3a828627bc8f77b2"
+
+
+          def provenance(env, omissions):
+              fields = {}
+              def field(key, source, pattern, expected):
+                  value = env.get(source, "")
+                  if not re.fullmatch(pattern, value) or value != expected:
+                      omissions[key] = "Unavailable or inconsistent with workflow context"
+                      value = None
+                  fields[key] = value
+
+              sha = r"(?!0{40}$)[0-9a-f]{40}"
+              field("repository", "GITHUB_REPOSITORY", r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", env.get("EXPECTED_REPO"))
+              field("sha", "GITHUB_SHA", sha, env.get("CHECKOUT_SHA"))
+              field("runId", "GITHUB_RUN_ID", r"[1-9][0-9]{0,19}", env.get("EXPECTED_RUN"))
+              field("attempt", "GITHUB_RUN_ATTEMPT", r"[1-9][0-9]{0,9}", env.get("EXPECTED_ATTEMPT"))
+              field("event", "GITHUB_EVENT_NAME", r"pull_request|push|workflow_dispatch|schedule|merge_group", env.get("EXPECTED_EVENT"))
+              field("runnerOS", "RUNNER_OS", "Linux", "Linux")
+              field("architecture", "RUNNER_ARCH", "X64|ARM64", {"x86_64": "X64", "aarch64": "ARM64"}.get(platform.machine()))
+              field("validatorRevision", "VALIDATOR_SHA", sha, PIN)
+              fields["python"] = platform.python_version()
+              pr = fields["event"] == "pull_request"
+              if pr:
+                  field("prHeadSha", "PR_HEAD", sha, env.get("PAYLOAD_HEAD"))
+              elif fields["event"] and not env.get("PR_HEAD") and not env.get("PAYLOAD_HEAD"):
+                  omissions["prHeadSha"] = "Not applicable for " + fields["event"]
+              else:
+                  fields["prHeadSha"] = None
+                  omissions["prHeadSha"] = "Contradictory or unavailable event identity"
+              pattern = r"refs/pull/[1-9][0-9]*/merge" if pr else r"refs/(heads|tags)/[A-Za-z0-9_.+/-]+"
+              field("ref", "GITHUB_REF", pattern, env.get("EXPECTED_REF"))
+              return fields
+
+
+          def phase_evidence(temp, name, status, identity, lower, upper):
+              try:
+                  row = json.loads((temp / (name + ".json")).read_text())
+                  if row["phase"] != name or any(row[k] != identity[k] for k in ("sha", "runId", "attempt")):
+                      return None
+                  start, end, code = row["start"], row["end"], row["exitCode"]
+                  if not all(type(x) is int for x in (start, end, code)) or not lower <= start <= end <= upper:
+                      return None
+                  if not -127 <= code <= 255 or status != ("success" if code == 0 else "failure"):
+                      return None
+                  stamps = [datetime.fromisoformat(row[k]) for k in ("startedUtc", "endedUtc")]
+                  if any(t.utcoffset() != timezone.utc.utcoffset(None) for t in stamps):
+                      return None
+                  arg = "--test" if name == "fixtures" else "."
+                  return dict(startedUtc=stamps[0].isoformat(), endedUtc=stamps[1].isoformat(),
+                              durationMs=(end-start)//1_000_000, outcome=status, exitCode=code,
+                              command=["python3", "-I", ".knowledge-validator/scripts/validate-project-knowledge.py", arg],
+                              configuration="isolated-offline"), end
+              except (OSError, KeyError, ValueError, TypeError, OverflowError):
+                  return None
+
+
           def produce(root, temp, out, env):
               end = time.monotonic_ns()
               utc = datetime.now(timezone.utc).isoformat()
@@ -153,11 +250,26 @@ jobs:
                   rules.append(dict(id=code, outcome=state, remediation=None if result is True else remedy))
 
               add("execution.timing", duration is not None, "Restore monotonic start and UTC metadata")
+              omissions = {"validatorOutput": "Withheld because diagnostics may contain untrusted repository content",
+                           "restore": "Not applicable to standard-library offline validation"}
+              identity = provenance(env, omissions)
+              add("execution.identity", all(identity.values()), "Verify checkout, event, runner and workflow identity")
+              if duration is None:
+                  omissions["durationMs"] = "Missing or invalid monotonic start"
+              lower = ticks if duration is not None else None
+              phases = {}
               checks = {}
               for phase in ("fixtures", "repository"):
                   status = env.get(phase.upper())
                   checks[phase] = status if status in ("success", "failure", "skipped", "cancelled") else "unavailable"
-                  add("execution." + phase, checks[phase] == "success", "Run the pinned " + phase + " check")
+                  evidence = phase_evidence(temp, phase, checks[phase], identity, lower, end)
+                  if evidence:
+                      phases[phase], lower = evidence
+                  else:
+                      phases[phase] = None
+                      omissions[phase] = "Phase metadata missing, stale or inconsistent with step result"
+                  add("execution." + phase, bool(evidence) and checks[phase] == "success",
+                      "Verify pinned " + phase + " outcome, timing and exit code")
               try:
                   log = (temp / "knowledge-validation").read_bytes()
                   usable = bool(log.strip()) and (checks["repository"] != "success" or
@@ -187,12 +299,12 @@ jobs:
               ok = not findings
               summary = dict(total=len(rules), passed=len(rules)-len(findings), failed=len(findings), skipped=0, warnings=0)
               report = dict(schemaVersion="1.0", tool=dict(name="project-knowledge", version="1"),
-                            runId=env["GITHUB_RUN_ID"], category="knowledge", status="passed" if ok else "failed",
+                            runId=identity["runId"] or "unavailable", category="knowledge", status="passed" if ok else "failed",
                             durationMs=duration, summary=summary, findings=findings,
                             artifacts=[dict(type="json", path="knowledge-details.json")], qualityGate=dict(passed=ok))
               details = dict(checks=checks, rules=rules, startedUtc=start_utc, endedUtc=utc,
                              durationMs=duration, remediation=[f["message"] for f in findings],
-                             sha=env["GITHUB_SHA"], attempt=env["GITHUB_RUN_ATTEMPT"])
+                             phases=phases, omissions=omissions, **identity)
               out.mkdir()
               for name, data in (("knowledge-details", details), ("report", report)):
                   (out / (name + ".json")).write_text(json.dumps(data, indent=2))
@@ -200,6 +312,11 @@ jobs:
 
 
           if __name__ == "__main__":
+              try:
+                  event = json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+                  os.environ["PAYLOAD_HEAD"] = event.get("pull_request", {}).get("head", {}).get("sha", "")
+              except (OSError, ValueError, KeyError, AttributeError, TypeError):
+                  os.environ["PAYLOAD_HEAD"] = "invalid"
               raise SystemExit(0 if produce(pathlib.Path.cwd(), pathlib.Path(os.environ["RUNNER_TEMP"]),
                                             pathlib.Path(os.environ["RUNNER_TEMP"]) / "knowledge-report", os.environ) else 1)
           PY

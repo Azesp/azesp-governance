@@ -2,7 +2,7 @@
 
 ## Single active implementation PR
 
-Codex interactive, owner-directed, run ID unavailable. Governance #227 implements monotonic knowledge timing, structured rules and diagnostic failure tests. Nine producer tests passed locally. Independent approval and authorized merge remain required. The ordered registry starts with Governance #227, DevOps #84, Factory Sandbox #51, Templates #41, TestOps #13, DbOps #13, Attributes #6 and Abstractions #6. Apply one active implementation PR across repositories. Older priority lists are historical.
+Codex interactive, owner-directed, run ID unavailable. Governance #227 implements monotonic knowledge timing, structured rules and diagnostic failure tests. Independent review resolved GOV-227-01 through GOV-227-04 at e2e9fbcbae5209411ff04a18c438dd24fe311d07. GOV-227-05 adds run identity and measured phase evidence. Fourteen producer tests passed locally. Independent approval and authorized merge remain required. The ordered registry starts with Governance #227, DevOps #84, Factory Sandbox #51, Templates #41, TestOps #13, DbOps #13, Attributes #6 and Abstractions #6. Apply one active implementation PR across repositories. Older priority lists are historical.
 
 ## Review format and provider handover
 

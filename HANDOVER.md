@@ -2,7 +2,7 @@
 
 ## Single active implementation PR
 
-Resume from Governance #90 and the live selector. At this checkpoint only Governance #227 is active. Review GOV-227-01 through GOV-227-04 at d5b88ae427cda95651686f01190c96c08b569974 and the latest selector commit together. Check exact-head evidence on #227, request independent re-review and preserve all parked branches. After authorized merge verify main and refresh DevOps before #84. Follow AGENTS.md for documented blockers and safe return. This snapshot yields to newer verified #90 records.
+Resume from Governance #90 and the live selector. At this checkpoint only Governance #227 is active. For GOV-227-05 compare the downloaded knowledge sidecar to the exact PR head, tested merge, workflow run and attempt. Verify phase timings and exits, v1 schema and withheld output. See [independent dispositions](https://github.com/Azesp/azesp-governance/pull/227#issuecomment-7993022882). Check exact-head evidence on #227, request independent re-review and preserve all parked branches. After authorized merge verify main and refresh DevOps before #84. Follow AGENTS.md for documented blockers and safe return. This snapshot yields to newer verified #90 records.
 
 ## #216 test source rights
 Codex recorded the scope of the owner decision and the first CodeGen application. Check the exact evidence and blob hashes using standards/dependency-management.md. Recheck ownership separately. No package or production rights are implied.
