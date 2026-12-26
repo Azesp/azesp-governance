@@ -22,68 +22,87 @@ Configured rules, privileged operations and merge and release controls remain bi
 
 ## Engineering gates by operation
 
-Apply [the R01D decision](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7653991676)
-to the actual operation and every input it uses. A PR that adopts production
-CI crosses the production boundary even before any package is published.
-Stricter repository, task and dependency prerequisites continue to apply.
+Classify the job by what it can do, including nested workflows, credentials
+and destinations. Apply the highest applicable gate. A scheduled build or a
+report on main can be ordinary CI. A PR that enables a production deployment
+path requires production review before activation. Split mixed workflows
+and isolate credentials or hold the combined operation to the higher gate.
 
-### Local and isolated development (R01D)
+### 1. Local development and ordinary CI
 
-Before implementation, link the owning issue, writer, approved scope and
-independent acceptance for each exact tool, dependency and environment.
-Retain R02, API, architecture, provisioning and isolation gates. Follow
-[version suitability](version-suitability.md), [dependency management](dependency-management.md)
-and [tool licensing](development-tool-licensing.md). Record immutable source,
-version, platform, purpose, compatibility, support, provenance, vulnerability
-and transitive rights evidence, owner, reviewer, date, review deadline and
-rollback. Check actual package contents for development-tool leakage.
-Unknown, expired or out-of-scope approval blocks affected use. An assessment
-plan, prior hash check or existing pin alone cannot authorize execution.
+For authorized work, teams may adopt public open-source packages, development
+tools and CI actions using the checks below. This also covers ordinary use of
+reviewed first-party CI under its existing rights. Apply the checks recursively
+to what it invokes. This route replaces the full upfront dossier for eligible
+development uses, including PR validation and integration. It does not expand
+[the scoped SDK decision](../planning/assessments/R01D-SDK.md), override an
+explicit hold or authorize proprietary tooling, live providers or privileged
+operations. Retain their separate approvals, R02, API and provisioning gates.
 
-Within that boundary, use synthetic data and disposable resources for
-approved builds, tests and local pack/consumer checks. Keep secrets and
-production systems out. Defer assessment of **unused** candidate tools,
-cross-repository rollout and production-only qualification until needed.
-Keep them open against R01. If a required check depends on one, stop at
-that check. Never remove it, substitute a tool or mark it passed.
+Record a reusable evidence entry in the owning issue or PR per exact input
+or locked set. Link it from consumers. Complete source, scan and permission checks before running new code.
 
-### Pull request validation and integration
+1. Identify purpose, owner, platform, official upstream, maintained compatible
+   stable version and known advisories. Follow [dependency freshness](dependency-management.md).
+   Verify integrity against trusted upstream. Lock package versions and transitive
+   content hashes, binaries and images by digest, actions and reusable workflows
+   by full commit SHA including nested uses. Reject mutable references.
+2. Verify exact license terms and obligations for intended commercial, internal
+   CI and any redistribution use, including transitive and bundled code.
+   Use trusted automated vulnerability and license scans of the resolved
+   inputs before execution, without running candidate install hooks. Record
+   inventory, scan source, date, results and disposition. Include bundled
+   actions and tools even when absent from the product SBOM. Missing coverage,
+   stale evidence or a failed scanner blocks affected use.
+3. Inspect hooks, permissions and data flows. Use disposable isolated runners,
+   synthetic inputs, read-only access by default, no persisted credentials,
+   production access or secrets for untrusted code. Scan for secrets before
+   upload. Run a scoped smoke test before wider adoption. Retain required
+   security and quality checks. Reassess changes in inputs, rights, use,
+   permissions or advisories and at the recorded review date.
 
-Use approved workflows and pins within their accepted scope under
-[execution trust](EXECUTION-TRUST.md). Run all required checks on the
-actual head, including applicable build, unit, affected integration,
-coverage, reporting, security, SBOM and license checks. Preserve
-[quality evidence](engineering-quality-reporting.md) and inspect required
-artifacts against the run, attempt and SHA. Missing, stale or failing
-required evidence blocks integration. A disconnected fixture cannot
-satisfy a live test. Even disposable SQL Server or PostgreSQL requires
-provider suitability and authorized scope.
+**Stop immediately** for compromise or integrity mismatch, known unacceptable
+risk, unresolved security policy failures, unknown or prohibited rights,
+exposed secrets or unsafe privilege. Stop affected jobs and downstream
+consumption, contain exposure, notify the responsible security or rights
+owner and follow incident procedures including credential revocation where
+needed. Require verified remediation and fresh checks before reuse. A green
+scan cannot overturn a known finding. Uncertain applicability requires
+triage before affected use. Never suppress findings to pass.
 
-Record findings and resolutions under the [review protocol](../planning/AGENT-REVIEW-PROTOCOL.md).
-Refresh checks and independent review after changes. Require applicable
-approvals, branch rules, authorized regular merge and post-merge history
-and main checks. Codex never approves or merges. R01D adds no merge
-authority. Any existing R01 prerequisite for the change still blocks it.
+Detailed alternatives research, extended lifecycle studies and deeper
+assessments beyond these checks can remain open. Track each gap in GitHub
+with input, affected consumers, evidence, risk and scope rationale, owner,
+reviewer, due date, next action, rollback and blocking boundary. Reuse current
+evidence and review deltas. Hold only affected work when a prerequisite fails.
+Unrelated work may proceed with documented separation. No silent closure.
 
-### Production CI adoption, release and publication
+### 2. Pull request validation and integration
 
-Require independent full R01 acceptance before any of these operations,
-including private publication. Reconcile Sandbox #6, Governance #42/#52
-and exact production pins, end-to-end reporting and workflow integration.
-Keep private acceptance #125 tracked for its authorized migration scope.
-Retain all applicable release tests, package compatibility, provenance,
-signing, distribution rights, artifact inspection, environment approvals,
-least-privilege credentials and explicit release and publication authority.
-Verify the reviewed immutable revision and destination before promotion.
+Apply stage 1 to the proposed graph and CI changes. Require independent
+review of scope, evidence, permissions and outstanding findings before merge.
+Bind required results and inspected artifacts to the actual head, tested
+revision, run and attempt. Preserve build, unit and affected integration
+tests, coverage, security, license, SBOM, reporting and repository rules.
+Missing, stale or failed required evidence blocks integration. Disconnected
+fixtures cannot replace required live tests. Even disposable SQL Server or
+PostgreSQL requires provider suitability. Follow the [review protocol](../planning/AGENT-REVIEW-PROTOCOL.md),
+recheck changed heads, obtain required approvals and verify authorized
+regular merge history and main CI. Codex never approves or merges.
 
-### Review examples
+Ordinary CI adoption, including [consolidated HTML reporting](engineering-quality-reporting.md#development-reporting-migration),
+may merge without full R01 when these gates pass. Neither a green PR nor
+report generation authorizes deployment, release or package publication.
 
-- An accepted SDK for a named local build covers that build only. Adding
-  a scanner or changing platform requires its own applicable acceptance.
-- A green PR with a missing required license report stays blocked. A failed
-  reconstruction stays open even if unrelated baseline checks pass.
-- A locally tested package cannot go to a private feed under R01D.
-  A proposed production workflow pin also waits for full R01.
-- Reuse verified evidence for unchanged inputs within its validity and
-  scope. Review deltas, gaps and required freshness checks. Preserve prior
-  findings and distinguish inaccessible evidence from verified results.
+### 3. Production release, production deployment and package publication
+
+Each independently requires full, independently accepted R01 before execution,
+including private feeds, redeployments and promotion of existing artifacts.
+Keep production CI adoption subject to full R01 where it enables those
+operations. Verify exact production pins and complete dependency, provenance,
+licensing, vulnerability and reporting evidence, including Sandbox #6 and
+Governance #42/#52. Keep #125 tied to private migration. Verify reviewed
+immutable inputs, destination, artifact identity, compatibility, release
+tests, SBOM, signing, environment protections, least privilege and explicit
+operation-specific authorization. A local pack or restricted report artifact
+is not a package publication. No development disposition grants production rights.

@@ -1,5 +1,22 @@
 # Current status
 
+## [Development CI and production boundaries](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-8099222564)
+
+Governance #228 merged at 2910a4cb6189acfccf2700fd153d0c2412e7eeab.
+All three main checks passed. The owner requested a narrower distinction
+between development reporting and production authority. This change proposes
+[operation-specific gates](standards/ENGINEERING.md#engineering-gates-by-operation).
+No caller migration or R01 acceptance is claimed.
+
+Full R01 remains parked. Preserve [all independent dispositions](https://github.com/Azesp/factory-sandbox/issues/6#issuecomment-8089605020)
+and [owners and outstanding evidence](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-8098770286).
+Keep 01 graph fidelity, 02 advisory closure, 03 path rights, 04 Coverlet
+qualification, 05 implementation and 06 provenance obligations tracked.
+Retain the accepted plan and verified cryptographic subcriterion only within
+their scope. Do not replay unchanged checks or infer candidate clearance.
+
+## Historical checkpoints
+
 ## [Revised delivery order](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-8098720858)
 
 Governance [engineering gates](standards/ENGINEERING.md#engineering-gates-by-operation)

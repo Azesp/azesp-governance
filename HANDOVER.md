@@ -1,5 +1,23 @@
 # Current handover
 
+## [Development CI and production boundaries](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-8099222564)
+
+Request independent review of the [migration and scenarios](standards/engineering-quality-reporting.md#development-reporting-migration)
+at the current head. Record findings, authorized merge and main checks before
+resuming TestOps #13 on kiro/12-loopback-api-assertions. Recheck live writers,
+selector and restrictions. TESTOPS-13-08 stays open pending scoped suitability,
+reviewed pins and consumer evidence. Follow with DbOps #13 and remaining
+eligible repositories sequentially. Retain existing history.
+
+Full R01 remains parked. Preserve [all independent dispositions](https://github.com/Azesp/factory-sandbox/issues/6#issuecomment-8089605020)
+and [owners and outstanding evidence](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-8098770286).
+Keep 01 graph fidelity, 02 advisory closure, 03 path rights, 04 Coverlet
+qualification, 05 implementation and 06 provenance obligations tracked.
+Retain the accepted plan and verified cryptographic subcriterion only within
+their scope. Do not replay unchanged checks or infer candidate clearance.
+
+## Historical checkpoints
+
 ## [Revised delivery order](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-8098720858)
 
 Governance [engineering gates](standards/ENGINEERING.md#engineering-gates-by-operation)
