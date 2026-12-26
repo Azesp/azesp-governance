@@ -37,7 +37,7 @@ Bind fresh output to repository, ref, tested SHA, PR head, run and attempt. Reco
 
 ## Publication and rollout
 
-Bundle category metrics and durations, failure summaries, missing evidence, gate and validated relative detail links. Require accessible responsive tables, search, filters, sorting, grouping, expandable details and slowest ten tests and measured projects. Update one managed PR comment with commit, run, status table, failed projects, errors, failed tests, slow tests, threshold breaches, critical advisories and verified artifact downloads. Check run ownership, expiry and access. Never infer approval.
+Bundle category metrics and durations, failure summaries, missing evidence, gate and validated relative detail links. Require accessible responsive tables, search, filters, sorting, grouping, expandable details and slowest ten tests and measured projects. Only for eligible PR events, update one managed PR comment with commit, run, status table, failed projects, errors, failed tests, slow tests, threshold breaches, critical advisories and verified artifact downloads. Check run ownership, expiry and access. Never infer approval.
 
 Treat all evidence as untrusted. Isolate writers from execution. Escape HTML and Markdown, prevent mentions and withhold unsafe diagnostics. Remove credentials, tokens, headers, connection strings, environment values, sensitive URLs, personal data and exception payloads before upload. No public hosting. Withhold raw TRX and binary logs unless an approved restricted destination and retention are verified. Publish safe projections and state omissions.
 
@@ -79,8 +79,9 @@ revision is a reference, not a consumer pin approval.
    Keep knowledge validation separate. Do not copy producers or lower floors.
 4. **Verify and recover.** Replay cleanly, inspect all-reports.zip offline,
    reconcile test-details.json, project events, production coverage, gate
-   totals and HTML links with the tested SHA, run and attempt. Confirm one
-   managed comment bound to the PR head. Use a separate trusted writer with
+   totals and HTML links with the tested SHA, run and attempt. For eligible PR events only,
+   verify the current repository, PR number and live head before updating
+   one managed comment. Skip comment writes on main and reject mismatches. Use a separate trusted writer with
    minimal comment permission, validated origin and sanitized data only.
    Never execute PR artifacts in the writer. Withhold raw TRX, binlogs and
    unsafe diagnostics. Attach redacted evidence and independent exact-head
@@ -96,7 +97,9 @@ applicable case. These are review and rollout criteria, not completed runs.
 | Case | Expected outcome |
 | --- | --- |
 | Maintained public package with verified lock, compatible rights, clean scans and scoped build while unrelated deep review remains open | Permit development and, after stage 2, integration. Keep the review tracked. |
-| Same inputs on main in a read-only report job with verified evidence and isolated comment writer | Permit development reporting without full R01. Re-running replaces the managed comment. |
+| Main push and rerun with verified report inputs and no PR context | Permit read-only reporting without full R01. No PR lookup or comment write is required. |
+| Eligible PR rerun with verified evidence and isolated writer | Update exactly one managed comment for that PR and current head. |
+| Stale head or unrelated PR supplied to writer | Reject the update without writing a comment. |
 | Floating nested action, mismatched digest, compromised release, blocked advisory or missing transitive scan | Stop affected use before execution even if build succeeds. |
 | Prohibited license, ambiguous bundled rights or failed license scanner | Block affected use pending rights evidence or replacement. |
 | Secret in output or PR code with a write token | Stop and contain. Withhold unsafe artifacts and comments. |
