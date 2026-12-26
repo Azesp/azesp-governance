@@ -1,6 +1,17 @@
 # Current status
 
-## Single active implementation PR
+## [Revised delivery order](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-8098720858)
+
+Governance [engineering gates](standards/ENGINEERING.md#engineering-gates-by-operation)
+are the sole active delivery at this checkpoint.
+Full R01 is parked and blocking production adoption, releases and publication.
+[Independent findings 01–06](https://github.com/Azesp/factory-sandbox/issues/6#issuecomment-8089605020)
+remain authoritative. Only the plan in 05 and the cryptographic subcriterion
+in 06 have the recorded scoped dispositions. No adoption or exception.
+TestOps #13 at fbfa3ea remains parked despite passing quality and parity.
+Earlier delivery snapshots below are historical.
+
+## Historical implementation checkpoint
 
 Codex interactive, owner-directed, run ID unavailable. Governance #227 implements monotonic knowledge timing, structured rules and diagnostic failure tests. Independent review resolved GOV-227-01 through GOV-227-04 at e2e9fbcbae5209411ff04a18c438dd24fe311d07. GOV-227-05 adds run identity and measured phase evidence. Fourteen producer tests passed locally. Independent approval and authorized merge remain required. The ordered registry starts with Governance #227, DevOps #84, Factory Sandbox #51, Templates #41, TestOps #13, DbOps #13, Attributes #6 and Abstractions #6. Apply one active implementation PR across repositories. Older priority lists are historical.
 

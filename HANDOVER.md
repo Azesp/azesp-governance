@@ -1,6 +1,20 @@
 # Current handover
 
-## Single active implementation PR
+## [Revised delivery order](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-8098720858)
+
+Governance [engineering gates](standards/ENGINEERING.md#engineering-gates-by-operation)
+are the sole active delivery at this checkpoint.
+Obtain independent exact-head acceptance of the Governance clarification,
+authorized regular merge and main verification. Refresh the live selector,
+writers and reviews. Resume TestOps #13 on kiro/12-loopback-api-assertions
+only within accepted scope. Keep TESTOPS-13-08 blocked pending suitability
+and approved pins. Preserve all commits. Then follow the single-active rule
+for DbOps #13, Attributes #6, Abstractions #6 and remaining eligible work.
+Keep [Sandbox findings](https://github.com/Azesp/factory-sandbox/issues/6#issuecomment-8089605020)
+open. When authorized, recover the original private evidence for reviewers
+and address gaps only. Earlier instructions below are historical.
+
+## Historical implementation checkpoint
 
 Resume from Governance #90 and the live selector. At this checkpoint only Governance #227 is active. For GOV-227-05 compare the downloaded knowledge sidecar to the exact PR head, tested merge, workflow run and attempt. Verify phase timings and exits, v1 schema and withheld output. See [independent dispositions](https://github.com/Azesp/azesp-governance/pull/227#issuecomment-7993022882). Check exact-head evidence on #227, request independent re-review and preserve all parked branches. After authorized merge verify main and refresh DevOps before #84. Follow AGENTS.md for documented blockers and safe return. This snapshot yields to newer verified #90 records.
 

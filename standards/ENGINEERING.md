@@ -19,3 +19,71 @@ Read standards/CODING-STANDARDS.md for canonical coding conventions and legacy c
 Follow [execution trust](EXECUTION-TRUST.md). Branch protection is not
 a prerequisite for ordinary development, tests, CI or metadata verification.
 Configured rules, privileged operations and merge and release controls remain binding.
+
+## Engineering gates by operation
+
+Apply [the R01D decision](https://github.com/Azesp/azesp-governance/issues/90#issuecomment-7653991676)
+to the actual operation and every input it uses. A PR that adopts production
+CI crosses the production boundary even before any package is published.
+Stricter repository, task and dependency prerequisites continue to apply.
+
+### Local and isolated development (R01D)
+
+Before implementation, link the owning issue, writer, approved scope and
+independent acceptance for each exact tool, dependency and environment.
+Retain R02, API, architecture, provisioning and isolation gates. Follow
+[version suitability](version-suitability.md), [dependency management](dependency-management.md)
+and [tool licensing](development-tool-licensing.md). Record immutable source,
+version, platform, purpose, compatibility, support, provenance, vulnerability
+and transitive rights evidence, owner, reviewer, date, review deadline and
+rollback. Check actual package contents for development-tool leakage.
+Unknown, expired or out-of-scope approval blocks affected use. An assessment
+plan, prior hash check or existing pin alone cannot authorize execution.
+
+Within that boundary, use synthetic data and disposable resources for
+approved builds, tests and local pack/consumer checks. Keep secrets and
+production systems out. Defer assessment of **unused** candidate tools,
+cross-repository rollout and production-only qualification until needed.
+Keep them open against R01. If a required check depends on one, stop at
+that check. Never remove it, substitute a tool or mark it passed.
+
+### Pull request validation and integration
+
+Use approved workflows and pins within their accepted scope under
+[execution trust](EXECUTION-TRUST.md). Run all required checks on the
+actual head, including applicable build, unit, affected integration,
+coverage, reporting, security, SBOM and license checks. Preserve
+[quality evidence](engineering-quality-reporting.md) and inspect required
+artifacts against the run, attempt and SHA. Missing, stale or failing
+required evidence blocks integration. A disconnected fixture cannot
+satisfy a live test. Even disposable SQL Server or PostgreSQL requires
+provider suitability and authorized scope.
+
+Record findings and resolutions under the [review protocol](../planning/AGENT-REVIEW-PROTOCOL.md).
+Refresh checks and independent review after changes. Require applicable
+approvals, branch rules, authorized regular merge and post-merge history
+and main checks. Codex never approves or merges. R01D adds no merge
+authority. Any existing R01 prerequisite for the change still blocks it.
+
+### Production CI adoption, release and publication
+
+Require independent full R01 acceptance before any of these operations,
+including private publication. Reconcile Sandbox #6, Governance #42/#52
+and exact production pins, end-to-end reporting and workflow integration.
+Keep private acceptance #125 tracked for its authorized migration scope.
+Retain all applicable release tests, package compatibility, provenance,
+signing, distribution rights, artifact inspection, environment approvals,
+least-privilege credentials and explicit release and publication authority.
+Verify the reviewed immutable revision and destination before promotion.
+
+### Review examples
+
+- An accepted SDK for a named local build covers that build only. Adding
+  a scanner or changing platform requires its own applicable acceptance.
+- A green PR with a missing required license report stays blocked. A failed
+  reconstruction stays open even if unrelated baseline checks pass.
+- A locally tested package cannot go to a private feed under R01D.
+  A proposed production workflow pin also waits for full R01.
+- Reuse verified evidence for unchanged inputs within its validity and
+  scope. Review deltas, gaps and required freshness checks. Preserve prior
+  findings and distinguish inaccessible evidence from verified results.
