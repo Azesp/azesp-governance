@@ -1,6 +1,8 @@
 # Mandatory version suitability preflight
 
-Before selecting, pinning, installing or integrating any new or upgraded dependency, SDK, runtime, framework, test runner, analyzer, scanner, action, container, CLI, database or external service, complete a documented preflight. Candidate-only isolated experiments are permitted after preliminary source, lifecycle, security and license checks; they are not adoption.
+For eligible development and PR inputs use the [scoped preflight](ENGINEERING.md#engineering-gates-by-operation) before use, including automated scans and immutable pins. Track deeper assessment separately. This is the applicable suitability check for that scope. Preserve existing explicit restrictions and native .NET 10 Microsoft.Testing.Platform compatibility with no VSTest fallback.
+
+For other new or upgraded inputs and full R01, apply the detailed preflight below before adoption. Candidate experiments still require applicable source, lifecycle, security and license checks and separate authority where required.
 
 - Verify official upstream identity, exact published stable release, release date, immutable digest/commit where applicable, and actual artifact availability. Compare latest stable and supported alternatives; newest is not automatically best.
 - Check archived/discontinued/deprecated/yanked status, maintenance activity, security-only mode, support horizon, EOL and migration path. Reject unsupported or abandoned choices unless explicitly approved with mitigation and expiry.

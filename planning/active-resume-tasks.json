@@ -118,7 +118,8 @@
         "R01-integration"
       ],
       "state": "pending",
-      "scope": "Adopt only explicitly accepted suitable workflow pins",
+      "scope": "Production only. Require full R01 and explicitly accepted workflow pins. These dependencies do not gate development adoption.",
+      "developmentRoute": "Use the existing consumer PR in implementationOrder under standards/ENGINEERING.md#development-precedence. Templates #33 development checks, TESTOPS-13-08 and R01-05 require scoped validation, not completion of R01-adoption or R01-suitability.",
       "priorityLabel": "priority:p1"
     },
     {

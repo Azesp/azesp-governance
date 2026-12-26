@@ -1,6 +1,6 @@
 # Development tool licensing
 
-Product and distributed dependencies, including transitives, remain subject to the existing fail-closed license policy. Development-only tools may be approved separately, including proprietary no-cost tools, only after review of authoritative version-specific terms.
+For public open-source development tools and actions, the [development evidence entry](ENGINEERING.md#engineering-gates-by-operation) may serve as the scoped license record. Include the fields below and record independent reviewer acceptance before PR integration. No separate full R01 dossier is required for development. Product and distributed dependencies, including transitives, retain fail-closed license controls. Proprietary no-cost tools still require separate approval after review of authoritative version-specific terms.
 
 Approval records must identify tool, exact version and immutable source, official license URL, evidence of permitted internal/commercial CI use, redistribution and other restrictions, dependency scope, owner, reviewer, approval date and next review date. No-cost marketing or missing metadata is not approval. Unknown or expired approvals fail closed. Never globally allow a proprietary license identifier or suppress findings based only on a package name. Verify that development-only tools and their dependencies are not shipped; inspect packaged output and dependency graph. Keep tool inventory and approval evidence separate from product SBOM; do not omit dependencies from inventory.
 
