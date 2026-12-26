@@ -28,6 +28,37 @@ report on main can be ordinary CI. A PR that enables a production deployment
 path requires production review before activation. Split mixed workflows
 and isolate credentials or hold the combined operation to the higher gate.
 
+### Development precedence
+
+Once merged, this rule supersedes every direct or inherited **blanket full
+R01 prerequisite** for eligible local development, ordinary development CI
+adoption, consolidated HTML reporting, PR integration and development merges.
+It takes precedence over earlier scheduling language in the registry,
+issue comments, findings and PR descriptions. Stage 1 governs development
+use. Stages 1 and 2 together permit a reviewed development merge even
+while unrelated R01 work remains open. Stage 3 remains mandatory for
+production releases, deployments and package publication, including private feeds.
+
+- Development “foundation acceptance” means the applicable scoped prerequisites
+  for that operation, including Sandbox reporting validation for reporting.
+  R01D evidence remains valid only for its exact approved scope. Neither the
+  SDK decision nor scoped Sandbox acceptance approves additional inputs.
+- [Registry R01-adoption](../planning/active-resume-tasks.json) and its
+  R01-suitability dependency schedule production only. For development use
+  the existing authorized consumer PR and the [reporting migration](engineering-quality-reporting.md#development-reporting-migration).
+  The “after R01” timing in [Templates #33](https://github.com/Azesp/templates/issues/33#issuecomment-7652025992),
+  [TESTOPS-13-08](https://github.com/Azesp/testops/pull/13) and
+  [R01-05](https://github.com/Azesp/factory-sandbox/issues/6#issuecomment-8089605020)
+  no longer blocks development implementation, review or merge. Their
+  substantive acceptance criteria still apply at the relevant step.
+- Preserve R01-01 through 06 and their recorded dispositions. For each,
+  link the exact revision, transitive or bundled input, execution path and
+  rights in use to evidence of applicability or documented non-use. Require
+  independent review. Unknown applicability or a failed requirement blocks
+  the affected path. No pin, exception or finding closure follows from this
+  rule. Preserve R02, ownership, architecture, API, provisioning and provider
+  controls, including SQL Server and PostgreSQL suitability.
+
 ### 1. Local development and ordinary CI
 
 For authorized work, teams may adopt public open-source packages, development
@@ -36,7 +67,7 @@ reviewed first-party CI under its existing rights. Apply the checks recursively
 to what it invokes. This route replaces the full upfront dossier for eligible
 development uses, including PR validation and integration. It does not expand
 [the scoped SDK decision](../planning/assessments/R01D-SDK.md), override an
-explicit hold or authorize proprietary tooling, live providers or privileged
+input-specific or operation-specific hold or authorize proprietary tooling, live providers or privileged
 operations. Retain their separate approvals, R02, API and provisioning gates.
 
 Record a reusable evidence entry in the owning issue or PR per exact input

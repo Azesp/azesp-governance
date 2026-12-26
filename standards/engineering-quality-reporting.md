@@ -1,6 +1,6 @@
 # Engineering quality reporting
 
-Mandatory delivery standard on approval. Roll out enforcement only after Factory Sandbox acceptance.
+Mandatory delivery standard on approval. Roll out enforcement only after scoped Factory Sandbox reporting acceptance under [development precedence](ENGINEERING.md#development-precedence).
 
 All new repositories must adopt centrally maintained, reviewed and SHA-pinned reusable workflows from Azesp/devops. Do not copy scanner implementations into product repositories.
 
@@ -19,7 +19,7 @@ All new repositories must adopt centrally maintained, reviewed and SHA-pinned re
 
 Required reports must be validated, and missing or invalid evidence must fail the gate. Never suppress a failed required check to obtain a green build. Non-applicable categories require documented approval. Keep reports free of credentials, personal data and production connection details. Default artifact retention is 14 days. Use least-privilege workflow permissions. Scanner digests and license policies require review.
 
-Validate positive and negative cases, manual entry points and cross-repository access in factory-sandbox before adopting the foundation in new product repositories. DbOps and TestOps already exist. Production adoption remains gated on foundation acceptance.
+Validate positive and negative cases, manual entry points and cross-repository access in factory-sandbox for the selected reporting inputs before development adoption. Reuse applicable verified evidence for existing consumers. Production adoption requires full R01.
 
 Kiro steering and repository templates must reference this policy and the approved reusable workflow versions. PRs must link an issue and provide execution evidence. Consolidated PR publication must not grant untrusted pull request code write access.
 
@@ -41,7 +41,7 @@ Bundle category metrics and durations, failure summaries, missing evidence, gate
 
 Treat all evidence as untrusted. Isolate writers from execution. Escape HTML and Markdown, prevent mentions and withhold unsafe diagnostics. Remove credentials, tokens, headers, connection strings, environment values, sensitive URLs, personal data and exception payloads before upload. No public hosting. Withhold raw TRX and binary logs unless an approved restricted destination and retention are verified. Publish safe projections and state omissions.
 
-Require independent review in order Governance, DevOps, Sandbox acceptance, Templates, consumers. Follow the migration sequence below for TestOps, DbOps and the remaining eligible consumers, including CodeGen, Data Access, Forge, buildable Attributes and Abstractions projects, factory fixtures and other stacks.
+Require independent review in order Governance, DevOps, scoped Sandbox reporting acceptance, Templates, consumers. Follow the migration sequence below for TestOps, DbOps and the remaining eligible consumers, including CodeGen, Data Access, Forge, buildable Attributes and Abstractions projects, factory fixtures and other stacks.
 
 ### Knowledge evidence
 
@@ -88,6 +88,34 @@ revision is a reference, not a consumer pin approval.
    disposition. Verify authorized regular merge and main checks before the
    next consumer. On regression halt rollout, restore the last safe pin set
    together through review and repeat checks. If none is safe, remain blocked.
+
+#### Applying earlier adoption criteria
+
+For [Templates #33](https://github.com/Azesp/templates/issues/33), verify scoped
+fixture and integration evidence, source and generated callers, every transitive
+workflow pin, suitability approval, real pre-use enforcement and expiry.
+Require generated library build, test and local pack, deliberate required-check
+failure, current-attempt evidence and rollback to the prior safe reviewed
+manifest. Any necessary template change needs its own authorized, independently
+reviewed PR and exact-head CI in the single-writer sequence.
+
+For TESTOPS-13-08 and R01-51570255940-05, retain the accepted strict plan.
+Require matching reviewed Templates, workflows and publisher, verified approval
+of exact jsonschema 4.25.1, actual head, base, tested merge and attempt.
+Use the historical legacy-pass/strict-reject control (archive 17755633722)
+and account for all 56 tests or reconcile changes. Require a corrected strict
+pass with seven genuine categories reconciled to native evidence, authenticated
+managed comment creation and update, and rollback. Reject missing, duplicate,
+foreign, stale or mutated sidecars, upstream failure, hidden failures or
+lowered thresholds. A legacy pass cannot close the finding.
+
+**Policy walkthrough.** Assume TestOps #13 satisfies stage 1 and the scoped
+#33 checks above. The writer may implement and validate the reporting change.
+With strict R01-05 evidence, TESTOPS-13-08 reviewed pins and stage 2 approval,
+the authorized merger may integrate it despite unrelated graph or provenance
+work. Change one input to unknown bundled rights, a missing scan or an unsafe
+publisher and stop affected use. Add deployment credentials or private-feed
+publication and require stage 3 plus operation-specific authorization.
 
 #### Acceptance scenarios
 

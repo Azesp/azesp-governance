@@ -5,7 +5,14 @@
 Request independent review of the [migration and scenarios](standards/engineering-quality-reporting.md#development-reporting-migration)
 at the current head. Record findings, authorized merge and main checks before
 resuming TestOps #13 on kiro/12-loopback-api-assertions. Recheck live writers,
-selector and restrictions. TESTOPS-13-08 stays open pending scoped suitability,
+selector and restrictions. After authorized merge and main verification,
+the authorized owners must link the merged [precedence rule](standards/ENGINEERING.md#development-precedence)
+from Templates #33 and affected consumer PR records including TestOps #13.
+Replace blanket “after R01” scheduling with the scoped criteria, map R01-05
+and other findings to actual inputs and record remaining blocks, owners and
+evidence. Preserve historical decisions and the production track. This
+record update grants no pin approval or finding closure.
+TESTOPS-13-08 stays open pending scoped suitability,
 reviewed pins and consumer evidence. Follow with DbOps #13 and remaining
 eligible repositories sequentially. Retain existing history.
 

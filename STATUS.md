@@ -6,6 +6,8 @@ Governance #228 merged at 2910a4cb6189acfccf2700fd153d0c2412e7eeab.
 All three main checks passed. The owner requested a narrower distinction
 between development reporting and production authority. This change proposes
 [operation-specific gates](standards/ENGINEERING.md#engineering-gates-by-operation).
+GOV-229-02 distinguishes the production registry task from the
+[development route](standards/ENGINEERING.md#development-precedence).
 No caller migration or R01 acceptance is claimed.
 
 Full R01 remains parked. Preserve [all independent dispositions](https://github.com/Azesp/factory-sandbox/issues/6#issuecomment-8089605020)
